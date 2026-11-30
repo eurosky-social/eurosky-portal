@@ -2,6 +2,7 @@ import { useCallback, useEffect } from 'react'
 import { Head, router as inertiaRouter } from '@inertiajs/react'
 import type { ActivityRow, GetRecordsResult } from '#services/activity_service'
 import { ActivityList } from '~/components/ActivityList'
+import { NoActivity } from '~/components/NoActivity'
 import { UserAvatar } from '~/components/UserAvatar'
 import { Badge } from '~/lib/badge'
 import { Button } from '~/lib/button'
@@ -124,7 +125,7 @@ export default function Dashboard({
           </Card>
         ) : activities.length === 0 ? (
           <Card className="p-4">
-            <Text>{t('dashboard.activity.empty')}</Text>
+            <NoActivity />
           </Card>
         ) : (
           <ActivityList activities={activities} />
@@ -139,7 +140,7 @@ export default function Dashboard({
 
       <div className="pt-4">
         <h2 className="text-xl font-semibold text-neutral-950 dark:text-white">
-          {t(appsKind === 'yours' ? 'sidebar.yourApps' : 'dashboard.featuredApps.heading')}
+          {t(appsKind === 'yours' ? 'sidebar.favoriteApps' : 'dashboard.featuredApps.heading')}
         </h2>
         <p className="text-base text-neutral-500 dark:text-neutral-400 mb-6">
           {t(appsKind === 'yours' ? 'dashboard.yourApps.text' : 'dashboard.featuredApps.text')}

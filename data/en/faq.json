@@ -33,7 +33,7 @@
   },
   {
     "question": "How do I manage my account settings?",
-    "answer": "From the Portal sidebar, use “Manage account” to view connected devices and authorised apps. From there you can also change your password. In a future Portal release, these settings will be available directly within Portal itself."
+    "answer": "Open “Account” in the Portal sidebar. It shows your account, and links to your account settings, where you can change your password and see your devices and authorised apps. In a future Portal release, these settings will be available directly within Portal itself."
   },
 
   {

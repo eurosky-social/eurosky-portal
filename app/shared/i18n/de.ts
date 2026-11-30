@@ -1,4 +1,8 @@
 const de = {
+  'account.apps.link': 'App-Zugriff auf {host} verwalten',
+  'account.apps.text':
+    'Sieh, welche Apps dein Konto nutzen können, und entziehe ihnen den Zugriff.',
+  'account.description': 'Wer du in der Atmosphere bist und wo deine Daten gespeichert werden.',
   'account.did': 'DID',
   'account.did.text':
     'Das ist deine permanente Kennung in der Atmosphere. Sie bleibt gleich, wenn du deinen Benutzernamen oder Host änderst.',
@@ -13,7 +17,6 @@ const de = {
   'account.manage.link': 'Konto auf {host} verwalten',
   'account.manage.text': 'Ändere deine E-Mail-Adresse, dein Passwort und mehr.',
   'account.noUsername': 'Kein Benutzername',
-  'account.title': 'Dein Konto',
   'account.username': 'Benutzername',
   'account.username.text': 'Damit können andere dich erwähnen und finden.',
   'account.username.unconfirmed': 'Nicht bestätigt',
@@ -23,22 +26,24 @@ const de = {
   'activity.article.published': 'Veröffentlicht: {date, date, medium} um {date, time, short}',
   'activity.article.tags': 'Schlagwörter: {tags}',
   'activity.article.updated': 'Aktualisiert: {date, date, medium} um {date, time, short}',
+  'activity.description':
+    'Deine Beiträge, Likes, wem du folgst und Artikel, aus Apps wie Mu, Bluesky und Leaflet.',
   'activity.detail.followed': 'Du bist <user>dieser Person</user> gefolgt',
   'activity.detail.inReplyTo': 'Als Antwort auf <user>diese Person</user>',
   'activity.detail.likedPostBy': 'Dir hat ein Beitrag von <user>dieser Person</user> gefallen',
   'activity.embed.notDisplayed': 'Dieses eingebettete Element konnte nicht angezeigt werden',
   'activity.embed.quoting': 'Zitiert <user>diese Person</user>',
+  'activity.empty':
+    'Hier ist noch nichts. Poste etwas auf <mu>Mu</mu> oder <apps>finde andere Apps</apps>.',
   'activity.loadMore': 'Mehr laden',
-  'activity.noRecords': 'Keine Einträge gefunden.',
   'activity.showing':
     '{count, number} von {total, plural, one {# Aktivität} other {# Aktivitäten}} angezeigt.',
   'activity.type.article': 'Artikel',
   'activity.type.follow': 'Folgen',
   'activity.type.like': 'Gefällt mir',
   'activity.type.post': 'Beitrag',
-  'activity.underConstruction.text':
-    'Dein Aktivitäts-Feed befindet sich derzeit in der Entwicklung. Es können Aktivitäten fehlen. Wir fügen bald weitere hinzu.',
-  'apps.addFavoriteNamed': 'Füge {name} zu deinen Apps hinzu',
+  'activity.underConstruction.text': 'Es können Aktivitäten fehlen. Wir verbessern das bald.',
+  'apps.addFavoriteNamed': 'Füge {name} zu den Lieblings-Apps hinzu',
   'apps.category.bookmark': 'Lesezeichen',
   'apps.category.development': 'Entwicklung',
   'apps.category.events': 'Veranstaltungen',
@@ -50,9 +55,9 @@ const de = {
   'apps.category.social': 'Soziales',
   'apps.category.sport': 'Sport',
   'apps.chooseAppToOpen': 'Wähle eine App, um dies zu öffnen',
-  'apps.detail.addFavorite': 'Zu deinen Apps hinzufügen',
+  'apps.detail.addFavorite': 'Zu Lieblings-Apps hinzufügen',
   'apps.detail.explore': 'Entdecken',
-  'apps.detail.removeFavorite': 'Aus deinen Apps entfernen',
+  'apps.detail.removeFavorite': 'Aus Lieblings-Apps entfernen',
   'apps.detail.seeAllReviews': 'Alle Bewertungen ansehen',
   'apps.favoriteDenied':
     'Für Favoriten brauchen wir deine Erlaubnis, sie in deinem Konto zu speichern.',
@@ -64,7 +69,7 @@ const de = {
   'apps.madeInEurope': 'Hergestellt in Europa',
   'apps.openWith': 'Mit {name} öffnen',
   'apps.rating': '{value} von 5, {count, plural, one {# Bewertung} other {# Bewertungen}}',
-  'apps.removeFavoriteNamed': 'Entferne {name} aus deinen Apps',
+  'apps.removeFavoriteNamed': 'Entferne {name} aus den Lieblings-Apps',
   'apps.subheading': 'Entdecke ausgewählte Apps, die mit deinem {orgName}-Konto funktionieren.',
   'beta.giveFeedback': 'Feedback geben',
   'beta.warning': '{productTitle} ist in der Beta. <feedback>Feedback geben</feedback>.',
@@ -83,9 +88,8 @@ const de = {
   'createAccount.subtitle':
     'Bevor wir beginnen, lies dir bitte unsere Bedingungen durch und akzeptiere sie.',
   'createAccount.title': 'Erstelle dein {orgName}-Konto.',
-  'dashboard.activity.empty': 'Hier ist noch nichts los – vielleicht einen Beitrag auf Mu posten?',
   'dashboard.activity.heading': 'Neueste Aktivität',
-  'dashboard.activity.subheading': 'Deine neueste Aktivität.',
+  'dashboard.activity.subheading': 'Deine neuesten Beiträge, Likes, wem du folgst und Artikel.',
   'dashboard.activity.syncing':
     'Deine Aktivität wird synchronisiert, das kann einen Moment dauern…',
   'dashboard.activity.viewAll': 'Alle Aktivitäten ansehen',
@@ -97,12 +101,12 @@ const de = {
   'dashboard.unconfirmedUsername': 'Benutzername nicht bestätigt',
   'dashboard.welcome.dismiss': 'Schließen',
   'dashboard.welcome.handle':
-    'Dein Handle lautet <strong>{handle}</strong>, damit meldest du dich überall in der Atmosphere an.',
+    'Dein Benutzername lautet <strong>{handle}</strong>; damit meldest du dich überall in der Atmosphere an.',
   'dashboard.welcome.heading': 'Willkommen in der Atmosphere',
   'dashboard.welcome.text':
     '{orgName} ist dein europäisches Zuhause in der Atmosphere – einem globalen Netzwerk aus sozialen Apps und Diensten.',
-  'dashboard.yourApps.text': 'Deine Lieblings-Apps.',
-  'dashboard.yourApps.viewAll': 'Alle deine Apps ansehen',
+  'dashboard.yourApps.text': 'Öffne die Apps, die du am meisten nutzt.',
+  'dashboard.yourApps.viewAll': 'Alle Lieblings-Apps ansehen',
   'errors.E_TOO_MANY_REQUESTS': 'Zu viele Versuche, bitte versuche es in einer Minute erneut.',
   'errors.E_UNAUTHORIZED_ACCESS': 'Melde dich an, um diese Seite zu sehen.',
   'errors.notFound.title': 'Seite nicht gefunden',
@@ -141,9 +145,8 @@ const de = {
   'files.subtitle':
     'Sieh dir an, wie viele Daten dein Konto nutzt, und durchsuche die Dateien, die Apps für dich speichern.',
   'files.syncing': 'Deine Dateien werden synchronisiert, das kann einen Moment dauern…',
-  'files.title': 'Dateien',
   'files.underConstruction.text':
-    'Deine Dateien-Seite befindet sich in der Entwicklung. Sie zeigt die Dateien (manchmal „Blobs“ genannt), etwa Bilder und Videos, die Apps in dein Konto hochgeladen haben, aber noch nicht, woher sie stammen oder warum sie da sind. Wir verbessern sie bald.',
+    'Dateien zeigen noch nicht, woher sie stammen oder warum sie da sind. Wir verbessern das bald.',
   'footer.about': 'Über {orgName}',
   'footer.copyright': '© {year} {orgName}. Alle Rechte vorbehalten.',
   'footer.foundation':
@@ -213,7 +216,7 @@ const de = {
   'oauth2.account': 'Du verbindest {handle}.',
   'oauth2.allow': 'Erlauben',
   'oauth2.deny': 'Ablehnen',
-  'oauth2.disconnect': 'Du kannst die Verbindung jederzeit unter Verbundene Dienste trennen.',
+  'oauth2.disconnect': 'Du kannst die Verbindung jederzeit auf deiner Kontoseite trennen.',
   'oauth2.expired':
     'Diese Anfrage ist abgelaufen, bitte beginne erneut bei dem Dienst, den du verbinden wolltest.',
   'oauth2.importScopesMissing':
@@ -240,21 +243,19 @@ const de = {
   'onboarding.title': 'Willkommen bei {orgName}.',
   'policy.accept':
     'Ich stimme den <terms>Nutzungsbedingungen</terms> und der <privacy>Datenschutzerklärung</privacy> zu',
-  'sidebar.applications': 'Apps',
-  'sidebar.connections': 'Verbundene Dienste',
+  'sidebar.account': 'Konto',
+  'sidebar.activity': 'Aktivität',
+  'sidebar.apps': 'Apps',
   'sidebar.contactUs': 'Kontakt',
   'sidebar.dashboard': 'Dashboard',
   'sidebar.discover': 'Entdecken',
   'sidebar.faq': 'FAQ',
+  'sidebar.favoriteApps': 'Lieblings-Apps',
+  'sidebar.files': 'Dateien',
   'sidebar.help': 'Hilfe',
-  'sidebar.myAccount': 'Mein Konto',
   'sidebar.privacyPolicy': 'Datenschutzerklärung',
   'sidebar.support': 'Support',
   'sidebar.termsOfService': 'Nutzungsbedingungen',
-  'sidebar.yourAccount': 'Dein Konto',
-  'sidebar.yourActivity': 'Deine Aktivität',
-  'sidebar.yourApps': 'Deine Apps',
-  'sidebar.yourFiles': 'Deine Dateien',
   'theme.setDark': 'Dunkles Design aktivieren',
   'theme.setLight': 'Helles Design aktivieren',
   'underConstruction.title': 'Im Aufbau',
@@ -269,13 +270,11 @@ const de = {
   'validator.shared.messages.required': 'Das Feld {field} ist erforderlich.',
   'validator.shared.messages.terms.required':
     'Du musst den Nutzungsbedingungen und der Datenschutzerklärung zustimmen, um fortzufahren.',
-  'yourApps.access.heading': 'Prüfe, worauf Apps zugreifen können',
-  'yourApps.access.link': 'App-Zugriff verwalten',
-  'yourApps.access.text':
-    'Diese Liste zeigt nur Apps, die du selbst markiert hast. Um zu sehen, welche Apps auf dein Konto zugreifen können, und um den Zugriff zu widerrufen, gehe zu deinen Kontoeinstellungen.',
   'yourApps.browse': 'Apps entdecken',
+  'yourApps.discover.link': 'Weitere Apps entdecken',
+  'yourApps.discover.text': 'Finde Apps, die mit deinem {orgName}-Konto funktionieren.',
   'yourApps.empty':
-    'Du hast noch keine Apps hinzugefügt. Öffne eine App und wähle „Zu deinen Apps hinzufügen“.',
+    'Du hast noch keine Apps hinzugefügt. Öffne eine App und wähle „Zu Lieblings-Apps hinzufügen“.',
   'yourApps.subheading':
     'Deine Lieblings-Apps. Wir speichern sie in deinen öffentlichen Daten bei {orgName}, deshalb erscheinen sie auch an Orten wie atstore.fyi.',
 } satisfies Record<string, string>

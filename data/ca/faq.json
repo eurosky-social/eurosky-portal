@@ -33,7 +33,7 @@
   },
   {
     "question": "Com puc gestionar la configuració del compte?",
-    "answer": "Des de la barra lateral del Portal, utilitzeu l’opció «Gestiona el compte» per a veure els dispositius connectats i les aplicacions autoritzades. Des d’allà també podeu canviar la contrasenya. En una versió futura del Portal, aquests paràmetres d’ajust estaran disponibles directament des del mateix Portal."
+    "answer": "Obriu «Compte» a la barra lateral del Portal. Hi veureu el compte, amb enllaços a la configuració, on podeu canviar la contrasenya i veure els dispositius i les aplicacions autoritzades. En una versió futura del Portal, aquests paràmetres d’ajust estaran disponibles directament des del mateix Portal."
   },
 
   {

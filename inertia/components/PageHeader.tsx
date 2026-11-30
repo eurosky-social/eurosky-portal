@@ -12,9 +12,10 @@ interface Properties {
   description?: ReactNode
 
   /**
-   * Whether changes to the description are announced (such as while syncing).
+   * Status below the description (such as while syncing), announced when it
+   * changes.
    */
-  live?: boolean
+  status?: ReactNode
 
   /**
    * Title of the page.
@@ -26,7 +27,7 @@ interface Properties {
  * Title (`h1`) and description of a page.
  */
 export function PageHeader(properties: Properties) {
-  const { className, description, live, title } = properties
+  const { className, description, status, title } = properties
 
   return (
     <header className={className}>
@@ -34,14 +35,15 @@ export function PageHeader(properties: Properties) {
         {title}
       </h1>
       {description ? (
-        <p
-          aria-live={live ? 'polite' : undefined}
-          className="mt-2 text-neutral-500 dark:text-neutral-400"
-          role={live ? 'status' : undefined}
-        >
-          {description}
-        </p>
+        <p className="mt-2 text-neutral-500 dark:text-neutral-400">{description}</p>
       ) : undefined}
+      <p
+        aria-live="polite"
+        className="mt-1 text-sm text-neutral-500 empty:hidden dark:text-neutral-400"
+        role="status"
+      >
+        {status}
+      </p>
     </header>
   )
 }

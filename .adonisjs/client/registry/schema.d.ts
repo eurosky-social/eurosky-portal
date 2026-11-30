@@ -112,6 +112,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/account_controller').default['show']>>>
     }
   }
+  'account.disconnect': {
+    methods: ["DELETE"]
+    pattern: '/account/connections/:clientId'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/connections').connectionValidator)>>
+      paramsTuple: [ParamValue]
+      params: { clientId: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/connections').connectionValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/account_controller').default['disconnect']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/account_controller').default['disconnect']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/account_controller').default['disconnect']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
   'account.dismiss_welcome': {
     methods: ["POST"]
     pattern: '/account/dismiss-welcome'
@@ -175,32 +188,6 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/discover_controller').default['unfavorite']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/discover_controller').default['unfavorite']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/discover_controller').default['unfavorite']>>>
-    }
-  }
-  'connections.show': {
-    methods: ["GET","HEAD"]
-    pattern: '/connections'
-    types: {
-      body: {}
-      paramsTuple: []
-      params: {}
-      query: {}
-      response: ExtractResponse<Awaited<ReturnType<import('#controllers/connections_controller').default['show']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/connections_controller').default['show']>>>
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/connections_controller').default['show']>>>
-    }
-  }
-  'connections.destroy': {
-    methods: ["DELETE"]
-    pattern: '/connections/:clientId'
-    types: {
-      body: ExtractBody<InferInput<(typeof import('#validators/connections').connectionValidator)>>
-      paramsTuple: [ParamValue]
-      params: { clientId: ParamValue }
-      query: ExtractQuery<InferInput<(typeof import('#validators/connections').connectionValidator)>>
-      response: ExtractResponse<Awaited<ReturnType<import('#controllers/connections_controller').default['destroy']>>>
-      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/connections_controller').default['destroy']>>> | { status: 422; response: { errors: SimpleError[] } }
-      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/connections_controller').default['destroy']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
   'dashboard.show': {

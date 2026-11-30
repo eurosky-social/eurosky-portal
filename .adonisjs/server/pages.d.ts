@@ -17,7 +17,6 @@ declare module '@adonisjs/inertia/types' {
     'activity/show': ExtractProps<(typeof import('../../inertia/pages/activity/show.tsx'))['default']>
     'apps/detail': ExtractProps<(typeof import('../../inertia/pages/apps/detail.tsx'))['default']>
     'apps/show': ExtractProps<(typeof import('../../inertia/pages/apps/show.tsx'))['default']>
-    'connections/show': ExtractProps<(typeof import('../../inertia/pages/connections/show.tsx'))['default']>
     'create-account': ExtractProps<(typeof import('../../inertia/pages/create-account.tsx'))['default']>
     'dashboard/apps': ExtractProps<(typeof import('../../inertia/pages/dashboard/apps.tsx'))['default']>
     'dashboard/show': ExtractProps<(typeof import('../../inertia/pages/dashboard/show.tsx'))['default']>

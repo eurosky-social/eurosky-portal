@@ -18,7 +18,6 @@ import {
   Cog6ToothIcon,
   GlobeAltIcon,
   HomeIcon,
-  LinkIcon,
   StarIcon,
 } from '@heroicons/react/24/solid'
 import { Form } from '@adonisjs/inertia/react'
@@ -32,10 +31,7 @@ import { SkipLink } from '~/components/SkipLink'
 import { useT } from '~/lib/i18n'
 
 export function AuthenticatedLayout(props: { children: ReactElement<Data.SharedProps> }) {
-  const {
-    props: { showConnections },
-    url,
-  } = usePage()
+  const { url } = usePage()
   const { t, tPlain } = useT()
 
   return (
@@ -52,7 +48,6 @@ export function AuthenticatedLayout(props: { children: ReactElement<Data.SharedP
           sidebar={
             <Sidebar aria-label={tPlain('nav.sidebar')}>
               <SidebarBody>
-                <SidebarHeading className="font-bold">{t('sidebar.myAccount')}</SidebarHeading>
                 <SidebarSection>
                   <SidebarItem route="dashboard.show" current={url == '/dashboard'}>
                     <HomeIcon />
@@ -60,32 +55,26 @@ export function AuthenticatedLayout(props: { children: ReactElement<Data.SharedP
                   </SidebarItem>
                   <SidebarItem route="account.show" current={url == '/account'}>
                     <Cog6ToothIcon />
-                    <SidebarLabel>{t('sidebar.yourAccount')}</SidebarLabel>
+                    <SidebarLabel>{t('sidebar.account')}</SidebarLabel>
                   </SidebarItem>
                   <SidebarItem route="activity.show" current={url.startsWith('/activity')}>
                     <ClockIcon />
-                    <SidebarLabel>{t('sidebar.yourActivity')}</SidebarLabel>
+                    <SidebarLabel>{t('sidebar.activity')}</SidebarLabel>
                   </SidebarItem>
                   <SidebarItem route="dashboard.apps" current={url.startsWith('/dashboard/apps')}>
                     <StarIcon />
-                    <SidebarLabel>{t('sidebar.yourApps')}</SidebarLabel>
+                    <SidebarLabel>{t('sidebar.favoriteApps')}</SidebarLabel>
                   </SidebarItem>
                   <SidebarItem route="files.show" current={url == '/files'}>
                     <CircleStackIcon />
-                    <SidebarLabel>{t('sidebar.yourFiles')}</SidebarLabel>
+                    <SidebarLabel>{t('sidebar.files')}</SidebarLabel>
                   </SidebarItem>
-                  {(showConnections || url == '/connections') && (
-                    <SidebarItem route="connections.show" current={url == '/connections'}>
-                      <LinkIcon />
-                      <SidebarLabel>{t('sidebar.connections')}</SidebarLabel>
-                    </SidebarItem>
-                  )}
                 </SidebarSection>
                 <SidebarHeading className="mt-10 font-bold">{t('sidebar.discover')}</SidebarHeading>
                 <SidebarSection>
                   <SidebarItem href="/apps" current={url.startsWith('/apps')}>
                     <GlobeAltIcon />
-                    <SidebarLabel>{t('sidebar.applications')}</SidebarLabel>
+                    <SidebarLabel>{t('sidebar.apps')}</SidebarLabel>
                   </SidebarItem>
                 </SidebarSection>
               </SidebarBody>

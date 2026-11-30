@@ -34,14 +34,12 @@ const oauth2Request = { clientId, redirectUri, scope: 'a', state: 'b' }
 const otherDid = 'did:web:b.com'
 
 test.group('oauth2 / guests', function () {
-  for (const path of ['/connections', '/oauth2/authorize?client_id=client']) {
-    test(`should redirect \`${path}\` to \`/login\``, async function ({ assert, client }) {
-      const response = await client.get(path).redirects(0)
+  test('should redirect to `/login`', async function ({ assert, client }) {
+    const response = await client.get('/oauth2/authorize?client_id=client').redirects(0)
 
-      assert.match(response.header('location') ?? '', /^\/login(\?|$)/)
-      response.assertStatus(302)
-    })
-  }
+    assert.match(response.header('location') ?? '', /^\/login(\?|$)/)
+    response.assertStatus(302)
+  })
 })
 
 test.group('oauth2 / GET /oauth2/authorize', function (group) {
@@ -516,29 +514,28 @@ test.group('oauth2 / connections', function (group) {
     return testUtils.db().wrapInGlobalTransaction()
   })
 
-  test('should list connections', async function ({ client }) {
+  test('should list connections on the account page', async function ({ client }) {
     const { did, user } = await signIn()
     await connect(did)
-    const response = await client.get('/connections').loginAs(user).withInertia()
+    const response = await client.get('/account').loginAs(user).withInertia()
 
-    response.assertInertiaComponent('connections/show')
+    response.assertInertiaComponent('account/show')
     response.assertInertiaPropsContains({ connections: [{ clientId, name: clientName }] })
   })
 
   test('should link to the client to connect', async function ({ client }) {
     const { user } = await signIn()
-    const response = await client.get('/connections').loginAs(user).withInertia()
+    const response = await client.get('/account').loginAs(user).withInertia()
 
     response.assertInertiaPropsContains({
       connect: { name: clientName, url: testEnv.OAUTH2_CLIENT_CONNECT_URL },
-      showConnections: true,
     })
   })
 
   test('should not link to the client when connected', async function ({ assert, client }) {
     const { did, user } = await signIn()
     await connect(did)
-    const response = await client.get('/connections').loginAs(user).withInertia()
+    const response = await client.get('/account').loginAs(user).withInertia()
 
     assert.notProperty(response.body().props, 'connect')
   })
@@ -550,60 +547,29 @@ test.group('oauth2 / connections', function (group) {
   }) {
     const { user } = await signIn()
     cleanup(setEnv('OAUTH2_CLIENT_CONNECT_URL', undefined))
-    const response = await client.get('/connections').loginAs(user).withInertia()
+    const response = await client.get('/account').loginAs(user).withInertia()
 
     assert.notProperty(response.body().props, 'connect')
   })
 
-  test('should not link in the sidebar without connections or a connect URL', async function ({
-    cleanup,
-    client,
-  }) {
-    const { user } = await signIn()
-    cleanup(setEnv('OAUTH2_CLIENT_CONNECT_URL', undefined))
-    const response = await client.get('/faq').loginAs(user).withInertia()
-
-    response.assertInertiaPropsContains({ showConnections: false })
-  })
-
-  test('should link in the sidebar when connected, without a connect URL', async function ({
-    cleanup,
-    client,
-  }) {
-    const { did, user } = await signIn()
-    await connect(did)
-    cleanup(setEnv('OAUTH2_CLIENT_CONNECT_URL', undefined))
-    const response = await client.get('/faq').loginAs(user).withInertia()
-
-    response.assertInertiaPropsContains({ showConnections: true })
-  })
-
-  test('should not link in the sidebar for others', async function ({ cleanup, client }) {
+  test('should not show connections to others', async function ({ assert, cleanup, client }) {
     cleanup(setEnv('OAUTH2_ALLOWED_DIDS', [otherDid]))
     const { user } = await signIn()
-    const response = await client.get('/faq').loginAs(user).withInertia()
+    const response = await client.get('/account').loginAs(user).withInertia()
 
-    response.assertInertiaPropsContains({ showConnections: false })
-  })
-
-  test('should not show the page to others', async function ({ cleanup, client }) {
-    cleanup(setEnv('OAUTH2_ALLOWED_DIDS', [otherDid]))
-    const { user } = await signIn()
-    const response = await client.get('/connections').loginAs(user)
-
-    response.assertStatus(404)
+    assert.notProperty(response.body().props, 'connections')
   })
 
   test('should disconnect', async function ({ assert, client }) {
     const { did, user } = await signIn()
     await connect(did)
     const response = await client
-      .delete('/connections/' + clientId)
+      .delete('/account/connections/' + clientId)
       .withCsrfToken()
       .loginAs(user)
       .redirects(0)
 
-    response.assertHeader('location', '/connections')
+    response.assertHeader('location', '/account')
     assert.deepEqual(await oauth2Service.listConnections(did), [])
   })
 
@@ -611,7 +577,7 @@ test.group('oauth2 / connections', function (group) {
     cleanup(setEnv('OAUTH2_ALLOWED_DIDS', [otherDid]))
     const { user } = await signIn()
     const response = await client
-      .delete('/connections/' + clientId)
+      .delete('/account/connections/' + clientId)
       .withCsrfToken()
       .loginAs(user)
 

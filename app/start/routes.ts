@@ -24,6 +24,9 @@ router
 router
   .group(() => {
     router.get('/account', [controllers.Account, 'show'])
+    router
+      .delete('/account/connections/:clientId', [controllers.Account, 'disconnect'])
+      .as('account.disconnect')
     router.post('/account/dismiss-welcome', [controllers.Account, 'dismissWelcome'])
     router.get('/activity', [controllers.Activity, 'show'])
     router
@@ -33,8 +36,6 @@ router
     router
       .delete('/apps/:rkey/favorite', [controllers.Discover, 'unfavorite'])
       .use(throttleFavorites)
-    router.get('/connections', [controllers.Connections, 'show'])
-    router.delete('/connections/:clientId', [controllers.Connections, 'destroy'])
     router.get('/dashboard', [controllers.Dashboard, 'show'])
     router.get('/dashboard/apps', [controllers.Dashboard, 'apps'])
     router.get('/files', [controllers.Files, 'show'])

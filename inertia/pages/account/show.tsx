@@ -1,12 +1,15 @@
+import { Form } from '@adonisjs/inertia/react'
 import { Head, usePage } from '@inertiajs/react'
 import { INVALID_HANDLE } from '@atproto/syntax'
 import { useMemo } from 'react'
+import type { Oauth2Connection } from '#services/oauth2_service'
 import type { Jsonify } from '#shared/json'
 import { hostName } from '#shared/hosts'
 import { links } from '#shared/links'
 import { NewTab } from '~/components/NewTab'
 import { PageHeader } from '~/components/PageHeader'
 import { Badge } from '~/lib/badge'
+import { Button } from '~/lib/button'
 import Card, { ClickableCard } from '~/lib/card'
 import { useT } from '~/lib/i18n'
 import { Code, Text } from '~/lib/text'
@@ -22,6 +25,16 @@ const valueClassName = 'col-span-3 text-sm text-neutral-950 dark:text-white'
  */
 interface Properties {
   /**
+   * Service to connect, on its own site, if any.
+   */
+  connect: Service | undefined
+
+  /**
+   * Connected services, if the person can connect services.
+   */
+  connections: Array<Oauth2Connection> | undefined
+
+  /**
    * Email address, if shared with us.
    */
   email: string | undefined
@@ -34,6 +47,21 @@ interface Properties {
 }
 
 /**
+ * Service to connect.
+ */
+interface Service {
+  /**
+   * Name.
+   */
+  name: string
+
+  /**
+   * URL of its connect page.
+   */
+  url: string
+}
+
+/**
  * Render the account of a person.
  *
  * @param properties
@@ -42,7 +70,7 @@ interface Properties {
  *   Element.
  */
 export default function AccountShowPage(properties: InertiaProps<Jsonify<Properties>>) {
-  const { email, emailStatus } = properties
+  const { connect, connections, email, emailStatus } = properties
   const {
     props: { authorizationServer },
   } = usePage()
@@ -54,14 +82,17 @@ export default function AccountShowPage(properties: InertiaProps<Jsonify<Propert
   }, [authorizationServer])
 
   const name = authorizationServer ? hostName(authorizationServer) : undefined
-  const manageUrl = authorizationServer
-    ? new URL('/account/u/' + encodeURIComponent(user.did) + '/manage', authorizationServer).href
+  // Pages about the account on its PDS.
+  const accountUrl = authorizationServer
+    ? new URL('/account/u/' + encodeURIComponent(user.did) + '/', authorizationServer)
     : undefined
+  const manageUrl = accountUrl ? new URL('manage', accountUrl).href : undefined
+  const appsUrl = accountUrl ? new URL('apps', accountUrl).href : undefined
 
   return (
     <div className="space-y-6">
-      <Head title={tPlain('account.title')} />
-      <PageHeader title={t('account.title')} />
+      <Head title={tPlain('sidebar.account')} />
+      <PageHeader description={t('account.description')} title={t('sidebar.account')} />
 
       <Card className="space-y-4 p-4">
         <dl>
@@ -164,6 +195,74 @@ export default function AccountShowPage(properties: InertiaProps<Jsonify<Propert
           </p>
           <Text>{t('account.manage.text')}</Text>
         </ClickableCard>
+      ) : undefined}
+
+      {appsUrl && host ? (
+        <ClickableCard
+          className="block p-4"
+          href={appsUrl}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <p className="font-semibold text-ink dark:text-white">
+            {t('account.apps.link', { host: name ?? host })}
+            <NewTab />
+          </p>
+          <Text>{t('account.apps.text')}</Text>
+        </ClickableCard>
+      ) : undefined}
+
+      {connections ? (
+        <section className="space-y-4 pt-4">
+          <div>
+            <h2 className="text-xl font-semibold text-neutral-950 dark:text-white">
+              {t('connections.title')}
+            </h2>
+            <p className="text-base text-neutral-500 dark:text-neutral-400">
+              {t('connections.subtitle')}
+            </p>
+          </div>
+          <Card className="space-y-4 p-4">
+            {connections.length === 0 && !connect ? (
+              <Text>{t('connections.none')}</Text>
+            ) : undefined}
+            {connections.length === 0 ? undefined : (
+              <ul className="divide-y divide-neutral-950/5 dark:divide-white/5">
+                {connections.map((connection) => (
+                  <li
+                    className="flex flex-wrap items-center justify-between gap-4 py-3 first:pt-0 last:pb-0"
+                    key={connection.clientId}
+                  >
+                    <div>
+                      <p className="font-semibold text-ink dark:text-white">{connection.name}</p>
+                      <Text>
+                        {t('connections.since', { date: new Date(connection.createdAt) })}
+                      </Text>
+                    </div>
+                    <Form
+                      route="account.disconnect"
+                      routeParams={{ clientId: connection.clientId }}
+                    >
+                      {({ processing }) => (
+                        <Button disabled={processing} outline type="submit">
+                          {t('connections.disconnect')}
+                        </Button>
+                      )}
+                    </Form>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {connect ? (
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <p className="font-semibold text-ink dark:text-white">{connect.name}</p>
+                <Button as="a" href={connect.url}>
+                  {t('connections.connect', { name: connect.name })}
+                </Button>
+              </div>
+            ) : undefined}
+          </Card>
+        </section>
       ) : undefined}
     </div>
   )

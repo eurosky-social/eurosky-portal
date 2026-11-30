@@ -12,6 +12,7 @@ export interface ApiDefinition {
   account: {
     create: typeof routes['account.create']
     show: typeof routes['account.show']
+    disconnect: typeof routes['account.disconnect']
     dismissWelcome: typeof routes['account.dismiss_welcome']
     onboarding: typeof routes['account.onboarding']
     storeAcceptance: typeof routes['account.store_acceptance']
@@ -28,10 +29,6 @@ export interface ApiDefinition {
     unfavorite: typeof routes['discover.unfavorite']
     apps: typeof routes['discover.apps']
     app: typeof routes['discover.app']
-  }
-  connections: {
-    show: typeof routes['connections.show']
-    destroy: typeof routes['connections.destroy']
   }
   dashboard: {
     show: typeof routes['dashboard.show']
