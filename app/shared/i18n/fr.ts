@@ -2,6 +2,12 @@ const fr = {
   'account.did': 'DID',
   'account.did.text':
     'C’est votre identifiant permanent sur l’Atmosphère. Il reste le même si vous changez de nom d’utilisateur ou d’hébergeur.',
+  'account.email': 'E-mail',
+  'account.email.confirm': 'Confirmez votre e-mail sur {host}',
+  'account.email.text':
+    'C’est là que votre serveur de données envoie des codes, par exemple pour réinitialiser votre mot de passe.',
+  'account.email.twoFactor': 'Connexion à deux facteurs',
+  'account.email.unconfirmed': 'Non confirmé',
   'account.host': 'Serveur de données',
   'account.host.text': 'C’est là que votre activité et vos fichiers sont stockés.',
   'account.manage.link': 'Gérer votre compte sur {host}',

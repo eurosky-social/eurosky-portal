@@ -2,6 +2,12 @@ const nl = {
   'account.did': 'DID',
   'account.did.text':
     'Dit is je permanente ID in de Atmosphere. Die blijft hetzelfde als je je gebruikersnaam of host verandert.',
+  'account.email': 'E-mail',
+  'account.email.confirm': 'Bevestig je e-mail op {host}',
+  'account.email.text':
+    'Dit is waar je dataserver codes naartoe stuurt, zoals om je wachtwoord te herstellen.',
+  'account.email.twoFactor': 'Tweestapsverificatie',
+  'account.email.unconfirmed': 'Niet bevestigd',
   'account.host': 'Dataserver',
   'account.host.text': 'Dit is waar je activiteiten en bestanden worden opgeslagen.',
   'account.manage.link': 'Je account beheren op {host}',

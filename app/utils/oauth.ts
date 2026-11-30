@@ -81,6 +81,7 @@ export const importScopes: ReadonlySet<string> = new Set([
  */
 export const loginScopes = [
   'atproto',
+  'account:email',
   'rpc:app.bsky.actor.getProfile?aud=did:web:api.bsky.app%23bsky_appview',
 ]
 

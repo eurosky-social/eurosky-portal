@@ -9,6 +9,7 @@
     "com.atproto.repo.describeRepo",
     "com.atproto.server.createAccount",
     "com.atproto.server.deactivateAccount",
+    "com.atproto.server.getSession",
     "com.atproto.sync.getBlob",
     "com.atproto.sync.getLatestCommit",
     "com.atproto.sync.listBlobs",
@@ -121,6 +122,10 @@
     "com.atproto.server.deactivateAccount": {
       "uri": "at://did:plc:6msi3pj7krzih5qxqtryxlzw/com.atproto.lexicon.schema/com.atproto.server.deactivateAccount",
       "cid": "bafyreicewuflgo55i4yr7wblmnfcfsrqehy6zrq5jcqap2igkniantarwu"
+    },
+    "com.atproto.server.getSession": {
+      "uri": "at://did:plc:6msi3pj7krzih5qxqtryxlzw/com.atproto.lexicon.schema/com.atproto.server.getSession",
+      "cid": "bafyreihjh3lkkbdznrs5jfnt6mhxtnaitviqqma6zmoltt3weknwxlc5ae"
     },
     "com.atproto.sync.getBlob": {
       "uri": "at://did:plc:6msi3pj7krzih5qxqtryxlzw/com.atproto.lexicon.schema/com.atproto.sync.getBlob",
