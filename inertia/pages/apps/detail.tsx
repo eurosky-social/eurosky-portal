@@ -54,7 +54,7 @@ export default function AppDetailPage({
             route="discover.apps"
           >
             <ChevronLeftIcon aria-hidden="true" className="size-4 inline-block" />
-            {t('sidebar.applications')}
+            {t('sidebar.apps')}
           </BackLink>
           {' / '}
           <span aria-current="page" lang="en">

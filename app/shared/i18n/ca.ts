@@ -1,4 +1,8 @@
 const ca = {
+  'account.apps.link': 'Gestioneu l’accés de les aplicacions a {host}',
+  'account.apps.text':
+    'Vegeu quines aplicacions poden fer servir el vostre compte i retireu-los l’accés.',
+  'account.description': 'Qui sou a l’Atmosfera i on es desen les vostres dades.',
   'account.did': 'DID',
   'account.did.text':
     'És el vostre identificador permanent a l’Atmosfera. No canvia si canvieu el nom d’usuari o l’allotjament.',
@@ -13,7 +17,6 @@ const ca = {
   'account.manage.link': 'Gestioneu el compte a {host}',
   'account.manage.text': 'Canvieu l’adreça electrònica, la contrasenya i més.',
   'account.noUsername': 'Sense nom d’usuari',
-  'account.title': 'El vostre compte',
   'account.username': 'Nom d’usuari',
   'account.username.text': 'Així és com els altres us mencionen i us poden trobar.',
   'account.username.unconfirmed': 'No confirmat',
@@ -23,13 +26,16 @@ const ca = {
   'activity.article.published': 'Publicat: {date, date, medium} a les {date, time, short}',
   'activity.article.tags': 'Etiquetes: {tags}',
   'activity.article.updated': 'Actualitzat: {date, date, medium} a les {date, time, short}',
+  'activity.description':
+    'Les vostres publicacions, m’agrades, seguiments i articles, d’aplicacions com Mu, Bluesky i Leaflet.',
   'activity.detail.followed': 'Heu començat a seguir <user>aquest compte</user>',
   'activity.detail.inReplyTo': 'En resposta a <user>aquest compte</user>',
   'activity.detail.likedPostBy': 'Us ha agradat una publicació d’<user>aquest compte</user>',
   'activity.embed.notDisplayed': 'No s’ha pogut mostrar aquest contingut inserit',
   'activity.embed.quoting': 'Citant <user>aquest compte</user>',
+  'activity.empty':
+    'Encara no hi ha res. Feu una publicació a <mu>Mu</mu> o <apps>trobeu altres aplicacions</apps>.',
   'activity.loadMore': 'Carrega’n més',
-  'activity.noRecords': 'No s’han trobat registres.',
   'activity.showing':
     'Es mostren {count, number} de {total, plural, one {# activitat} other {# activitats}}.',
   'activity.type.article': 'Article',
@@ -37,8 +43,8 @@ const ca = {
   'activity.type.like': 'M’agrada',
   'activity.type.post': 'Publicació',
   'activity.underConstruction.text':
-    'L’historial d’activitat es troba en desenvolupament. És possible que hi falti part de la vostra activitat. Aviat n’afegirem més.',
-  'apps.addFavoriteNamed': 'Afegiu {name} a les vostres aplicacions',
+    'És possible que hi falti part de la vostra activitat. Aviat ho millorarem.',
+  'apps.addFavoriteNamed': 'Afegiu {name} a les aplicacions preferides',
   'apps.category.bookmark': 'Afegeix a marcadors',
   'apps.category.development': 'Desenvolupament',
   'apps.category.events': 'Esdeveniments',
@@ -50,9 +56,9 @@ const ca = {
   'apps.category.social': 'Social',
   'apps.category.sport': 'Esport',
   'apps.chooseAppToOpen': 'Trieu una aplicació per a obrir-ho',
-  'apps.detail.addFavorite': 'Afegiu a les vostres aplicacions',
+  'apps.detail.addFavorite': 'Afegiu a les aplicacions preferides',
   'apps.detail.explore': 'Explora',
-  'apps.detail.removeFavorite': 'Elimineu de les vostres aplicacions',
+  'apps.detail.removeFavorite': 'Elimineu de les aplicacions preferides',
   'apps.detail.seeAllReviews': 'Totes les ressenyes',
   'apps.favoriteDenied':
     'Per a afegir a preferits, cal que doneu permís per a desar els preferits al compte.',
@@ -63,7 +69,7 @@ const ca = {
   'apps.madeInEurope': 'Fet a Europa',
   'apps.openWith': 'Obre amb {name}',
   'apps.rating': '{value} de 5, {count, plural, one {# ressenya} other {# ressenyes}}',
-  'apps.removeFavoriteNamed': 'Elimineu {name} de les vostres aplicacions',
+  'apps.removeFavoriteNamed': 'Elimineu {name} de les aplicacions preferides',
   'apps.subheading': 'Exploreu les aplicacions destacades que funcionen amb el compte {orgName}.',
   'beta.giveFeedback': 'Envia comentaris',
   'beta.warning': '{productTitle} està en beta. <feedback>Envia comentaris</feedback>.',
@@ -81,9 +87,9 @@ const ca = {
   'createAccount.pageTitle': 'Creeu un compte',
   'createAccount.subtitle': 'Abans de començar, reviseu i accepteu les nostres condicions.',
   'createAccount.title': 'Creeu el compte {orgName}.',
-  'dashboard.activity.empty': 'Encara no hi ha res aquí; potser voleu fer una publicació a Mu?',
   'dashboard.activity.heading': 'Activitat recent',
-  'dashboard.activity.subheading': 'La vostra activitat recent.',
+  'dashboard.activity.subheading':
+    'Les vostres darreres publicacions, m’agrades, seguiments i articles.',
   'dashboard.activity.syncing':
     'S’està sincronitzant la vostra activitat, això pot trigar una estona…',
   'dashboard.activity.viewAll': 'Visualitza tota l’activitat',
@@ -96,12 +102,12 @@ const ca = {
   'dashboard.unconfirmedUsername': 'Nom d’usuari no confirmat',
   'dashboard.welcome.dismiss': 'Omet',
   'dashboard.welcome.handle':
-    'El vostre nom d’usuari és <strong>{handle}</strong>, ; el farieu servir per iniciar la sessió a tot l’Atmosphere.',
+    'El vostre nom d’usuari és <strong>{handle}</strong>; el fareu servir per iniciar la sessió a tot l’Atmosfera.',
   'dashboard.welcome.heading': 'Us donem la benvinguda a l’Atmosphere',
   'dashboard.welcome.text':
     '{orgName} és la vostra llar europea a l’Atmosphere, una xarxa global d’aplicacions i serveis socials.',
-  'dashboard.yourApps.text': 'Les vostres aplicacions preferides.',
-  'dashboard.yourApps.viewAll': 'Vegeu totes les aplicacions',
+  'dashboard.yourApps.text': 'Obriu les aplicacions que feu servir més.',
+  'dashboard.yourApps.viewAll': 'Vegeu totes les aplicacions preferides',
   'errors.E_TOO_MANY_REQUESTS': 'Massa intents, torna-ho a provar d’aquí a un minut.',
   'errors.E_UNAUTHORIZED_ACCESS': 'Inicieu la sessió per veure aquesta pàgina.',
   'errors.notFound.title': 'No s’ha trobat la pàgina',
@@ -140,9 +146,8 @@ const ca = {
   'files.subtitle':
     'Vegeu quantes dades fa servir el vostre compte i navegueu pels fitxers que les aplicacions emmagatzemen per a vós.',
   'files.syncing': 'S’estan sincronitzant els vostres fitxers, això pot trigar una mica…',
-  'files.title': 'Fitxers',
   'files.underConstruction.text':
-    'La pàgina de fitxers es troba en desenvolupament. Mostra els fitxers (de vegades anomenats «blobs»), com ara imatges i vídeos, que les aplicacions han pujat al vostre compte, però encara no d’on provenen ni per què hi són. Aviat la millorarem.',
+    'Els fitxers encara no mostren d’on provenen ni per què hi són. Aviat ho millorarem.',
   'footer.about': 'Quant a {orgName}',
   'footer.copyright': '© {year} {orgName}. Tots els drets reservats.',
   'footer.foundation':
@@ -214,7 +219,7 @@ const ca = {
   'oauth2.account': 'Estàs connectant {handle}.',
   'oauth2.allow': 'Permet',
   'oauth2.deny': 'Denega',
-  'oauth2.disconnect': 'El pots desconnectar en qualsevol moment a Serveis connectats.',
+  'oauth2.disconnect': 'El pots desconnectar en qualsevol moment a la pàgina del compte.',
   'oauth2.expired':
     'Aquesta sol·licitud ha caducat, torna a començar des del servei que estaves connectant.',
   'oauth2.importScopesMissing':
@@ -241,21 +246,19 @@ const ca = {
   'onboarding.title': 'Us donem la benvinguda {orgName}.',
   'policy.accept':
     'Acepto les <terms>condicions d’ús</terms> i la <privacy>política de privadesa</privacy>',
-  'sidebar.applications': 'Aplicacions',
-  'sidebar.connections': 'Serveis connectats',
+  'sidebar.account': 'Compte',
+  'sidebar.activity': 'Activitat',
+  'sidebar.apps': 'Aplicacions',
   'sidebar.contactUs': 'Contacteu amb nosaltres',
   'sidebar.dashboard': 'Tauler',
   'sidebar.discover': 'Descobreix',
   'sidebar.faq': 'PMF',
+  'sidebar.favoriteApps': 'Aplicacions preferides',
+  'sidebar.files': 'Fitxers',
   'sidebar.help': 'Ajuda',
-  'sidebar.myAccount': 'El meu compte',
   'sidebar.privacyPolicy': 'Política de privadesa',
   'sidebar.support': 'Suport',
   'sidebar.termsOfService': 'Condicions d’ús',
-  'sidebar.yourAccount': 'El vostre compte',
-  'sidebar.yourActivity': 'La vostra activitat',
-  'sidebar.yourApps': 'Les vostres aplicacions',
-  'sidebar.yourFiles': 'Els vostres fitxers',
   'theme.setDark': 'Estableix el tema fosc',
   'theme.setLight': 'Estableix el tema clar',
   'underConstruction.title': 'En construcció',
@@ -270,13 +273,11 @@ const ca = {
   'validator.shared.messages.required': 'El camp {field} és obligatori.',
   'validator.shared.messages.terms.required':
     'Heu d’acceptar els termes del servei i la política de privadesa per a continuar.',
-  'yourApps.access.heading': 'Comprova quines aplicacions tenen accés',
-  'yourApps.access.link': 'Gestiona l’accés de les aplicacions',
-  'yourApps.access.text':
-    'Aquesta llista només mostra les aplicacions que heu marcat. Per a veure quines aplicacions tenen accés al compte i revocar-ne l’accés, aneu a la configuració del compte.',
   'yourApps.browse': 'Navega per les aplicacions',
+  'yourApps.discover.link': 'Descobriu més aplicacions',
+  'yourApps.discover.text': 'Trobeu aplicacions compatibles amb el vostre compte {orgName}.',
   'yourApps.empty':
-    'Encara no s’ha afegit cap aplicació. Cal obrir una aplicació i seleccionar «Afegeix a les aplicacions».',
+    'Encara no s’ha afegit cap aplicació. Cal obrir una aplicació i seleccionar «Afegiu a les aplicacions preferides».',
   'yourApps.subheading':
     'Les vostres aplicacions preferides. Guardem aquesta informació a les vostres dades públiques a {orgName}, per la qual cosa també es mostrarà en llocs com atstore.fyi.',
 } satisfies Record<string, string>

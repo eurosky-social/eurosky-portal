@@ -13,12 +13,8 @@ export default function ApplicationsPage({
 
   return (
     <>
-      <Head title={tPlain('sidebar.applications')} />
-      <PageHeader
-        className="mb-8"
-        description={t('apps.subheading')}
-        title={t('sidebar.applications')}
-      />
+      <Head title={tPlain('sidebar.apps')} />
+      <PageHeader className="mb-8" description={t('apps.subheading')} title={t('sidebar.apps')} />
       <Apps favorites={favorites} sections={sections} />
     </>
   )

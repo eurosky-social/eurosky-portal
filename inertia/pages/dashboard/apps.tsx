@@ -1,14 +1,11 @@
-import { useMemo } from 'react'
 import type { Data } from '@generated/data'
-import { ShieldCheckIcon } from '@heroicons/react/24/solid'
-import { Head, usePage } from '@inertiajs/react'
+import { Head } from '@inertiajs/react'
 import { AppGrid } from '~/components/AppGrid'
 import { Button } from '~/lib/button'
-import Card from '~/lib/card'
+import Card, { ClickableCard } from '~/lib/card'
+import { Link } from '~/lib/link'
 import { Text } from '~/lib/text'
 import type { InertiaProps } from '~/types'
-import { useAuth } from '~/utils/use_auth'
-import { NewTab } from '~/components/NewTab'
 import { PageHeader } from '~/components/PageHeader'
 import { useT } from '~/lib/i18n'
 
@@ -19,23 +16,12 @@ export default function YourApps({
   apps: Data.AppSummary[]
   favorites: Array<string>
 }>) {
-  const {
-    props: { authorizationServer },
-  } = usePage()
-  const user = useAuth()
   const { t, tPlain } = useT()
-
-  const manageAppsUrl = useMemo(() => {
-    return new URL(
-      '/account/u/' + encodeURIComponent(user.did) + '/apps',
-      authorizationServer
-    ).toString()
-  }, [authorizationServer, user.did])
 
   return (
     <div className="flex flex-col gap-y-6">
-      <Head title={tPlain('sidebar.yourApps')} />
-      <PageHeader description={t('yourApps.subheading')} title={t('sidebar.yourApps')} />
+      <Head title={tPlain('sidebar.favoriteApps')} />
+      <PageHeader description={t('yourApps.subheading')} title={t('sidebar.favoriteApps')} />
 
       {apps.length === 0 ? (
         <Card className="p-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -45,32 +31,14 @@ export default function YourApps({
           </Button>
         </Card>
       ) : (
-        <AppGrid apps={apps} favorites={favorites} />
+        <>
+          <AppGrid apps={apps} favorites={favorites} />
+          <ClickableCard as={Link} className="block p-4" route="discover.apps">
+            <p className="font-semibold text-ink dark:text-white">{t('yourApps.discover.link')}</p>
+            <Text>{t('yourApps.discover.text')}</Text>
+          </ClickableCard>
+        </>
       )}
-
-      <Card className="p-4 flex flex-row gap-3">
-        <ShieldCheckIcon
-          aria-hidden="true"
-          className="mt-1 size-5 shrink-0 text-neutral-500 dark:text-neutral-400"
-        />
-        <div>
-          <h2 className="text-base/6 font-semibold text-neutral-950 sm:text-sm/6 dark:text-white">
-            {t('yourApps.access.heading')}
-          </h2>
-          <Text>{t('yourApps.access.text')}</Text>
-          <Text>
-            <a
-              className="font-semibold text-neutral-950 underline dark:text-white"
-              href={manageAppsUrl}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              {t('yourApps.access.link')}
-              <NewTab />
-            </a>
-          </Text>
-        </div>
-      </Card>
     </div>
   )
 }

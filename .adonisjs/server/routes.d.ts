@@ -12,13 +12,12 @@ export type ScannedRoutes = {
     'account.create': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
     'account.show': { paramsTuple?: []; params?: {} }
+    'account.disconnect': { paramsTuple: [ParamValue]; params: {'clientId': ParamValue} }
     'account.dismiss_welcome': { paramsTuple?: []; params?: {} }
     'activity.show': { paramsTuple?: []; params?: {} }
     'activity.detail': { paramsTuple: [ParamValue,ParamValue]; params: {'collection': ParamValue,'rkey': ParamValue} }
     'discover.favorite': { paramsTuple: [ParamValue]; params: {'rkey': ParamValue} }
     'discover.unfavorite': { paramsTuple: [ParamValue]; params: {'rkey': ParamValue} }
-    'connections.show': { paramsTuple?: []; params?: {} }
-    'connections.destroy': { paramsTuple: [ParamValue]; params: {'clientId': ParamValue} }
     'dashboard.show': { paramsTuple?: []; params?: {} }
     'dashboard.apps': { paramsTuple?: []; params?: {} }
     'files.show': { paramsTuple?: []; params?: {} }
@@ -45,7 +44,6 @@ export type ScannedRoutes = {
     'account.show': { paramsTuple?: []; params?: {} }
     'activity.show': { paramsTuple?: []; params?: {} }
     'activity.detail': { paramsTuple: [ParamValue,ParamValue]; params: {'collection': ParamValue,'rkey': ParamValue} }
-    'connections.show': { paramsTuple?: []; params?: {} }
     'dashboard.show': { paramsTuple?: []; params?: {} }
     'dashboard.apps': { paramsTuple?: []; params?: {} }
     'files.show': { paramsTuple?: []; params?: {} }
@@ -67,7 +65,6 @@ export type ScannedRoutes = {
     'account.show': { paramsTuple?: []; params?: {} }
     'activity.show': { paramsTuple?: []; params?: {} }
     'activity.detail': { paramsTuple: [ParamValue,ParamValue]; params: {'collection': ParamValue,'rkey': ParamValue} }
-    'connections.show': { paramsTuple?: []; params?: {} }
     'dashboard.show': { paramsTuple?: []; params?: {} }
     'dashboard.apps': { paramsTuple?: []; params?: {} }
     'files.show': { paramsTuple?: []; params?: {} }
@@ -94,8 +91,8 @@ export type ScannedRoutes = {
     'oauth2.token': { paramsTuple?: []; params?: {} }
   }
   DELETE: {
+    'account.disconnect': { paramsTuple: [ParamValue]; params: {'clientId': ParamValue} }
     'discover.unfavorite': { paramsTuple: [ParamValue]; params: {'rkey': ParamValue} }
-    'connections.destroy': { paramsTuple: [ParamValue]; params: {'clientId': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

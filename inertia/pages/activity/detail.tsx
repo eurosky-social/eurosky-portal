@@ -130,7 +130,7 @@ export default function ActivityDetailPage({
             route="activity.show"
           >
             <ChevronLeftIcon aria-hidden="true" className="size-4 inline-block" />
-            {t('sidebar.yourActivity')}
+            {t('sidebar.activity')}
           </BackLink>
           {' / '}
           <span aria-current="page">{title}</span>

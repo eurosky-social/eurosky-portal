@@ -65,18 +65,18 @@ export default function FilesPage(properties: InertiaProps<FilesPageProperties>)
 
   return (
     <>
-      <Head title={tPlain('files.title')} />
+      <Head title={tPlain('sidebar.files')} />
       <div className="space-y-6">
         <PageHeader
-          description={
+          description={t('files.subtitle')}
+          status={
             state === 'syncing'
               ? t('files.syncing')
               : state === 'failed'
                 ? t('files.failed')
-                : t('files.subtitle')
+                : undefined
           }
-          live
-          title={t('files.title')}
+          title={t('sidebar.files')}
         />
         <UnderConstruction>{t('files.underConstruction.text')}</UnderConstruction>
         {state === 'ready' ? (

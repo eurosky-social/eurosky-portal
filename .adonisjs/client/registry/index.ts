@@ -56,6 +56,12 @@ const routes = {
     tokens: [[0,"account"]],
     types: placeholder as Registry['account.show']['types'],
   },
+  'account.disconnect': {
+    methods: ["DELETE"],
+    pattern: '/account/connections/:clientId',
+    tokens: [[0,"account"],[0,"connections"],[1,"clientId"]],
+    types: placeholder as Registry['account.disconnect']['types'],
+  },
   'account.dismiss_welcome': {
     methods: ["POST"],
     pattern: '/account/dismiss-welcome',
@@ -85,18 +91,6 @@ const routes = {
     pattern: '/apps/:rkey/favorite',
     tokens: [[0,"apps"],[1,"rkey"],[0,"favorite"]],
     types: placeholder as Registry['discover.unfavorite']['types'],
-  },
-  'connections.show': {
-    methods: ["GET","HEAD"],
-    pattern: '/connections',
-    tokens: [[0,"connections"]],
-    types: placeholder as Registry['connections.show']['types'],
-  },
-  'connections.destroy': {
-    methods: ["DELETE"],
-    pattern: '/connections/:clientId',
-    tokens: [[0,"connections"],[1,"clientId"]],
-    types: placeholder as Registry['connections.destroy']['types'],
   },
   'dashboard.show': {
     methods: ["GET","HEAD"],

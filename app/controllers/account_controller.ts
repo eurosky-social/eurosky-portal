@@ -5,8 +5,10 @@ import WelcomeDismissed from '#events/welcome_dismissed'
 import * as lexicon from '#lexicons/index'
 import Account from '#models/account'
 import legalService from '#services/legal_service'
+import oauth2Service from '#services/oauth2_service'
 import env from '#start/env'
 import LegalDocumentsTransformer from '#transformers/legal_documents_transformer'
+import { connectionValidator } from '#validators/connections'
 import { termsRequestValidator } from '#validators/legal'
 
 export default class RegistrationController {
@@ -62,7 +64,16 @@ export default class RegistrationController {
 
     const body = result?.body
 
+    const allowed = oauth2Service.isAllowed(user.did)
+    const client = allowed ? oauth2Service.getClient() : undefined
+    const connections = allowed ? await oauth2Service.listConnections(user.did) : undefined
+
     return inertia.render('account/show', {
+      connect:
+        client?.connectUrl && connections && !connections.some((d) => d.clientId === client.id)
+          ? { name: client.name, url: client.connectUrl }
+          : undefined,
+      connections,
       email: body?.email,
       emailStatus: body?.emailAuthFactor
         ? 'twoFactor'
@@ -70,6 +81,19 @@ export default class RegistrationController {
           ? 'confirmed'
           : 'unconfirmed',
     })
+  }
+
+  /**
+   * Disconnect a service (see `Oauth2Controller`);
+   * it then gets `session_invalidated`, which stops its transfers.
+   */
+  async disconnect({ auth, request, response }: HttpContext) {
+    const { did } = auth.getUserOrFail()
+    if (!oauth2Service.isAllowed(did)) return response.notFound()
+
+    const { params } = await request.validateUsing(connectionValidator)
+    await oauth2Service.disconnect(did, params.clientId)
+    return response.redirect().toRoute('account.show')
   }
 
   async dismissWelcome({ auth, logger, request, response }: HttpContext) {

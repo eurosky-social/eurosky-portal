@@ -33,7 +33,7 @@
   },
   {
     "question": "Comment gérer les paramètres de mon compte?",
-    "answer": "Depuis la barre latérale de Portal, utilisez « Gérer le compte » pour consulter les appareils connectés et les applications autorisées. Vous pouvez également y changer votre mot de passe. Dans une future version de Portal, ces paramètres seront disponibles directement dans Portal lui-même."
+    "answer": "Ouvrez « Compte » dans la barre latérale de Portal. Vous y voyez votre compte, avec des liens vers ses paramètres, où vous pouvez changer votre mot de passe et consulter vos appareils et les applications autorisées. Dans une future version de Portal, ces paramètres seront disponibles directement dans Portal lui-même."
   },
   {
     "question": "J’ai besoin d’aide, où dois-je aller?",

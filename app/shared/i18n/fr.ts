@@ -1,4 +1,8 @@
 const fr = {
+  'account.apps.link': 'Gérer l’accès des applications sur {host}',
+  'account.apps.text':
+    'Voyez quelles applications peuvent utiliser votre compte, et retirez-leur l’accès.',
+  'account.description': 'Qui vous êtes sur l’Atmosphère, et où vos données sont stockées.',
   'account.did': 'DID',
   'account.did.text':
     'C’est votre identifiant permanent sur l’Atmosphère. Il reste le même si vous changez de nom d’utilisateur ou d’hébergeur.',
@@ -13,7 +17,6 @@ const fr = {
   'account.manage.link': 'Gérer votre compte sur {host}',
   'account.manage.text': 'Modifiez votre adresse e-mail, votre mot de passe, et plus encore.',
   'account.noUsername': 'Aucun nom d’utilisateur',
-  'account.title': 'Votre compte',
   'account.username': 'Nom d’utilisateur',
   'account.username.text': 'C’est ainsi que les autres vous mentionnent et peuvent vous trouver.',
   'account.username.unconfirmed': 'Non confirmé',
@@ -23,13 +26,16 @@ const fr = {
   'activity.article.published': 'Publié: {date, date, medium} à {date, time, short}',
   'activity.article.tags': 'Étiquettes: {tags}',
   'activity.article.updated': 'Mis à jour: {date, date, medium} à {date, time, short}',
+  'activity.description':
+    'Vos publications, j’aime, abonnements et articles, depuis des applications comme Mu, Bluesky et Leaflet.',
   'activity.detail.followed': 'Vous avez suivi <user>cette personne</user>',
   'activity.detail.inReplyTo': 'En réponse à <user>cette personne</user>',
   'activity.detail.likedPostBy': 'Vous avez aimé une publication de <user>cette personne</user>',
   'activity.embed.notDisplayed': 'Impossible d’afficher cet élément intégré',
   'activity.embed.quoting': 'Cite <user>cette personne</user>',
+  'activity.empty':
+    'Rien ici pour l’instant. Publiez sur <mu>Mu</mu>, ou <apps>trouvez d’autres applications</apps>.',
   'activity.loadMore': 'Charger plus',
-  'activity.noRecords': 'Aucun élément trouvé.',
   'activity.showing':
     '{count, number} sur {total, plural, one {# activité} other {# activités}} affichée(s).',
   'activity.type.article': 'Article',
@@ -37,8 +43,8 @@ const fr = {
   'activity.type.like': 'J’aime',
   'activity.type.post': 'Publication',
   'activity.underConstruction.text':
-    'Votre fil d’activité est actuellement en développement. Certaines activités peuvent manquer. Nous en ajouterons prochainement.',
-  'apps.addFavoriteNamed': 'Ajouter {name} à vos applications',
+    'Certaines activités peuvent manquer. Nous l’améliorerons bientôt.',
+  'apps.addFavoriteNamed': 'Ajouter {name} aux applications favorites',
   'apps.category.bookmark': 'Signets',
   'apps.category.development': 'Développement',
   'apps.category.events': 'Événements',
@@ -50,9 +56,9 @@ const fr = {
   'apps.category.social': 'Social',
   'apps.category.sport': 'Sport',
   'apps.chooseAppToOpen': 'Choisissez une application pour ouvrir ceci',
-  'apps.detail.addFavorite': 'Ajouter à vos applications',
+  'apps.detail.addFavorite': 'Ajouter aux applications favorites',
   'apps.detail.explore': 'Explorer',
-  'apps.detail.removeFavorite': 'Retirer de vos applications',
+  'apps.detail.removeFavorite': 'Retirer des applications favorites',
   'apps.detail.seeAllReviews': 'Voir tous les avis',
   'apps.favoriteDenied':
     'Les favoris nécessitent votre autorisation pour être enregistrés dans votre compte.',
@@ -64,7 +70,7 @@ const fr = {
   'apps.madeInEurope': 'Fabriqué en Europe',
   'apps.openWith': 'Ouvrir avec {name}',
   'apps.rating': '{value} sur 5, {count, plural, one {# avis} other {# avis}}',
-  'apps.removeFavoriteNamed': 'Retirer {name} de vos applications',
+  'apps.removeFavoriteNamed': 'Retirer {name} des applications favorites',
   'apps.subheading': 'Parcourez les applications phares compatibles avec votre compte {orgName}.',
   'beta.giveFeedback': 'Donner votre avis',
   'beta.warning': '{productTitle} est en bêta. <feedback>Donnez votre avis</feedback>.',
@@ -82,9 +88,8 @@ const fr = {
   'createAccount.pageTitle': 'Créer un compte',
   'createAccount.subtitle': 'Avant de commencer, veuillez consulter et accepter nos conditions.',
   'createAccount.title': 'Créez votre compte {orgName}.',
-  'dashboard.activity.empty': 'Rien ici pour l’instant ; pourquoi ne pas publier sur Mu?',
   'dashboard.activity.heading': 'Activité récente',
-  'dashboard.activity.subheading': 'Votre dernière activité.',
+  'dashboard.activity.subheading': 'Vos dernières publications, j’aime, abonnements et articles.',
   'dashboard.activity.syncing':
     'Synchronisation de votre activité en cours, cela peut prendre un instant…',
   'dashboard.activity.viewAll': 'Voir toute l’activité',
@@ -96,12 +101,12 @@ const fr = {
   'dashboard.unconfirmedUsername': 'Nom d’utilisateur non confirmé',
   'dashboard.welcome.dismiss': 'Fermer',
   'dashboard.welcome.handle':
-    'Votre identifiant est <strong>{handle}</strong>, il vous permet de vous connecter partout dans l’Atmosphere.',
+    'Votre nom d’utilisateur est <strong>{handle}</strong> ; il vous permet de vous connecter partout dans l’Atmosphère.',
   'dashboard.welcome.heading': 'Bienvenue dans l’Atmosphere',
   'dashboard.welcome.text':
     '{orgName} est votre foyer européen sur l’Atmosphere – un réseau mondial d’applications et de services sociaux.',
-  'dashboard.yourApps.text': 'Vos applications favorites.',
-  'dashboard.yourApps.viewAll': 'Voir toutes vos applications',
+  'dashboard.yourApps.text': 'Ouvrez les applications que vous utilisez le plus.',
+  'dashboard.yourApps.viewAll': 'Voir toutes les applications favorites',
   'errors.E_TOO_MANY_REQUESTS': 'Trop de tentatives, veuillez réessayer dans une minute.',
   'errors.E_UNAUTHORIZED_ACCESS': 'Connectez-vous pour voir cette page.',
   'errors.notFound.title': 'Page introuvable',
@@ -140,9 +145,8 @@ const fr = {
   'files.subtitle':
     'Voyez combien de données votre compte utilise et parcourez les fichiers que les applications stockent pour vous.',
   'files.syncing': 'Synchronisation de vos fichiers, cela peut prendre un moment…',
-  'files.title': 'Fichiers',
   'files.underConstruction.text':
-    'Votre page de fichiers est en développement. Elle affiche les fichiers (parfois appelés « blobs »), comme les images et les vidéos, que des applications ont téléversés sur votre compte, mais pas encore leur provenance ni la raison de leur présence. Nous l’améliorerons bientôt.',
+    'Les fichiers n’indiquent pas encore leur provenance ni la raison de leur présence. Nous l’améliorerons bientôt.',
   'footer.about': 'À propos d’{orgName}',
   'footer.copyright': '© {year} {orgName}. Tous droits réservés.',
   'footer.foundation':
@@ -214,7 +218,7 @@ const fr = {
   'oauth2.account': 'Vous connectez {handle}.',
   'oauth2.allow': 'Autoriser',
   'oauth2.deny': 'Refuser',
-  'oauth2.disconnect': 'Vous pouvez le déconnecter à tout moment dans Services connectés.',
+  'oauth2.disconnect': 'Vous pouvez le déconnecter à tout moment sur la page de votre compte.',
   'oauth2.expired':
     'Cette demande a expiré, veuillez recommencer depuis le service que vous connectiez.',
   'oauth2.importScopesMissing':
@@ -242,21 +246,19 @@ const fr = {
   'onboarding.title': 'Bienvenue sur {orgName}.',
   'policy.accept':
     'J’accepte les <terms>conditions d’utilisation</terms> et la <privacy>politique de confidentialité</privacy>',
-  'sidebar.applications': 'Applications',
-  'sidebar.connections': 'Services connectés',
+  'sidebar.account': 'Compte',
+  'sidebar.activity': 'Activité',
+  'sidebar.apps': 'Applications',
   'sidebar.contactUs': 'Nous contacter',
   'sidebar.dashboard': 'Tableau de bord',
   'sidebar.discover': 'Découvrir',
   'sidebar.faq': 'FAQ',
+  'sidebar.favoriteApps': 'Applications favorites',
+  'sidebar.files': 'Fichiers',
   'sidebar.help': 'Aide',
-  'sidebar.myAccount': 'Mon compte',
   'sidebar.privacyPolicy': 'Politique de confidentialité',
   'sidebar.support': 'Assistance',
   'sidebar.termsOfService': 'Conditions d’utilisation',
-  'sidebar.yourAccount': 'Votre compte',
-  'sidebar.yourActivity': 'Votre activité',
-  'sidebar.yourApps': 'Vos applications',
-  'sidebar.yourFiles': 'Vos fichiers',
   'theme.setDark': 'Passer au thème sombre',
   'theme.setLight': 'Passer au thème clair',
   'underConstruction.title': 'En construction',
@@ -271,13 +273,11 @@ const fr = {
   'validator.shared.messages.required': 'Le champ {field} est requis.',
   'validator.shared.messages.terms.required':
     'Vous devez accepter les conditions d’utilisation et la politique de confidentialité pour continuer.',
-  'yourApps.access.heading': 'Vérifiez ce à quoi les applications ont accès',
-  'yourApps.access.link': 'Gérer l’accès des applications',
-  'yourApps.access.text':
-    'Cette liste n’affiche que les applications que vous avez marquées vous-même. Pour voir quelles applications ont accès à votre compte, et pour révoquer cet accès, rendez-vous dans les paramètres de votre compte.',
   'yourApps.browse': 'Parcourir les applications',
+  'yourApps.discover.link': 'Découvrir d’autres applications',
+  'yourApps.discover.text': 'Trouvez des applications compatibles avec votre compte {orgName}.',
   'yourApps.empty':
-    'Vous n’avez encore ajouté aucune application. Ouvrez une application et choisissez « Ajouter à vos applications ».',
+    'Vous n’avez encore ajouté aucune application. Ouvrez une application et choisissez « Ajouter aux applications favorites ».',
   'yourApps.subheading':
     'Vos applications favorites. Nous les enregistrons dans vos données publiques sur {orgName}, elles apparaissent donc aussi sur des sites comme atstore.fyi.',
 } satisfies Record<string, string>

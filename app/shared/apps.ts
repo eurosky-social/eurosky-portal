@@ -78,6 +78,11 @@ interface Launcher {
 export type ToAtUri = (url: URL) => AtUriParts | AtTagUriParts | undefined
 
 /**
+ * Mu.
+ */
+export const muRkey = '3mqmb7emiusy5'
+
+/**
  * Catalog.
  */
 export const apps: ReadonlyArray<CatalogApp> = [
@@ -233,7 +238,7 @@ export const apps: ReadonlyArray<CatalogApp> = [
   },
   // Mu
   {
-    atUri: 'at://did:plc:izttpdp3l6vss5crelt5kcux/fyi.atstore.listing.detail/3mqmb7emiusy5',
+    atUri: `at://did:plc:izttpdp3l6vss5crelt5kcux/fyi.atstore.listing.detail/${muRkey}`,
     category: 'apps.category.social',
     featured: true,
     launcher: {
