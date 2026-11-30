@@ -23,6 +23,7 @@ router
 
 router
   .group(() => {
+    router.get('/account', [controllers.Account, 'show'])
     router.post('/account/dismiss-welcome', [controllers.Account, 'dismissWelcome'])
     router.get('/activity', [controllers.Activity, 'show'])
     router

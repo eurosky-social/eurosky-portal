@@ -50,6 +50,12 @@ const routes = {
     tokens: [[0,"login"]],
     types: placeholder as Registry['auth.login']['types'],
   },
+  'account.show': {
+    methods: ["GET","HEAD"],
+    pattern: '/account',
+    tokens: [[0,"account"]],
+    types: placeholder as Registry['account.show']['types'],
+  },
   'account.dismiss_welcome': {
     methods: ["POST"],
     pattern: '/account/dismiss-welcome',
