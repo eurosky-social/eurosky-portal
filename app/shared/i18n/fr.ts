@@ -27,10 +27,12 @@ const fr = {
   'activity.article.tags': 'Étiquettes: {tags}',
   'activity.article.updated': 'Mis à jour: {date, date, medium} à {date, time, short}',
   'activity.description':
-    'Vos publications, j’aime, abonnements et articles, depuis des applications comme Mu, Bluesky et Leaflet.',
+    'Vos publications, republications, j’aime, abonnements et articles, depuis des applications comme Mu, Bluesky et Leaflet.',
   'activity.detail.followed': 'Vous avez suivi <user>cette personne</user>',
   'activity.detail.inReplyTo': 'En réponse à <user>cette personne</user>',
   'activity.detail.likedPostBy': 'Vous avez aimé une publication de <user>cette personne</user>',
+  'activity.detail.repostedPostBy':
+    'Vous avez republié une publication de <user>cette personne</user>',
   'activity.embed.notDisplayed': 'Impossible d’afficher cet élément intégré',
   'activity.embed.quoting': 'Cite <user>cette personne</user>',
   'activity.empty':
@@ -42,6 +44,7 @@ const fr = {
   'activity.type.follow': 'Abonnement',
   'activity.type.like': 'J’aime',
   'activity.type.post': 'Publication',
+  'activity.type.repost': 'Republication',
   'activity.underConstruction.text':
     'Certaines activités peuvent manquer. Nous l’améliorerons bientôt.',
   'apps.addFavoriteNamed': 'Ajouter {name} aux applications favorites',
@@ -89,7 +92,8 @@ const fr = {
   'createAccount.subtitle': 'Avant de commencer, veuillez consulter et accepter nos conditions.',
   'createAccount.title': 'Créez votre compte {orgName}.',
   'dashboard.activity.heading': 'Activité récente',
-  'dashboard.activity.subheading': 'Vos dernières publications, j’aime, abonnements et articles.',
+  'dashboard.activity.subheading':
+    'Vos dernières publications, republications, j’aime, abonnements et articles.',
   'dashboard.activity.syncing':
     'Synchronisation de votre activité en cours, cela peut prendre un instant…',
   'dashboard.activity.viewAll': 'Voir toute l’activité',

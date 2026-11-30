@@ -26,10 +26,11 @@ const nl = {
   'activity.article.tags': 'Tags: {tags}',
   'activity.article.updated': 'Bijgewerkt: {date, date, medium} om {date, time, short}',
   'activity.description':
-    'Je berichten, likes, wie je volgt en artikelen, uit apps zoals Mu, Bluesky en Leaflet.',
+    'Je berichten, reposts, likes, wie je volgt en artikelen, uit apps zoals Mu, Bluesky en Leaflet.',
   'activity.detail.followed': 'Je volgde <user>hen</user>',
   'activity.detail.inReplyTo': 'Als reactie op <user>hen</user>',
   'activity.detail.likedPostBy': 'Je vond een bericht leuk van <user>hen</user>',
+  'activity.detail.repostedPostBy': 'Je hebt een bericht van <user>hen</user> gerepost',
   'activity.embed.notDisplayed': 'Kon deze embed niet weergeven',
   'activity.embed.quoting': 'Citeert <user>hen</user>',
   'activity.empty':
@@ -41,6 +42,7 @@ const nl = {
   'activity.type.follow': 'Volgen',
   'activity.type.like': 'Vind ik leuk',
   'activity.type.post': 'Bericht',
+  'activity.type.repost': 'Repost',
   'activity.underConstruction.text':
     'Sommige activiteiten kunnen ontbreken. We verbeteren dit binnenkort.',
   'apps.addFavoriteNamed': 'Voeg {name} toe aan favoriete apps',
@@ -86,7 +88,8 @@ const nl = {
   'createAccount.subtitle': 'Voor we beginnen, bekijk en accepteer je onze voorwaarden.',
   'createAccount.title': 'Maak je {orgName} account aan.',
   'dashboard.activity.heading': 'Recente activiteiten',
-  'dashboard.activity.subheading': 'Je laatste berichten, likes, wie je volgt en artikelen.',
+  'dashboard.activity.subheading':
+    'Je laatste berichten, reposts, likes, wie je volgt en artikelen.',
   'dashboard.activity.syncing': 'Je activiteiten worden gesynchroniseerd, dit kan even duren…',
   'dashboard.activity.viewAll': 'Alle activiteiten bekijken',
   'dashboard.featuredApps.browseMore': 'Meer apps bekijken',

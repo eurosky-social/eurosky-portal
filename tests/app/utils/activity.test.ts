@@ -18,6 +18,11 @@ const like = lexicon.app.bsky.feed.like.$parse({
     uri: 'at://did:web:a.com/app.bsky.feed.post/b',
   },
 })
+const repost = lexicon.app.bsky.feed.repost.$parse({
+  $type: 'app.bsky.feed.repost',
+  createdAt,
+  subject: like.subject,
+})
 const follow = lexicon.app.bsky.graph.follow.$parse({
   $type: 'app.bsky.graph.follow',
   createdAt,
@@ -37,8 +42,14 @@ test('isSupportedCollection', function () {
     assert.equal(result, true)
   })
 
-  test('should not support reposts', function () {
+  test('should support reposts', function () {
     const result = isSupportedCollection('app.bsky.feed.repost')
+
+    assert.equal(result, true)
+  })
+
+  test('should not support blocks', function () {
+    const result = isSupportedCollection('app.bsky.graph.block')
 
     assert.equal(result, false)
   })
@@ -59,6 +70,18 @@ test('toPreview', function () {
 
   test('should have `createdAt` for likes', function () {
     const result = toPreview(like).createdAt?.toMillis()
+
+    assert.equal(result, Date.parse(createdAt))
+  })
+
+  test('should not have text for reposts', function () {
+    const result = toPreview(repost).text
+
+    assert.equal(result, undefined)
+  })
+
+  test('should have `createdAt` for reposts', function () {
+    const result = toPreview(repost).createdAt?.toMillis()
 
     assert.equal(result, Date.parse(createdAt))
   })
@@ -102,7 +125,7 @@ test('toValue', function () {
   })
 
   test('should not return records of unsupported collections', function () {
-    const result = toValue('app.bsky.feed.repost', { $type: 'app.bsky.feed.repost' })
+    const result = toValue('app.bsky.graph.block', { $type: 'app.bsky.graph.block' })
 
     assert.equal(result, undefined)
   })

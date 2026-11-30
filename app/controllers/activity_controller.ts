@@ -72,7 +72,8 @@ export default class ActivityController {
   // Fetch what is interacted with.
   async #fetchRelated(activity: ActivityDetail): Promise<Related> {
     switch (activity.$type) {
-      case 'app.bsky.feed.like': {
+      case 'app.bsky.feed.like':
+      case 'app.bsky.feed.repost': {
         const post = await this.#bskyApp.getPost(activity.openUri)
         return { post }
       }
