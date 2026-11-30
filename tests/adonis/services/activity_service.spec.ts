@@ -37,13 +37,13 @@ const undatedPost = {
   uri: `at://${did}/app.bsky.feed.post/e`,
 } as const
 // Not a supported collection.
-const repost = {
+const block = {
   ...post,
-  collection: 'app.bsky.feed.repost',
+  collection: 'app.bsky.graph.block',
   createdAt: DateTime.fromISO('2026-01-03'),
   rkey: 'f',
   text: 'f',
-  uri: `at://${did}/app.bsky.feed.repost/f`,
+  uri: `at://${did}/app.bsky.graph.block/f`,
 } as const
 
 test.group('services / activity / getRecords', function (group) {
@@ -103,7 +103,7 @@ test.group('services / activity / getRecords', function (group) {
 
   test('should not list unsupported collections', async function ({ assert }) {
     await Account.create({ did, lastActivitySyncAt: indexedAt })
-    await ActivityRecord.createMany([post, repost])
+    await ActivityRecord.createMany([post, block])
     const result = await activityService.getRecords({ did, ip })
     const activities = 'activities' in result ? result.activities : []
 
@@ -117,7 +117,7 @@ test.group('services / activity / getRecords', function (group) {
 
   test('should not let unsupported collections take up slots', async function ({ assert }) {
     await Account.create({ did, lastActivitySyncAt: indexedAt })
-    await ActivityRecord.createMany([post, repost])
+    await ActivityRecord.createMany([post, block])
     const result = await activityService.getRecords({ did, ip, limit: 1 })
     const activities = 'activities' in result ? result.activities : []
 
@@ -131,7 +131,7 @@ test.group('services / activity / getRecords', function (group) {
 
   test('should not count unsupported collections in `total`', async function ({ assert }) {
     await Account.create({ did, lastActivitySyncAt: indexedAt })
-    await ActivityRecord.createMany([post, repost])
+    await ActivityRecord.createMany([post, block])
     const result = await activityService.getRecords({ did, ip })
     const total = 'total' in result ? result.total : undefined
 
@@ -238,6 +238,27 @@ test.group('services / activity / with a PDS', function (group) {
       [['app.bsky.feed.post', 'a']]
     )
     assert.isNotNull(account.lastActivitySyncAt)
+  })
+
+  test('should backfill reposts from the repo', async function ({ assert }) {
+    const { did, repo } = await signIn()
+    const { cid, uri } = await repo.create(lexicon.app.bsky.feed.post.main, {
+      createdAt: '2026-01-01T00:00:00.000Z',
+      text: 'a',
+    })
+    await repo.create(lexicon.app.bsky.feed.repost.main, {
+      createdAt: '2026-01-02T00:00:00.000Z',
+      subject: { cid, uri },
+    })
+    await activityService.backfill(did)
+    const rows = await ActivityRecord.query().where('did', did).orderBy('collection')
+
+    assert.deepEqual(
+      rows.map(function (row) {
+        return row.collection
+      }),
+      ['app.bsky.feed.post', 'app.bsky.feed.repost']
+    )
   })
 
   test('should stop when aborted', async function ({ assert }) {

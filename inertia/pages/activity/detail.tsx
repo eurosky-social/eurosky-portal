@@ -37,6 +37,7 @@ export default function ActivityDetailPage({
 
   switch ($type) {
     case 'app.bsky.feed.like':
+    case 'app.bsky.feed.repost': {
       actions = <OpenWith uri={activity.openUri} />
       detail = (
         <div className="flex items-start gap-3">
@@ -48,11 +49,16 @@ export default function ActivityDetailPage({
           ) : undefined}
           <div>
             <p className="text-sm text-neutral-900 dark:text-white">
-              {t('activity.detail.likedPostBy', {
-                user() {
-                  return <UserName user={post?.author} />
-                },
-              })}
+              {t(
+                $type === 'app.bsky.feed.repost'
+                  ? 'activity.detail.repostedPostBy'
+                  : 'activity.detail.likedPostBy',
+                {
+                  user() {
+                    return <UserName user={post?.author} />
+                  },
+                }
+              )}
             </p>
             {post?.text ? (
               <p className="my-1 line-clamp-1 text-sm text-neutral-500 dark:text-neutral-400">
@@ -62,8 +68,11 @@ export default function ActivityDetailPage({
           </div>
         </div>
       )
-      title = tPlain('activity.type.like')
+      title = tPlain(
+        $type === 'app.bsky.feed.repost' ? 'activity.type.repost' : 'activity.type.like'
+      )
       break
+    }
     case 'app.bsky.feed.post':
       actions = <OpenWith uri={activity.openUri} />
       detail = (

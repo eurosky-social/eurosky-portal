@@ -1,5 +1,12 @@
 import clsx from 'clsx'
-import { Heart, type LucideIcon, MessageSquareText, Newspaper, UserPlus } from 'lucide-react'
+import {
+  Heart,
+  type LucideIcon,
+  MessageSquareText,
+  Newspaper,
+  Repeat2,
+  UserPlus,
+} from 'lucide-react'
 import type { ActivityRow } from '#services/activity_service'
 import type { MessageKey } from '#shared/i18n'
 import type { SupportedCollection } from '#utils/activity'
@@ -11,6 +18,7 @@ import { useT } from '~/lib/i18n'
 const icons = {
   'app.bsky.feed.like': Heart,
   'app.bsky.feed.post': MessageSquareText,
+  'app.bsky.feed.repost': Repeat2,
   'app.bsky.graph.follow': UserPlus,
   'site.standard.document': Newspaper,
 } satisfies Record<SupportedCollection, LucideIcon>
@@ -18,6 +26,7 @@ const icons = {
 const labelKeys = {
   'app.bsky.feed.like': 'activity.type.like',
   'app.bsky.feed.post': 'activity.type.post',
+  'app.bsky.feed.repost': 'activity.type.repost',
   'app.bsky.graph.follow': 'activity.type.follow',
   'site.standard.document': 'activity.type.article',
 } satisfies Record<SupportedCollection, MessageKey>

@@ -8,6 +8,7 @@ import * as lexicon from '#lexicons/index'
 export type Activity =
   | lexicon.app.bsky.feed.like.Main
   | lexicon.app.bsky.feed.post.Main
+  | lexicon.app.bsky.feed.repost.Main
   | lexicon.app.bsky.graph.follow.Main
   | lexicon.site.standard.document.Main
 
@@ -48,6 +49,7 @@ export function isSupportedCollection(value: unknown): value is SupportedCollect
 export const supportedCollections = [
   'app.bsky.feed.like',
   'app.bsky.feed.post',
+  'app.bsky.feed.repost',
   'app.bsky.graph.follow',
   'site.standard.document',
 ] as const satisfies ReadonlyArray<NsidString>
@@ -91,6 +93,8 @@ export function toPreview(value: Activity): Preview {
       return { createdAt, text: undefined }
     case 'app.bsky.feed.post':
       return { createdAt, text: value.text }
+    case 'app.bsky.feed.repost':
+      return { createdAt, text: undefined }
     case 'app.bsky.graph.follow':
       return { createdAt, text: undefined }
     case 'site.standard.document':
@@ -113,6 +117,8 @@ export function toCreatedAt(value: Activity): DateTime<true> | undefined {
     case 'app.bsky.feed.like':
       return toDate(value.createdAt)
     case 'app.bsky.feed.post':
+      return toDate(value.createdAt)
+    case 'app.bsky.feed.repost':
       return toDate(value.createdAt)
     case 'app.bsky.graph.follow':
       return toDate(value.createdAt)
@@ -139,6 +145,8 @@ export function toValue(collection: NsidString, value: unknown): Activity | unde
       return lexicon.app.bsky.feed.like.$ifMatches(value)
     case 'app.bsky.feed.post':
       return lexicon.app.bsky.feed.post.$ifMatches(value)
+    case 'app.bsky.feed.repost':
+      return lexicon.app.bsky.feed.repost.$ifMatches(value)
     case 'app.bsky.graph.follow':
       return lexicon.app.bsky.graph.follow.$ifMatches(value)
     case 'site.standard.document':

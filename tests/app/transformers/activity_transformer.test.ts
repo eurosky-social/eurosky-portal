@@ -33,6 +33,17 @@ test('ActivityTransformer', function () {
     })
   })
 
+  test('should open the subject of reposts', function () {
+    const repost = { $type: 'app.bsky.feed.repost', createdAt, subject } as const
+    const result = new ActivityTransformer(repost, context).toObject()
+
+    assert.deepEqual(result, {
+      $type: 'app.bsky.feed.repost',
+      createdAt: iso,
+      openUri: subject.uri,
+    })
+  })
+
   test('should open posts themselves, with what they reply to', function () {
     const post = {
       $type: 'app.bsky.feed.post',

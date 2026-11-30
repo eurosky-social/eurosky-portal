@@ -37,6 +37,7 @@ export default class ActivityTransformer extends BaseTransformer<Activity> {
 
     switch ($type) {
       case 'app.bsky.feed.like':
+      case 'app.bsky.feed.repost':
         return new AppBskyFeedLike(resource).toObject()
       case 'app.bsky.feed.post':
         return new AppBskyFeedPost(resource, this.#context).toObject()
@@ -50,7 +51,9 @@ export default class ActivityTransformer extends BaseTransformer<Activity> {
   }
 }
 
-class AppBskyFeedLike extends BaseTransformer<lexicon.app.bsky.feed.like.Main> {
+class AppBskyFeedLike extends BaseTransformer<
+  lexicon.app.bsky.feed.like.Main | lexicon.app.bsky.feed.repost.Main
+> {
   toObject() {
     return {
       ...this.pick(this.resource, ['$type']),

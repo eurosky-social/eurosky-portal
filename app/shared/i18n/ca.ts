@@ -27,10 +27,11 @@ const ca = {
   'activity.article.tags': 'Etiquetes: {tags}',
   'activity.article.updated': 'Actualitzat: {date, date, medium} a les {date, time, short}',
   'activity.description':
-    'Les vostres publicacions, m’agrades, seguiments i articles, d’aplicacions com Mu, Bluesky i Leaflet.',
+    'Les vostres publicacions, republicacions, m’agrades, seguiments i articles, d’aplicacions com Mu, Bluesky i Leaflet.',
   'activity.detail.followed': 'Heu començat a seguir <user>aquest compte</user>',
   'activity.detail.inReplyTo': 'En resposta a <user>aquest compte</user>',
   'activity.detail.likedPostBy': 'Us ha agradat una publicació d’<user>aquest compte</user>',
+  'activity.detail.repostedPostBy': 'Heu republicat una publicació d’<user>aquest compte</user>',
   'activity.embed.notDisplayed': 'No s’ha pogut mostrar aquest contingut inserit',
   'activity.embed.quoting': 'Citant <user>aquest compte</user>',
   'activity.empty':
@@ -42,6 +43,7 @@ const ca = {
   'activity.type.follow': 'Segueix',
   'activity.type.like': 'M’agrada',
   'activity.type.post': 'Publicació',
+  'activity.type.repost': 'Republicació',
   'activity.underConstruction.text':
     'És possible que hi falti part de la vostra activitat. Aviat ho millorarem.',
   'apps.addFavoriteNamed': 'Afegiu {name} a les aplicacions preferides',
@@ -89,7 +91,7 @@ const ca = {
   'createAccount.title': 'Creeu el compte {orgName}.',
   'dashboard.activity.heading': 'Activitat recent',
   'dashboard.activity.subheading':
-    'Les vostres darreres publicacions, m’agrades, seguiments i articles.',
+    'Les vostres darreres publicacions, republicacions, m’agrades, seguiments i articles.',
   'dashboard.activity.syncing':
     'S’està sincronitzant la vostra activitat, això pot trigar una estona…',
   'dashboard.activity.viewAll': 'Visualitza tota l’activitat',

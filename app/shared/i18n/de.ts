@@ -27,10 +27,11 @@ const de = {
   'activity.article.tags': 'Schlagwörter: {tags}',
   'activity.article.updated': 'Aktualisiert: {date, date, medium} um {date, time, short}',
   'activity.description':
-    'Deine Beiträge, Likes, wem du folgst und Artikel, aus Apps wie Mu, Bluesky und Leaflet.',
+    'Deine Beiträge, Reposts, Likes, wem du folgst und Artikel, aus Apps wie Mu, Bluesky und Leaflet.',
   'activity.detail.followed': 'Du bist <user>dieser Person</user> gefolgt',
   'activity.detail.inReplyTo': 'Als Antwort auf <user>diese Person</user>',
   'activity.detail.likedPostBy': 'Dir hat ein Beitrag von <user>dieser Person</user> gefallen',
+  'activity.detail.repostedPostBy': 'Du hast einen Beitrag von <user>dieser Person</user> repostet',
   'activity.embed.notDisplayed': 'Dieses eingebettete Element konnte nicht angezeigt werden',
   'activity.embed.quoting': 'Zitiert <user>diese Person</user>',
   'activity.empty':
@@ -42,6 +43,7 @@ const de = {
   'activity.type.follow': 'Folgen',
   'activity.type.like': 'Gefällt mir',
   'activity.type.post': 'Beitrag',
+  'activity.type.repost': 'Repost',
   'activity.underConstruction.text': 'Es können Aktivitäten fehlen. Wir verbessern das bald.',
   'apps.addFavoriteNamed': 'Füge {name} zu den Lieblings-Apps hinzu',
   'apps.category.bookmark': 'Lesezeichen',
@@ -89,7 +91,8 @@ const de = {
     'Bevor wir beginnen, lies dir bitte unsere Bedingungen durch und akzeptiere sie.',
   'createAccount.title': 'Erstelle dein {orgName}-Konto.',
   'dashboard.activity.heading': 'Neueste Aktivität',
-  'dashboard.activity.subheading': 'Deine neuesten Beiträge, Likes, wem du folgst und Artikel.',
+  'dashboard.activity.subheading':
+    'Deine neuesten Beiträge, Reposts, Likes, wem du folgst und Artikel.',
   'dashboard.activity.syncing':
     'Deine Aktivität wird synchronisiert, das kann einen Moment dauern…',
   'dashboard.activity.viewAll': 'Alle Aktivitäten ansehen',
