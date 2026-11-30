@@ -2,6 +2,12 @@ const en = {
   'account.did': 'DID',
   'account.did.text':
     'This is your permanent identifier on the Atmosphere. It stays the same when you change your username or where your data is stored.',
+  'account.email': 'Email',
+  'account.email.confirm': 'Confirm your email on {host}',
+  'account.email.text':
+    'This is where your data server sends codes, such as to reset your password.',
+  'account.email.twoFactor': 'Two-factor sign-in',
+  'account.email.unconfirmed': 'Not confirmed',
   'account.host': 'Data server',
   'account.host.text': 'This is where your activity and files are stored.',
   'account.manage.link': 'Manage your account on {host}',

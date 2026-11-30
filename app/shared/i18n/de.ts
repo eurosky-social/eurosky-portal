@@ -2,6 +2,12 @@ const de = {
   'account.did': 'DID',
   'account.did.text':
     'Das ist deine permanente Kennung in der Atmosphere. Sie bleibt gleich, wenn du deinen Benutzernamen oder Host änderst.',
+  'account.email': 'E-Mail',
+  'account.email.confirm': 'Bestätige deine E-Mail auf {host}',
+  'account.email.text':
+    'Hierhin schickt dein Datenserver Codes, etwa um dein Passwort zurückzusetzen.',
+  'account.email.twoFactor': 'Zwei-Faktor-Anmeldung',
+  'account.email.unconfirmed': 'Nicht bestätigt',
   'account.host': 'Datenserver',
   'account.host.text': 'Hier werden deine Aktivitäten und Dateien gespeichert.',
   'account.manage.link': 'Konto auf {host} verwalten',

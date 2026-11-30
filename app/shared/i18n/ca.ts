@@ -2,6 +2,12 @@ const ca = {
   'account.did': 'DID',
   'account.did.text':
     'És el vostre identificador permanent a l’Atmosfera. No canvia si canvieu el nom d’usuari o l’allotjament.',
+  'account.email': 'Correu electrònic',
+  'account.email.confirm': 'Confirmeu el correu a {host}',
+  'account.email.text':
+    'Aquí és on el vostre servidor de dades envia codis, per exemple per restablir la contrasenya.',
+  'account.email.twoFactor': 'Inici de sessió en dos passos',
+  'account.email.unconfirmed': 'No confirmat',
   'account.host': 'Servidor de dades',
   'account.host.text': 'Aquí és on es desen la vostra activitat i els vostres fitxers.',
   'account.manage.link': 'Gestioneu el compte a {host}',

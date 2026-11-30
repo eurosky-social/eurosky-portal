@@ -4,3 +4,4 @@
 
 export * as createAccount from './server/createAccount.ts'
 export * as deactivateAccount from './server/deactivateAccount.ts'
+export * as getSession from './server/getSession.ts'
