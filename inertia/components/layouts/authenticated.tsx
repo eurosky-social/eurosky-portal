@@ -1,6 +1,6 @@
 import type { Data } from '@generated/data'
 import { usePage } from '@inertiajs/react'
-import { type ReactElement, useMemo } from 'react'
+import type { ReactElement } from 'react'
 import DashboardNavbar from '~/components/DashboardNavbar'
 import {
   Sidebar,
@@ -26,7 +26,6 @@ import { Button } from '~/lib/button'
 import BetaWarning from '~/components/BetaWarning'
 import { FlashError } from '~/components/FlashError'
 import { Footer } from '~/components/Footer'
-import { NewTab } from '~/components/NewTab'
 import { LanguageToggle } from '~/components/LanguageToggle'
 import { ThemeToggle } from '~/components/ThemeToggle'
 import { SkipLink } from '~/components/SkipLink'
@@ -34,14 +33,10 @@ import { useT } from '~/lib/i18n'
 
 export function AuthenticatedLayout(props: { children: ReactElement<Data.SharedProps> }) {
   const {
-    props: { authorizationServer, showConnections },
+    props: { showConnections },
     url,
   } = usePage()
   const { t, tPlain } = useT()
-
-  const manageUrl = useMemo(() => {
-    return new URL('/account', authorizationServer).toString()
-  }, [authorizationServer])
 
   return (
     <>
@@ -63,6 +58,10 @@ export function AuthenticatedLayout(props: { children: ReactElement<Data.SharedP
                     <HomeIcon />
                     <SidebarLabel>{t('sidebar.dashboard')}</SidebarLabel>
                   </SidebarItem>
+                  <SidebarItem route="account.show" current={url == '/account'}>
+                    <Cog6ToothIcon />
+                    <SidebarLabel>{t('sidebar.yourAccount')}</SidebarLabel>
+                  </SidebarItem>
                   <SidebarItem route="activity.show" current={url.startsWith('/activity')}>
                     <ClockIcon />
                     <SidebarLabel>{t('sidebar.yourActivity')}</SidebarLabel>
@@ -81,13 +80,6 @@ export function AuthenticatedLayout(props: { children: ReactElement<Data.SharedP
                       <SidebarLabel>{t('sidebar.connections')}</SidebarLabel>
                     </SidebarItem>
                   )}
-                  <SidebarItem href={manageUrl} target="_blank" as={'a'}>
-                    <Cog6ToothIcon />
-                    <SidebarLabel>
-                      {t('sidebar.manageAccount')}
-                      <NewTab />
-                    </SidebarLabel>
-                  </SidebarItem>
                 </SidebarSection>
                 <SidebarHeading className="mt-10 font-bold">{t('sidebar.discover')}</SidebarHeading>
                 <SidebarSection>

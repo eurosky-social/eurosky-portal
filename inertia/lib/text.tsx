@@ -22,3 +22,15 @@ export function TextLink({ className, ...props }: React.ComponentPropsWithoutRef
     />
   )
 }
+
+export function Code({ className, ...props }: React.ComponentPropsWithoutRef<'code'>) {
+  return (
+    <code
+      {...props}
+      className={clsx(
+        className,
+        'box-decoration-clone rounded-sm border border-neutral-950/10 bg-neutral-950/2.5 px-1.5 py-0.5 text-sm font-medium text-neutral-950 sm:text-[0.8125rem] dark:border-white/20 dark:bg-white/5 dark:text-white'
+      )}
+    />
+  )
+}

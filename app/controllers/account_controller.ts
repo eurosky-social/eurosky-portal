@@ -51,6 +51,10 @@ export default class RegistrationController {
     return response.redirect().toIntendedRoute('dashboard.show')
   }
 
+  async show({ inertia }: HttpContext) {
+    return inertia.render('account/show', {})
+  }
+
   async dismissWelcome({ auth, logger, request, response }: HttpContext) {
     const account = await auth.getUserOrFail().getAccount()
     await account

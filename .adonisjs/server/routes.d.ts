@@ -11,6 +11,7 @@ export type ScannedRoutes = {
     'home': { paramsTuple?: []; params?: {} }
     'account.create': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
+    'account.show': { paramsTuple?: []; params?: {} }
     'account.dismiss_welcome': { paramsTuple?: []; params?: {} }
     'activity.show': { paramsTuple?: []; params?: {} }
     'activity.detail': { paramsTuple: [ParamValue,ParamValue]; params: {'collection': ParamValue,'rkey': ParamValue} }
@@ -41,6 +42,7 @@ export type ScannedRoutes = {
     'home': { paramsTuple?: []; params?: {} }
     'account.create': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
+    'account.show': { paramsTuple?: []; params?: {} }
     'activity.show': { paramsTuple?: []; params?: {} }
     'activity.detail': { paramsTuple: [ParamValue,ParamValue]; params: {'collection': ParamValue,'rkey': ParamValue} }
     'connections.show': { paramsTuple?: []; params?: {} }
@@ -62,6 +64,7 @@ export type ScannedRoutes = {
     'home': { paramsTuple?: []; params?: {} }
     'account.create': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
+    'account.show': { paramsTuple?: []; params?: {} }
     'activity.show': { paramsTuple?: []; params?: {} }
     'activity.detail': { paramsTuple: [ParamValue,ParamValue]; params: {'collection': ParamValue,'rkey': ParamValue} }
     'connections.show': { paramsTuple?: []; params?: {} }
