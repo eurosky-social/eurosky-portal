@@ -16,6 +16,9 @@ const fr = {
   'account.title': 'Votre compte',
   'account.username': 'Nom d’utilisateur',
   'account.username.text': 'C’est ainsi que les autres vous mentionnent et peuvent vous trouver.',
+  'account.username.unconfirmed': 'Non confirmé',
+  'account.username.unconfirmedText':
+    'Nous ne pouvons pas confirmer votre nom d’utilisateur. <link>En savoir plus</link>',
   'activity.article.by': 'Par {contributors}',
   'activity.article.published': 'Publié: {date, date, medium} à {date, time, short}',
   'activity.article.tags': 'Étiquettes: {tags}',
@@ -90,12 +93,7 @@ const fr = {
   'dashboard.featuredApps.text': 'Votre compte {orgName} fonctionne avec toutes ces applications.',
   'dashboard.greeting.plain': 'Bon retour !',
   'dashboard.greeting.withName': 'Bon retour, {name} !',
-  'dashboard.invalidHandle.text':
-    'Il semble que vous ayez tenté de modifier votre identifiant, et nous ne pouvons pas le vérifier. <link>En savoir plus</link>',
-  'dashboard.invalidHandle.title': 'Votre identifiant est actuellement invalide',
-  'dashboard.stats.followers': 'Abonnés',
-  'dashboard.stats.following': 'Abonnements',
-  'dashboard.stats.posts': 'Publications',
+  'dashboard.unconfirmedUsername': 'Nom d’utilisateur non confirmé',
   'dashboard.welcome.dismiss': 'Fermer',
   'dashboard.welcome.handle':
     'Votre identifiant est <strong>{handle}</strong>, il vous permet de vous connecter partout dans l’Atmosphere.',

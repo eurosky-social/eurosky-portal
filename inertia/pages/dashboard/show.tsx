@@ -3,8 +3,10 @@ import { Head, router as inertiaRouter } from '@inertiajs/react'
 import type { ActivityRow, GetRecordsResult } from '#services/activity_service'
 import { ActivityList } from '~/components/ActivityList'
 import { UserAvatar } from '~/components/UserAvatar'
+import { Badge } from '~/lib/badge'
 import { Button } from '~/lib/button'
-import Card from '~/lib/card'
+import Card, { ClickableCard } from '~/lib/card'
+import { Link } from '~/lib/link'
 import { Text } from '~/lib/text'
 import type { InertiaProps } from '~/types'
 import { useAuth } from '~/utils/use_auth'
@@ -13,11 +15,7 @@ import { AppGrid } from '~/components/AppGrid'
 import { client } from '~/client'
 import { useRouter } from '@adonisjs/inertia/react'
 import { INVALID_HANDLE } from '@atproto/syntax'
-import { links } from '#shared/links'
-import { ExclamationTriangleIcon } from '@heroicons/react/20/solid'
-import { NewTab } from '~/components/NewTab'
 import { useT } from '~/lib/i18n'
-import { formatNumber } from '~/utils/number'
 
 export default function Dashboard({
   activities,
@@ -38,7 +36,7 @@ export default function Dashboard({
 }>) {
   const user = useAuth()
   const router = useRouter()
-  const { locale, t, tPlain } = useT()
+  const { t, tPlain } = useT()
   const isHandleInvalid = user.handle === INVALID_HANDLE
 
   const dismissWelcome = useCallback(async () => {
@@ -58,36 +56,6 @@ export default function Dashboard({
     <div className="flex flex-col gap-y-8">
       <Head title={tPlain('sidebar.dashboard')} />
       <h1 className="sr-only">{t('sidebar.dashboard')}</h1>
-      {isHandleInvalid && (
-        <Card className="p-4 bg-amber-50! dark:bg-amber-400/10! flex flex-row gap-3">
-          <ExclamationTriangleIcon
-            aria-hidden="true"
-            className="mt-1 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400"
-          />
-          <div>
-            <Text className="font-semibold text-amber-800! dark:text-amber-200!">
-              {t('dashboard.invalidHandle.title')}
-            </Text>
-            <Text className="text-amber-700! dark:text-amber-200/80!">
-              {t('dashboard.invalidHandle.text', {
-                link(chunks) {
-                  return (
-                    <a
-                      className="font-semibold underline hover:text-amber-900 dark:hover:text-amber-100"
-                      href={links.helpInvalidHandle(locale)}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      {chunks}
-                      <NewTab />
-                    </a>
-                  )
-                },
-              })}
-            </Text>
-          </div>
-        </Card>
-      )}
       {showWelcomeMessage && (
         <Card className="py-3 px-4 flex flex-col grow md:flex-row items-center justify-between gap-x-6 gap-y-4">
           <div className="flex-1">
@@ -117,46 +85,29 @@ export default function Dashboard({
           </Button>
         </Card>
       )}
-      <Card className="p-3 md:p-4">
+      <ClickableCard as={Link} className="block p-3 md:p-4" route="account.show">
         <div className="flex flex-row justify-between">
           <div className="flex flex-row gap-6">
             <div className="size-14 md:size-20 md:self-center">
               <UserAvatar avatar={profile?.avatar} />
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col justify-center">
               <h2 className="text-lg/8 font-semibold text-neutral-950 sm:text-2xl/8 dark:text-white">
                 {profile?.displayName
                   ? t('dashboard.greeting.withName', { name: profile.displayName })
                   : t('dashboard.greeting.plain')}
               </h2>
               {isHandleInvalid ? (
-                <Text className="text-amber-700! dark:text-amber-400!">
-                  <ExclamationTriangleIcon aria-hidden="true" className="h-5 w-5 inline-block" />{' '}
-                  {user.handle}
-                </Text>
-              ) : (
-                <Text className="text-neutral-500! dark:text-neutral-400!">@{user.handle}</Text>
-              )}
-              {profile?.stats && (
-                <div className="hidden md:grid grid-cols-1 sm:grid-cols-3">
-                  <div className="pr-4 py-2 sm:col-span-1 flex flex-col-reverse">
-                    <StatHeading>{t('dashboard.stats.posts')}</StatHeading>
-                    <StatValue>{formatNumber(profile.stats.posts ?? 0, locale)}</StatValue>
-                  </div>
-                  <div className="px-4 py-2 sm:col-span-1 sm:px-4 flex flex-col-reverse">
-                    <StatHeading>{t('dashboard.stats.following')}</StatHeading>
-                    <StatValue>{formatNumber(profile.stats.follows ?? 0, locale)}</StatValue>
-                  </div>
-                  <div className="px-4 py-2 sm:col-span-1 sm:px-4 flex flex-col-reverse">
-                    <StatHeading>{t('dashboard.stats.followers')}</StatHeading>
-                    <StatValue>{formatNumber(profile.stats.followers ?? 0, locale)}</StatValue>
-                  </div>
+                <div>
+                  <Badge color="amber">{t('dashboard.unconfirmedUsername')}</Badge>
                 </div>
-              )}
+              ) : user.handle ? (
+                <Text className="text-neutral-500! dark:text-neutral-400!">@{user.handle}</Text>
+              ) : undefined}
             </div>
           </div>
         </div>
-      </Card>
+      </ClickableCard>
       <div>
         <h2 className="text-xl font-semibold text-neutral-950 dark:text-white">
           {t('dashboard.activity.heading')}
@@ -209,20 +160,6 @@ export default function Dashboard({
           </Button>
         </div>
       </div>
-    </div>
-  )
-}
-
-function StatHeading({ children }: React.ComponentPropsWithoutRef<'dt'>) {
-  return (
-    <span className="text-sm/6 font-medium text-neutral-500 dark:text-neutral-400">{children}</span>
-  )
-}
-
-function StatValue({ children }: React.ComponentPropsWithoutRef<'dd'>) {
-  return (
-    <div className="mt-1 text-sm/6 font-extrabold sm:mt-2 text-neutral-900 dark:text-white">
-      {children}
     </div>
   )
 }

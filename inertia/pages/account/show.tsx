@@ -1,7 +1,9 @@
 import { Head, usePage } from '@inertiajs/react'
+import { INVALID_HANDLE } from '@atproto/syntax'
 import { useMemo } from 'react'
 import type { Jsonify } from '#shared/json'
 import { hostName } from '#shared/hosts'
+import { links } from '#shared/links'
 import { NewTab } from '~/components/NewTab'
 import { PageHeader } from '~/components/PageHeader'
 import { Badge } from '~/lib/badge'
@@ -45,11 +47,12 @@ export default function AccountShowPage(properties: InertiaProps<Jsonify<Propert
     props: { authorizationServer },
   } = usePage()
   const user = useAuth()
-  const { t, tPlain } = useT()
+  const { locale, t, tPlain } = useT()
 
   const host = useMemo(() => {
     if (authorizationServer) return new URL(authorizationServer).host
   }, [authorizationServer])
+
   const name = authorizationServer ? hostName(authorizationServer) : undefined
   const manageUrl = authorizationServer
     ? new URL('/account/u/' + encodeURIComponent(user.did) + '/manage', authorizationServer).href
@@ -65,12 +68,37 @@ export default function AccountShowPage(properties: InertiaProps<Jsonify<Propert
           <div className={rowClassName}>
             <dt className={keyClassName}>{t('account.username')}</dt>
             <dd className={valueClassName}>
-              {user.handle ? (
-                <Code className="break-all">{user.handle}</Code>
+              {user.handle === INVALID_HANDLE ? (
+                <>
+                  <Badge color="amber">{t('account.username.unconfirmed')}</Badge>
+                  <Text className="mt-1">
+                    {t('account.username.unconfirmedText', {
+                      link(chunks) {
+                        return (
+                          <a
+                            className="font-semibold text-neutral-950 underline dark:text-white"
+                            href={links.helpInvalidHandle(locale)}
+                            rel="noopener noreferrer"
+                            target="_blank"
+                          >
+                            {chunks}
+                            <NewTab />
+                          </a>
+                        )
+                      },
+                    })}
+                  </Text>
+                </>
               ) : (
-                t('account.noUsername')
+                <>
+                  {user.handle ? (
+                    <Code className="break-all">{user.handle}</Code>
+                  ) : (
+                    t('account.noUsername')
+                  )}
+                  <Text className="mt-1">{t('account.username.text')}</Text>
+                </>
               )}
-              <Text className="mt-1">{t('account.username.text')}</Text>
             </dd>
           </div>
           <div className={rowClassName}>

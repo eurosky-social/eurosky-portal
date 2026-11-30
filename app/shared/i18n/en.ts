@@ -16,6 +16,8 @@ const en = {
   'account.title': 'Your account',
   'account.username': 'Username',
   'account.username.text': 'This is how people find and mention you.',
+  'account.username.unconfirmed': 'Not confirmed',
+  'account.username.unconfirmedText': 'We can’t confirm your username. <link>Learn more</link>',
   'activity.article.by': 'By {contributors}',
   'activity.article.published': 'Published: {date, date, medium} at {date, time, short}',
   'activity.article.tags': 'Tags: {tags}',
@@ -86,12 +88,7 @@ const en = {
   'dashboard.featuredApps.text': 'Your {orgName} account works with all of these.',
   'dashboard.greeting.plain': 'Welcome back!',
   'dashboard.greeting.withName': 'Welcome back, {name}!',
-  'dashboard.invalidHandle.text':
-    'It looks like you’ve attempted to change your handle, and we can’t verify it. <link>Learn more</link>',
-  'dashboard.invalidHandle.title': 'Your handle is currently invalid',
-  'dashboard.stats.followers': 'Followers',
-  'dashboard.stats.following': 'Following',
-  'dashboard.stats.posts': 'Posts',
+  'dashboard.unconfirmedUsername': 'Username not confirmed',
   'dashboard.welcome.dismiss': 'Dismiss',
   'dashboard.welcome.handle':
     'Your handle is <strong>{handle}</strong>, you’ll use this to login across the Atmosphere.',

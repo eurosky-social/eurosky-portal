@@ -16,6 +16,9 @@ const ca = {
   'account.title': 'El vostre compte',
   'account.username': 'Nom d’usuari',
   'account.username.text': 'Així és com els altres us mencionen i us poden trobar.',
+  'account.username.unconfirmed': 'No confirmat',
+  'account.username.unconfirmedText':
+    'No podem confirmar el vostre nom d’usuari. <link>Més informació</link>',
   'activity.article.by': 'De {contributors}',
   'activity.article.published': 'Publicat: {date, date, medium} a les {date, time, short}',
   'activity.article.tags': 'Etiquetes: {tags}',
@@ -90,12 +93,7 @@ const ca = {
     'El vostre compte {orgName} és compatible amb totes aquestes aplicacions.',
   'dashboard.greeting.plain': 'Us donem la benvinguda',
   'dashboard.greeting.withName': 'Us donem la benvinguda, {name}!',
-  'dashboard.invalidHandle.text':
-    'Sembla que heu intentat canviar el vostre nom d’usuari i no l’hem pogut verificar. <link>Més informació</link>',
-  'dashboard.invalidHandle.title': 'El vostre nom d’usuari no és vàlid actualment',
-  'dashboard.stats.followers': 'Seguidors',
-  'dashboard.stats.following': 'Seguint',
-  'dashboard.stats.posts': 'Publicacions',
+  'dashboard.unconfirmedUsername': 'Nom d’usuari no confirmat',
   'dashboard.welcome.dismiss': 'Omet',
   'dashboard.welcome.handle':
     'El vostre nom d’usuari és <strong>{handle}</strong>, ; el farieu servir per iniciar la sessió a tot l’Atmosphere.',
