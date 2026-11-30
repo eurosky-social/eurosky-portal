@@ -45,6 +45,20 @@ test.group('logging in and out', function (group) {
     })
   })
 
+  test('should not start logging in with handles of other hosts', async function ({ client }) {
+    const response = await client
+      .post('/oauth/login')
+      .form({ input: 'b.npmx.social' })
+      .withCsrfToken()
+      .withInertia()
+      .redirects(0)
+
+    response.assertFlashMessage('inputErrorsBag', {
+      input: [i18n.t('oauth.unsupportedAccount')],
+      old_input: ['b.npmx.social'],
+    })
+  })
+
   test('should limit logging in from one IP w/ forms', async function ({ client }) {
     const { did } = await createAccount()
     for (let index = 0; index < 10; index++) await request()
