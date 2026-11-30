@@ -16,6 +16,9 @@ const nl = {
   'account.title': 'Je account',
   'account.username': 'Gebruikersnaam',
   'account.username.text': 'Dit is hoe anderen je noemen en kunnen vinden.',
+  'account.username.unconfirmed': 'Niet bevestigd',
+  'account.username.unconfirmedText':
+    'We kunnen je gebruikersnaam niet bevestigen. <link>Meer informatie</link>',
   'activity.article.by': 'Door {contributors}',
   'activity.article.published': 'Gepubliceerd: {date, date, medium} om {date, time, short}',
   'activity.article.tags': 'Tags: {tags}',
@@ -87,12 +90,7 @@ const nl = {
   'dashboard.featuredApps.text': 'Je {orgName} account werkt met al deze apps.',
   'dashboard.greeting.plain': 'Welkom terug!',
   'dashboard.greeting.withName': 'Welkom terug, {name}!',
-  'dashboard.invalidHandle.text':
-    'Het lijkt erop dat je hebt geprobeerd je handle te wijzigen, maar we kunnen deze niet verifiëren. <link>Meer informatie</link>',
-  'dashboard.invalidHandle.title': 'Je handle is momenteel ongeldig',
-  'dashboard.stats.followers': 'Volgers',
-  'dashboard.stats.following': 'Volgend',
-  'dashboard.stats.posts': 'Berichten',
+  'dashboard.unconfirmedUsername': 'Gebruikersnaam niet bevestigd',
   'dashboard.welcome.dismiss': 'Sluiten',
   'dashboard.welcome.handle':
     'Je handle is <strong>{handle}</strong>, hiermee log je in binnen de hele Atmosphere.',

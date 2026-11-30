@@ -16,6 +16,9 @@ const de = {
   'account.title': 'Dein Konto',
   'account.username': 'Benutzername',
   'account.username.text': 'Damit können andere dich erwähnen und finden.',
+  'account.username.unconfirmed': 'Nicht bestätigt',
+  'account.username.unconfirmedText':
+    'Wir können deinen Benutzernamen nicht bestätigen. <link>Mehr erfahren</link>',
   'activity.article.by': 'Von {contributors}',
   'activity.article.published': 'Veröffentlicht: {date, date, medium} um {date, time, short}',
   'activity.article.tags': 'Schlagwörter: {tags}',
@@ -91,12 +94,7 @@ const de = {
   'dashboard.featuredApps.text': 'Dein {orgName}-Konto funktioniert mit all diesen Apps.',
   'dashboard.greeting.plain': 'Willkommen zurück!',
   'dashboard.greeting.withName': 'Willkommen zurück, {name}!',
-  'dashboard.invalidHandle.text':
-    'Es sieht so aus, als hättest du versucht, deinen Handle zu ändern, und wir können ihn nicht verifizieren. <link>Mehr erfahren</link>',
-  'dashboard.invalidHandle.title': 'Dein Handle ist derzeit ungültig',
-  'dashboard.stats.followers': 'Follower',
-  'dashboard.stats.following': 'Folge ich',
-  'dashboard.stats.posts': 'Beiträge',
+  'dashboard.unconfirmedUsername': 'Benutzername nicht bestätigt',
   'dashboard.welcome.dismiss': 'Schließen',
   'dashboard.welcome.handle':
     'Dein Handle lautet <strong>{handle}</strong>, damit meldest du dich überall in der Atmosphere an.',
