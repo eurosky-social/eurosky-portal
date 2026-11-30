@@ -45,7 +45,8 @@ export const styles = {
     // Ink, inverted to white in dark mode like on the site’s ink sections.
     dark: [
       'text-cotton [--btn-bg:var(--color-ink)] [--btn-hover-bg:var(--color-charcoal)]',
-      'dark:text-ink dark:[--btn-bg:var(--color-white)] dark:[--btn-hover-bg:var(--color-neutral-200)]',
+      'dark:text-ink dark:[--btn-bg:var(--color-white)] dark:[--btn-hover-bg:var(--color-neutral-300)]',
+      'dark:selection:bg-ink dark:selection:text-white',
       '[--btn-icon:var(--color-cotton)] dark:[--btn-icon:var(--color-ink)]',
     ],
   },
