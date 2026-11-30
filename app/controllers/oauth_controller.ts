@@ -23,7 +23,7 @@ import IdentityService from '#services/identity_service'
 import jetstreamService from '#services/jetstream_service'
 import { loginRequestValidator, signupRequestValidator } from '#validators/oauth'
 import { createFieldError } from '#utils/errors'
-import { hosts } from '#shared/hosts'
+import { hostName, hosts } from '#shared/hosts'
 import { oauth2Callback } from '#controllers/oauth2_controller'
 import oauth2Service from '#services/oauth2_service'
 import {
@@ -65,9 +65,10 @@ const KNOWN_OAUTH_ERRORS = [
   'invalid_grant',
 ]
 
-const WELL_KNOWN_HANDLE_DOMAINS = [...hosts.keys()]
-  .map((domain) => '.' + domain)
-  .filter((domain) => !handleDomains.includes(domain))
+const self = hostName(oauthServerUrl)
+const WELL_KNOWN_HANDLE_DOMAINS = [...hosts]
+  .filter(([domain, name]) => name !== self && !handleDomains.includes('.' + domain))
+  .map(([domain]) => '.' + domain)
 
 function isIdentifier(input: string): input is AtIdentifierString {
   try {
