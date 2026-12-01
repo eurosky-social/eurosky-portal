@@ -261,6 +261,27 @@ test.group('services / activity / with a PDS', function (group) {
     )
   })
 
+  test('should backfill RSVPs from the repo', async function ({ assert }) {
+    const { did, repo } = await signIn()
+    const { cid, uri } = await repo.create(lexicon.community.lexicon.calendar.event.main, {
+      createdAt: '2026-01-01T00:00:00.000Z',
+      name: 'a',
+    })
+    await repo.create(lexicon.community.lexicon.calendar.rsvp.main, {
+      status: 'community.lexicon.calendar.rsvp#going',
+      subject: { cid, uri },
+    })
+    await activityService.backfill(did)
+    const rows = await ActivityRecord.query().where('did', did)
+
+    assert.deepEqual(
+      rows.map(function (row) {
+        return row.collection
+      }),
+      ['community.lexicon.calendar.rsvp']
+    )
+  })
+
   test('should stop when aborted', async function ({ assert }) {
     const { did } = await signIn()
     await assert.rejects(function () {

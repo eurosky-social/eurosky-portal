@@ -21,7 +21,7 @@ export function SiteStandardDocument({ activity }: { activity: SiteStandardDocum
         <BlobImage
           alt=""
           blob={activity.coverImage}
-          className="aspect-video w-full rounded-lg object-cover"
+          className="mx-auto max-h-80 max-w-full rounded-lg"
         />
       ) : undefined}
       <h1 className="text-center text-3xl font-semibold text-neutral-950 sm:text-4xl dark:text-white">

@@ -26,8 +26,7 @@ const de = {
   'activity.article.published': 'Veröffentlicht: {date, date, medium} um {date, time, short}',
   'activity.article.tags': 'Schlagwörter: {tags}',
   'activity.article.updated': 'Aktualisiert: {date, date, medium} um {date, time, short}',
-  'activity.description':
-    'Deine Beiträge, Reposts, Likes, wem du folgst und Artikel, aus Apps wie Mu, Bluesky und Leaflet.',
+  'activity.description': 'Deine Beiträge, Likes und mehr, aus Apps wie Mu, Bluesky und anderen.',
   'activity.detail.followed': 'Du bist <user>dieser Person</user> gefolgt',
   'activity.detail.inReplyTo': 'Als Antwort auf <user>diese Person</user>',
   'activity.detail.likedPostBy': 'Dir hat ein Beitrag von <user>dieser Person</user> gefallen',
@@ -36,7 +35,16 @@ const de = {
   'activity.embed.quoting': 'Zitiert <user>diese Person</user>',
   'activity.empty':
     'Hier ist noch nichts. Poste etwas auf <mu>Mu</mu> oder <apps>finde andere Apps</apps>.',
+  'activity.event.localTime': '{time} Ortszeit',
+  'activity.event.status.cancelled': 'Abgesagt',
+  'activity.event.status.postponed': 'Verschoben',
+  'activity.event.status.rescheduled': 'Neu angesetzt',
+  'activity.event.unavailable': 'Diese Veranstaltung kann nicht geladen werden.',
   'activity.loadMore': 'Mehr laden',
+  'activity.rsvp.going': 'Du nimmst an einer Veranstaltung teil',
+  'activity.rsvp.interested': 'Du bist an einer Veranstaltung interessiert',
+  'activity.rsvp.notgoing': 'Du nimmst an einer Veranstaltung nicht teil',
+  'activity.rsvp.other': 'Du hast auf eine Veranstaltung geantwortet',
   'activity.showing':
     '{count, number} von {total, plural, one {# Aktivität} other {# Aktivitäten}} angezeigt.',
   'activity.type.article': 'Artikel',
@@ -44,6 +52,7 @@ const de = {
   'activity.type.like': 'Gefällt mir',
   'activity.type.post': 'Beitrag',
   'activity.type.repost': 'Repost',
+  'activity.type.rsvp': 'Rückmeldung',
   'activity.underConstruction.text': 'Es können Aktivitäten fehlen. Wir verbessern das bald.',
   'apps.addFavoriteNamed': 'Füge {name} zu den Lieblings-Apps hinzu',
   'apps.category.bookmark': 'Lesezeichen',
@@ -91,8 +100,7 @@ const de = {
     'Bevor wir beginnen, lies dir bitte unsere Bedingungen durch und akzeptiere sie.',
   'createAccount.title': 'Erstelle dein {orgName}-Konto.',
   'dashboard.activity.heading': 'Neueste Aktivität',
-  'dashboard.activity.subheading':
-    'Deine neuesten Beiträge, Reposts, Likes, wem du folgst und Artikel.',
+  'dashboard.activity.subheading': 'Deine neuesten Beiträge, Likes und mehr.',
   'dashboard.activity.syncing':
     'Deine Aktivität wird synchronisiert, das kann einen Moment dauern…',
   'dashboard.activity.viewAll': 'Alle Aktivitäten ansehen',

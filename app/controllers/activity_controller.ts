@@ -4,6 +4,7 @@ import ActivityFeedViewed from '#events/activity_feed_viewed'
 import activityService from '#services/activity_service'
 import { AtStoreService } from '#services/atstore_service'
 import { type BskyAppPost, type BskyAppProfile, BskyAppService } from '#services/bsky_app_service'
+import { type CalendarEvent, EventService } from '#services/event_service'
 import { FavoriteService } from '#services/favorite_service'
 import {
   type ActivityDetail,
@@ -12,6 +13,7 @@ import {
 import { activityDetailValidator, activityQueryValidator } from '#validators/activity'
 
 type Related = {
+  event?: CalendarEvent | undefined
   post?: BskyAppPost | undefined
   profile?: BskyAppProfile | undefined
   quotedPost?: BskyAppPost | undefined
@@ -19,6 +21,7 @@ type Related = {
 
 export default class ActivityController {
   #bskyApp = new BskyAppService()
+  #events = new EventService()
 
   async show({ auth, inertia, request }: HttpContext) {
     const { did } = auth.getUserOrFail()
@@ -87,6 +90,10 @@ export default class ActivityController {
       case 'app.bsky.graph.follow': {
         const profile = await this.#bskyApp.getProfile(activity.subject)
         return { profile }
+      }
+      case 'community.lexicon.calendar.rsvp': {
+        const event = await this.#events.getEvent(activity.openUri)
+        return { event }
       }
       default:
         return {}

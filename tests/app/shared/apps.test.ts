@@ -6,10 +6,21 @@ import { type AtTagUriParts, apps } from '#shared/apps'
 const did = 'did:web:a.com'
 const post: AtUriParts = { authority: did, collection: 'app.bsky.feed.post', rkey: 'b' }
 const document: AtUriParts = { authority: did, collection: 'site.standard.document', rkey: 'b' }
+const event: AtUriParts = {
+  authority: did,
+  collection: 'community.lexicon.calendar.event',
+  rkey: 'b',
+}
 const profile: AtUriParts = { authority: did }
 const tag: AtTagUriParts = { tag: 'b c' }
+const atmoRsvp = apps.find(function (app) {
+  return app.atUri.endsWith('/3moebodfjt2oq')
+})?.launcher
 const leaflet = apps.find(function (app) {
   return app.atUri.endsWith('/3mkijfr6sts5l')
+})?.launcher
+const smokeSignal = apps.find(function (app) {
+  return app.atUri.endsWith('/3mj66hobtig2d')
 })?.launcher
 const standardReader = apps.find(function (app) {
   return app.atUri.endsWith('/3mpjb3fty62nt')
@@ -238,6 +249,86 @@ test('Standard reader: toAtUri', function () {
 
   test('should not support other hosts', function () {
     const result = standardReader?.toAtUri(new URL('https://a.com/u/a.com'))
+
+    assert.equal(result, undefined)
+  })
+})
+
+test('atmo.rsvp: fromAtUri', function () {
+  test('should open events', function () {
+    const result = atmoRsvp?.fromAtUri(event)
+
+    assert.equal(result, `https://atmo.rsvp/p/${did}/e/b`)
+  })
+
+  test('should not open profiles', function () {
+    const result = atmoRsvp?.fromAtUri(profile)
+
+    assert.equal(result, undefined)
+  })
+
+  test('should not open posts', function () {
+    const result = atmoRsvp?.fromAtUri(post)
+
+    assert.equal(result, undefined)
+  })
+
+  test('should not open tags', function () {
+    const result = atmoRsvp?.fromAtUri(tag)
+
+    assert.equal(result, undefined)
+  })
+})
+
+test('atmo.rsvp: toAtUri', function () {
+  test('should support events', function () {
+    const result = atmoRsvp?.toAtUri(new URL(`https://atmo.rsvp/p/${did}/e/b`))
+
+    assert.deepEqual(result, event)
+  })
+
+  test('should not support other hosts', function () {
+    const result = atmoRsvp?.toAtUri(new URL(`https://a.com/p/${did}/e/b`))
+
+    assert.equal(result, undefined)
+  })
+})
+
+test('Smoke Signal: fromAtUri', function () {
+  test('should open events', function () {
+    const result = smokeSignal?.fromAtUri(event)
+
+    assert.equal(result, `https://smokesignal.events/${did}/b`)
+  })
+
+  test('should not open profiles', function () {
+    const result = smokeSignal?.fromAtUri(profile)
+
+    assert.equal(result, undefined)
+  })
+
+  test('should not open posts', function () {
+    const result = smokeSignal?.fromAtUri(post)
+
+    assert.equal(result, undefined)
+  })
+
+  test('should not open tags', function () {
+    const result = smokeSignal?.fromAtUri(tag)
+
+    assert.equal(result, undefined)
+  })
+})
+
+test('Smoke Signal: toAtUri', function () {
+  test('should support events', function () {
+    const result = smokeSignal?.toAtUri(new URL(`https://smokesignal.events/${did}/b`))
+
+    assert.deepEqual(result, event)
+  })
+
+  test('should not support other hosts', function () {
+    const result = smokeSignal?.toAtUri(new URL(`https://a.com/${did}/b`))
 
     assert.equal(result, undefined)
   })

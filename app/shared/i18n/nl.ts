@@ -25,8 +25,7 @@ const nl = {
   'activity.article.published': 'Gepubliceerd: {date, date, medium} om {date, time, short}',
   'activity.article.tags': 'Tags: {tags}',
   'activity.article.updated': 'Bijgewerkt: {date, date, medium} om {date, time, short}',
-  'activity.description':
-    'Je berichten, reposts, likes, wie je volgt en artikelen, uit apps zoals Mu, Bluesky en Leaflet.',
+  'activity.description': 'Je berichten, likes en meer, uit apps zoals Mu, Bluesky en andere.',
   'activity.detail.followed': 'Je volgde <user>hen</user>',
   'activity.detail.inReplyTo': 'Als reactie op <user>hen</user>',
   'activity.detail.likedPostBy': 'Je vond een bericht leuk van <user>hen</user>',
@@ -35,7 +34,16 @@ const nl = {
   'activity.embed.quoting': 'Citeert <user>hen</user>',
   'activity.empty':
     'Nog niets hier. Plaats een bericht op <mu>Mu</mu>, of <apps>vind andere apps</apps>.',
+  'activity.event.localTime': '{time} lokale tijd',
+  'activity.event.status.cancelled': 'Geannuleerd',
+  'activity.event.status.postponed': 'Uitgesteld',
+  'activity.event.status.rescheduled': 'Verplaatst',
+  'activity.event.unavailable': 'Kan dit evenement niet laden.',
   'activity.loadMore': 'Meer laden',
+  'activity.rsvp.going': 'Je gaat naar een evenement',
+  'activity.rsvp.interested': 'Je bent geïnteresseerd in een evenement',
+  'activity.rsvp.notgoing': 'Je gaat niet naar een evenement',
+  'activity.rsvp.other': 'Je hebt gereageerd op een evenement',
   'activity.showing':
     'Toont {count, number} van {total, plural, one {# activiteit} other {# activiteiten}}.',
   'activity.type.article': 'Artikel',
@@ -43,6 +51,7 @@ const nl = {
   'activity.type.like': 'Vind ik leuk',
   'activity.type.post': 'Bericht',
   'activity.type.repost': 'Repost',
+  'activity.type.rsvp': 'RSVP',
   'activity.underConstruction.text':
     'Sommige activiteiten kunnen ontbreken. We verbeteren dit binnenkort.',
   'apps.addFavoriteNamed': 'Voeg {name} toe aan favoriete apps',
@@ -88,8 +97,7 @@ const nl = {
   'createAccount.subtitle': 'Voor we beginnen, bekijk en accepteer je onze voorwaarden.',
   'createAccount.title': 'Maak je {orgName} account aan.',
   'dashboard.activity.heading': 'Recente activiteiten',
-  'dashboard.activity.subheading':
-    'Je laatste berichten, reposts, likes, wie je volgt en artikelen.',
+  'dashboard.activity.subheading': 'Je laatste berichten, likes en meer.',
   'dashboard.activity.syncing': 'Je activiteiten worden gesynchroniseerd, dit kan even duren…',
   'dashboard.activity.viewAll': 'Alle activiteiten bekijken',
   'dashboard.featuredApps.browseMore': 'Meer apps bekijken',

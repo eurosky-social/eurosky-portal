@@ -44,6 +44,39 @@ test('ActivityTransformer', function () {
     })
   })
 
+  test('should open the event of RSVPs, with their status', function () {
+    const event = { cid, uri: 'at://did:web:g.com/community.lexicon.calendar.event/h' } as const
+    const rsvp = {
+      $type: 'community.lexicon.calendar.rsvp',
+      status: 'community.lexicon.calendar.rsvp#interested',
+      subject: event,
+    } as const
+    const result = new ActivityTransformer(rsvp, context).toObject()
+
+    assert.deepEqual(result, {
+      $type: 'community.lexicon.calendar.rsvp',
+      createdAt: undefined,
+      openUri: event.uri,
+      status: 'interested',
+    })
+  })
+
+  test('should not have a status for RSVPs with unknown statuses', function () {
+    const rsvp = {
+      $type: 'community.lexicon.calendar.rsvp',
+      status: 'a',
+      subject: { cid, uri: 'at://did:web:g.com/community.lexicon.calendar.event/h' },
+    } as const
+    const result = new ActivityTransformer(rsvp, context).toObject()
+
+    assert.deepEqual(result, {
+      $type: 'community.lexicon.calendar.rsvp',
+      createdAt: undefined,
+      openUri: rsvp.subject.uri,
+      status: undefined,
+    })
+  })
+
   test('should open posts themselves, with what they reply to', function () {
     const post = {
       $type: 'app.bsky.feed.post',
