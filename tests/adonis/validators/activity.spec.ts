@@ -1,6 +1,5 @@
 import { test } from '@japa/runner'
 import { activityDetailValidator, activityQueryValidator } from '#validators/activity'
-import { maxActivitiesPerUser } from '#shared/activity'
 
 test.group('validators / activity / activityDetailValidator', function () {
   test('should accept a record', async function ({ assert }) {
@@ -31,17 +30,22 @@ test.group('validators / activity / activityDetailValidator', function () {
 })
 
 test.group('validators / activity / activityQueryValidator', function () {
-  test('should turn `limit` into a number', async function ({ assert }) {
-    const result = await activityQueryValidator.validate({ limit: '5' })
+  test('should accept a tab, cursor, and snapshot', async function ({ assert }) {
+    const value = { after: 'a', kind: 'like', snapshot: 'b' }
+    const result = await activityQueryValidator.validate(value)
 
-    assert.deepEqual(result, { limit: 5 })
+    assert.deepEqual(result, value)
   })
 
-  for (const limit of [0, maxActivitiesPerUser + 1]) {
-    test(`should reject \`${limit}\` as \`limit\``, async function ({ assert }) {
-      const [error] = await activityQueryValidator.tryValidate({ limit })
+  test('should reject unknown tabs', async function ({ assert }) {
+    const [error] = await activityQueryValidator.tryValidate({ kind: 'block' })
 
-      assert.notEqual(error, null)
-    })
-  }
+    assert.notEqual(error, null)
+  })
+
+  test('should reject long cursors', async function ({ assert }) {
+    const [error] = await activityQueryValidator.tryValidate({ after: 'a'.repeat(513) })
+
+    assert.notEqual(error, null)
+  })
 })

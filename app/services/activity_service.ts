@@ -23,8 +23,14 @@ import {
 } from '#utils/activity'
 import { pdsClient } from '#utils/pds'
 import { decodeToken, encodeToken } from '#utils/token'
-import { upsert } from '#utils/database'
-import { activityPageSize, maxActivitiesPerUser } from '#shared/activity'
+import { toSqlDateTime, upsert } from '#utils/database'
+import {
+  type ActivityKind,
+  type ActivityTab,
+  activityPageSize,
+  collectionKinds,
+  maxActivitiesPerUser,
+} from '#shared/activity'
 
 /**
  * Max `Retry-After` seconds before giving up;
@@ -33,11 +39,18 @@ import { activityPageSize, maxActivitiesPerUser } from '#shared/activity'
 const maxRetryAfterSeconds = 60
 
 /**
- * Pagination cursor.
- * Encodes the ordering key so pagination survives rows being deleted.
+ * Position in the list: the ordering key of a row,
+ * so pagination survives rows being deleted.
  */
-interface SnapshotCursor {
+interface Position {
+  /**
+   * Date, as stored (`toSqlDateTime`), if any.
+   */
   createdAt: string | undefined
+
+  /**
+   * URI.
+   */
   uri: string
 }
 
@@ -75,9 +88,41 @@ export type ActivityRow = {
  * Ready.
  */
 export type GetRecordsReadyResult = {
+  /**
+   * Page of activity.
+   */
   activities: Array<ActivityRow>
+
+  /**
+   * Activities of each kind.
+   */
+  counts: Record<ActivityKind, number>
+
+  /**
+   * Tab.
+   */
+  kind: ActivityTab
+
+  /**
+   * Cursor of the next page, if any;
+   * `null` instead of `undefined`, which Inertia would leave out of partial
+   * reloads, keeping the old value.
+   */
+  next: string | null
+
+  /**
+   * Snapshot, which pins the top of the list, if any (see `next`).
+   */
+  snapshot: string | null
+
+  /**
+   * State.
+   */
   state: 'ready'
-  snapshot: string | undefined
+
+  /**
+   * Activities in this tab.
+   */
   total: number
 }
 
@@ -96,6 +141,11 @@ export type GetRecordsResult = GetRecordsReadyResult | GetRecordsSyncingResult
  */
 interface GetRecordsOptions {
   /**
+   * Cursor of the previous page.
+   */
+  after?: string | undefined
+
+  /**
    * DID.
    */
   did: DidString
@@ -106,12 +156,17 @@ interface GetRecordsOptions {
   ip: string
 
   /**
-   * Total records to return.
+   * Tab (default: `'all'`).
+   */
+  kind?: ActivityTab | undefined
+
+  /**
+   * Records per page (default: `activityPageSize`).
    */
   limit?: number | undefined
 
   /**
-   * Cursor.
+   * Snapshot, which pins the top of the list.
    */
   snapshot?: string | undefined
 
@@ -284,7 +339,7 @@ export class ActivityService {
    *   Promise that resolves to records.
    */
   async getRecords(options: GetRecordsOptions): Promise<GetRecordsResult> {
-    const { did, ip, limit = activityPageSize, snapshot, userAgent } = options
+    const { after, did, ip, kind = 'all', limit = activityPageSize, userAgent } = options
 
     const account = await Account.findOrFail(did)
 
@@ -294,37 +349,52 @@ export class ActivityService {
       return { state: 'syncing' }
     }
 
-    const cursor = snapshot ? decodeSnapshot(snapshot) : undefined
+    const snapshot = options.snapshot ? decodePosition(options.snapshot) : undefined
+    const cursor = after ? decodePosition(after) : undefined
+    const collections = supportedCollections.filter(
+      (collection) => kind === 'all' || collectionKinds[collection] === kind
+    )
 
-    const baseQuery = () =>
-      ActivityRecord.query()
+    const baseQuery = () => {
+      const query = ActivityRecord.query()
         .where('did', did)
         .whereIn('collection', [...supportedCollections])
+      if (snapshot) whereAtOrAfter(query, snapshot, true)
+      return query
+    }
     const recordsQuery = baseQuery()
+      .whereIn('collection', collections)
       .orderByRaw('created_at DESC NULLS LAST')
       .orderBy('uri', 'desc')
-      .limit(limit)
+      // One extra to know whether there’s more.
+      .limit(limit + 1)
+    if (cursor) whereAtOrAfter(recordsQuery, cursor, false)
 
-    if (cursor) {
-      if (cursor.createdAt) {
-        recordsQuery.whereRaw(
-          '(created_at < ? or created_at is null or (created_at = ? and uri <= ?))',
-          [cursor.createdAt, cursor.createdAt, cursor.uri]
-        )
-      } else {
-        recordsQuery.where((q) => q.whereNull('created_at').where('uri', '<=', cursor.uri))
-      }
-    }
-
-    const [count, rows] = await Promise.all([
-      baseQuery().count('* as count').firstOrFail(),
+    const [countRows, rows] = await Promise.all([
+      baseQuery().groupBy('collection').select('collection').count('* as count'),
       recordsQuery,
     ])
 
-    const first = rows.at(0)
+    const counts: Record<ActivityKind, number> = {
+      article: 0,
+      follow: 0,
+      like: 0,
+      post: 0,
+      repost: 0,
+      rsvp: 0,
+    }
+    for (const row of countRows) {
+      if (isSupportedCollection(row.collection)) {
+        counts[collectionKinds[row.collection]] += Number(row.$extras.count)
+      }
+    }
+
+    const page = rows.slice(0, limit)
+    const first = page.at(0)
+    const last = page.at(-1)
 
     return {
-      activities: rows.flatMap((row) => {
+      activities: page.flatMap((row) => {
         if (!isSupportedCollection(row.collection)) return []
         return {
           cid: row.cid,
@@ -334,13 +404,15 @@ export class ActivityService {
           uri: row.uri,
         }
       }),
-      snapshot: cursor
-        ? snapshot
-        : first
-          ? encodeToken({ createdAt: first.createdAt?.toISO() ?? undefined, uri: first.uri })
-          : undefined,
+      counts,
+      kind,
+      next: rows.length > limit && last ? encodePosition(last) : null,
+      snapshot: options.snapshot ?? (first ? encodePosition(first) : null),
       state: 'ready',
-      total: Number(count.$extras.count),
+      total:
+        kind === 'all'
+          ? Object.values(counts).reduce((sum, count) => sum + count, 0)
+          : counts[kind],
     }
   }
 
@@ -505,14 +577,56 @@ export default new ActivityService()
 
 /**
  * @param value
- *   Snapshot string.
+ *   Position, as encoded.
  * @returns
- *   Decoded cursor or `undefined`.
+ *   Position, if valid.
  */
-function decodeSnapshot(value: string): SnapshotCursor | undefined {
+function decodePosition(value: string): Position | undefined {
   const { createdAt, uri } = decodeToken(value) ?? {}
   if (typeof uri !== 'string' || !uri) return
   return { createdAt: typeof createdAt === 'string' ? createdAt : undefined, uri }
+}
+
+/**
+ * @param row
+ *   Row.
+ * @returns
+ *   Encoded position of the row.
+ */
+function encodePosition(row: ActivityRecord): string {
+  // As stored, so it compares with `created_at`.
+  const createdAt = row.createdAt ? toSqlDateTime(row.createdAt) : undefined
+  return encodeToken({ createdAt, uri: row.uri })
+}
+
+/**
+ * Keep rows at or after a position, in the order of the list
+ * (`created_at DESC NULLS LAST, uri DESC`).
+ *
+ * @param query
+ *   Query.
+ * @param position
+ *   Position.
+ * @param inclusive
+ *   Whether to keep the row at the position too.
+ * @returns
+ *   Nothing.
+ */
+function whereAtOrAfter(
+  query: ReturnType<typeof ActivityRecord.query>,
+  position: Position,
+  inclusive: boolean
+): undefined {
+  const compare = inclusive ? '<=' : '<'
+
+  if (position.createdAt) {
+    query.whereRaw(
+      `(created_at < ? or created_at is null or (created_at = ? and uri ${compare} ?))`,
+      [position.createdAt, position.createdAt, position.uri]
+    )
+  } else {
+    query.whereNull('created_at').where('uri', compare, position.uri)
+  }
 }
 
 /**
