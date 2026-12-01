@@ -1,13 +1,13 @@
 import vine from '@vinejs/vine'
+import { maxActivitiesPerUser } from '#shared/activity'
 import { supportedCollections } from '#utils/activity'
 
 export const activityQueryValidator = vine.create({
   /**
-   * Records to return.
-   *
-   * Activities per user are currently capped at 1k.
+   * Records to return;
+   * activities per user are capped.
    */
-  limit: vine.number().max(1000).min(1).optional(),
+  limit: vine.number().max(maxActivitiesPerUser).min(1).optional(),
 
   /**
    * Snapshot anchor to pin the top of the list.

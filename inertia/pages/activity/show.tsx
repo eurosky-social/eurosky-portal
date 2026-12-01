@@ -1,5 +1,6 @@
 import { Head, router } from '@inertiajs/react'
 import type { GetRecordsResult } from '#services/activity_service'
+import { activityPageSize } from '#shared/activity'
 import { urlFor } from '~/client'
 import { ActivityList } from '~/components/ActivityList'
 import { NoActivity } from '~/components/NoActivity'
@@ -11,8 +12,6 @@ import { Text } from '~/lib/text'
 import type { InertiaProps } from '~/types'
 import { useT } from '~/lib/i18n'
 import { usePoll } from '~/utils/use_poll'
-
-const pageSize = 20
 
 export default function Activity(result: InertiaProps<GetRecordsResult>) {
   const { t, tPlain } = useT()
@@ -54,7 +53,7 @@ export default function Activity(result: InertiaProps<GetRecordsResult>) {
     if (result.state !== 'ready') return
     router.get(
       urlFor('activity.show'),
-      { limit: result.activities.length + pageSize, snapshot: result.snapshot },
+      { limit: result.activities.length + activityPageSize, snapshot: result.snapshot },
       { only: ['activities'], preserveScroll: true, preserveState: true }
     )
   }

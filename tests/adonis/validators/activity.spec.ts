@@ -1,5 +1,6 @@
 import { test } from '@japa/runner'
 import { activityDetailValidator, activityQueryValidator } from '#validators/activity'
+import { maxActivitiesPerUser } from '#shared/activity'
 
 test.group('validators / activity / activityDetailValidator', function () {
   test('should accept a record', async function ({ assert }) {
@@ -36,7 +37,7 @@ test.group('validators / activity / activityQueryValidator', function () {
     assert.deepEqual(result, { limit: 5 })
   })
 
-  for (const limit of [0, 1001]) {
+  for (const limit of [0, maxActivitiesPerUser + 1]) {
     test(`should reject \`${limit}\` as \`limit\``, async function ({ assert }) {
       const [error] = await activityQueryValidator.tryValidate({ limit })
 
