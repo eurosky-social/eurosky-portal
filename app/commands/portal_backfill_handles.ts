@@ -21,6 +21,7 @@ export default class PortalBackfillHandles extends BaseCommand {
   override async run() {
     const { default: Account } = await import('#models/account')
     const { default: IdentityService } = await import('#services/identity_service')
+    const { upsert } = await import('#utils/database')
     const identity = await this.app.container.make(IdentityService)
 
     let page = 0
@@ -54,7 +55,7 @@ export default class PortalBackfillHandles extends BaseCommand {
 
           let handle = resolved?.handle ?? INVALID_HANDLE
 
-          await Account.updateOrCreate({ did: account.did }, { did: account.did, handle: handle })
+          await upsert(Account, ['did'], [{ did: account.did, handle }])
         })
       )
 

@@ -12,7 +12,7 @@ import { type DidString, type JsonValue, jsonToLex } from '@atproto/lex'
 import Account from '#models/account'
 import ActivityRecord from '#models/activity_record'
 import { supportedCollections, toPreview, toValue } from '#utils/activity'
-import { toSqlDateTime } from '#utils/database'
+import { toSqlDateTime, upsert } from '#utils/database'
 import env from '#start/env'
 import { dormancyCutoff } from '#utils/dormancy'
 import { PdsNotOursError, pdsClient } from '#utils/pds'
@@ -249,9 +249,10 @@ export class JetstreamService {
     const { createdAt, text } = toPreview(activity)
     const indexedAt = DateTime.now()
 
-    await ActivityRecord.updateOrCreate(
-      { uri },
-      { cid, collection, createdAt, did, indexedAt, rkey, text, uri }
+    await upsert(
+      ActivityRecord,
+      ['uri'],
+      [{ cid, collection, createdAt, did, indexedAt, rkey, text, uri }]
     )
 
     const { default: activityService } = await import('#services/activity_service')

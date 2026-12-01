@@ -41,6 +41,7 @@ import {
   putSessionValue,
 } from '#utils/session'
 import { captureException, captureMessage } from '#utils/telemetry'
+import { upsert } from '#utils/database'
 
 const oauthServerUrl = env.get('OAUTH_SERVICE')
 const allowExternalLogins = env.get('ALLOW_EXTERNAL_LOGINS', false)
@@ -471,10 +472,12 @@ export default class OAuthController {
         })
         activityService.dispatchBackfill(did, ip, userAgent)
       } else if (resolved) {
-        const account = await Account.updateOrCreate(
-          { did },
-          { did, handle: resolved.handle, lastActiveAt: DateTime.now() }
+        await upsert(
+          Account,
+          ['did'],
+          [{ did, handle: resolved.handle, lastActiveAt: DateTime.now() }]
         )
+        const account = await Account.findOrFail(did)
         if (!account.lastActivitySyncAt) {
           activityService.dispatchBackfill(did, ip, userAgent)
         }
