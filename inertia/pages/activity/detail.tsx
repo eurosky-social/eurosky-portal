@@ -3,7 +3,9 @@ import { Head } from '@inertiajs/react'
 import type { ReactNode } from 'react'
 import type { LauncherApp } from '#services/atstore_service'
 import type { BskyAppPost, BskyAppProfile } from '#services/bsky_app_service'
+import type { CalendarEvent as CalendarEventData } from '#services/event_service'
 import type { ActivityDetail } from '#transformers/activity_transformer'
+import { CalendarEvent } from '~/components/CalendarEvent'
 import { Embed } from '~/components/Embed'
 import { OpenWith } from '~/components/OpenWith'
 import { RichText } from '~/components/RichText'
@@ -18,11 +20,13 @@ import { useT } from '~/lib/i18n'
 
 export default function ActivityDetailPage({
   activity,
+  event,
   post,
   profile,
   quotedPost,
 }: InertiaProps<{
   activity: ActivityDetail
+  event?: CalendarEventData | undefined
   launcherApps: Array<LauncherApp>
   post?: BskyAppPost | undefined
   profile?: BskyAppProfile | undefined
@@ -90,7 +94,7 @@ export default function ActivityDetailPage({
               })}
             </p>
           ) : undefined}
-          <RichText text={activity.text} />
+          <RichText className="text-base text-neutral-900 dark:text-white" text={activity.text} />
           {activity.embed ? <Embed embed={activity.embed} quotedPost={quotedPost} /> : undefined}
         </>
       )
@@ -113,6 +117,13 @@ export default function ActivityDetailPage({
         </div>
       )
       title = tPlain('activity.type.follow')
+      break
+    case 'community.lexicon.calendar.rsvp':
+      actions = <OpenWith uri={activity.openUri} />
+      detail = (
+        <CalendarEvent event={event} rsvp={t(`activity.rsvp.${activity.status ?? 'other'}`)} />
+      )
+      title = tPlain('activity.type.rsvp')
       break
     case 'site.standard.document':
       actions = <OpenWith uri={activity.openUri} />

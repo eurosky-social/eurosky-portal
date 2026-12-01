@@ -27,7 +27,7 @@ const fr = {
   'activity.article.tags': 'Étiquettes: {tags}',
   'activity.article.updated': 'Mis à jour: {date, date, medium} à {date, time, short}',
   'activity.description':
-    'Vos publications, republications, j’aime, abonnements et articles, depuis des applications comme Mu, Bluesky et Leaflet.',
+    'Vos publications, j’aime et plus encore, depuis des applications comme Mu, Bluesky et d’autres.',
   'activity.detail.followed': 'Vous avez suivi <user>cette personne</user>',
   'activity.detail.inReplyTo': 'En réponse à <user>cette personne</user>',
   'activity.detail.likedPostBy': 'Vous avez aimé une publication de <user>cette personne</user>',
@@ -37,7 +37,16 @@ const fr = {
   'activity.embed.quoting': 'Cite <user>cette personne</user>',
   'activity.empty':
     'Rien ici pour l’instant. Publiez sur <mu>Mu</mu>, ou <apps>trouvez d’autres applications</apps>.',
+  'activity.event.localTime': '{time} heure locale',
+  'activity.event.status.cancelled': 'Annulé',
+  'activity.event.status.postponed': 'Reporté',
+  'activity.event.status.rescheduled': 'Reprogrammé',
+  'activity.event.unavailable': 'Impossible de charger cet événement.',
   'activity.loadMore': 'Charger plus',
+  'activity.rsvp.going': 'Vous participez à un événement',
+  'activity.rsvp.interested': 'Un événement vous intéresse',
+  'activity.rsvp.notgoing': 'Vous ne participez pas à un événement',
+  'activity.rsvp.other': 'Vous avez répondu à un événement',
   'activity.showing':
     '{count, number} sur {total, plural, one {# activité} other {# activités}} affichée(s).',
   'activity.type.article': 'Article',
@@ -45,6 +54,7 @@ const fr = {
   'activity.type.like': 'J’aime',
   'activity.type.post': 'Publication',
   'activity.type.repost': 'Republication',
+  'activity.type.rsvp': 'Réponse',
   'activity.underConstruction.text':
     'Certaines activités peuvent manquer. Nous l’améliorerons bientôt.',
   'apps.addFavoriteNamed': 'Ajouter {name} aux applications favorites',
@@ -92,8 +102,7 @@ const fr = {
   'createAccount.subtitle': 'Avant de commencer, veuillez consulter et accepter nos conditions.',
   'createAccount.title': 'Créez votre compte {orgName}.',
   'dashboard.activity.heading': 'Activité récente',
-  'dashboard.activity.subheading':
-    'Vos dernières publications, republications, j’aime, abonnements et articles.',
+  'dashboard.activity.subheading': 'Vos dernières publications, j’aime et plus encore.',
   'dashboard.activity.syncing':
     'Synchronisation de votre activité en cours, cela peut prendre un instant…',
   'dashboard.activity.viewAll': 'Voir toute l’activité',

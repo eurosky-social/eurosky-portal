@@ -28,6 +28,11 @@ const follow = lexicon.app.bsky.graph.follow.$parse({
   createdAt,
   subject: 'did:web:a.com',
 })
+const rsvp = lexicon.community.lexicon.calendar.rsvp.$parse({
+  $type: 'community.lexicon.calendar.rsvp',
+  status: 'community.lexicon.calendar.rsvp#going',
+  subject: { cid: like.subject.cid, uri: 'at://did:web:a.com/community.lexicon.calendar.event/b' },
+})
 const document = lexicon.site.standard.document.$parse({
   $type: 'site.standard.document',
   publishedAt: createdAt,
@@ -44,6 +49,12 @@ test('isSupportedCollection', function () {
 
   test('should support reposts', function () {
     const result = isSupportedCollection('app.bsky.feed.repost')
+
+    assert.equal(result, true)
+  })
+
+  test('should support RSVPs', function () {
+    const result = isSupportedCollection('community.lexicon.calendar.rsvp')
 
     assert.equal(result, true)
   })
@@ -84,6 +95,26 @@ test('toPreview', function () {
     const result = toPreview(repost).createdAt?.toMillis()
 
     assert.equal(result, Date.parse(createdAt))
+  })
+
+  test('should use the status of RSVPs as text', function () {
+    const result = toPreview(rsvp).text
+
+    assert.equal(result, 'community.lexicon.calendar.rsvp#going')
+  })
+
+  test('should use `createdAt` of RSVPs, which is not in their lexicon', function () {
+    const result = toPreview(
+      lexicon.community.lexicon.calendar.rsvp.$parse({ ...rsvp, createdAt })
+    ).createdAt?.toMillis()
+
+    assert.equal(result, Date.parse(createdAt))
+  })
+
+  test('should not have `createdAt` for RSVPs without it', function () {
+    const result = toPreview(rsvp).createdAt
+
+    assert.equal(result, undefined)
   })
 
   test('should use the text of posts', function () {

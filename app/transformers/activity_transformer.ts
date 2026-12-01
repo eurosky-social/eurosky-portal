@@ -4,6 +4,7 @@ import type { ElementContent, Root } from 'hast'
 import { truncate } from 'hast-util-truncate'
 import * as lexicon from '#lexicons/index'
 import type { Jsonify } from '#shared/json'
+import { toRsvpStatus } from '#shared/rsvp'
 import { type Activity, toCreatedAt } from '#utils/activity'
 import { type Context, toBlobLocator } from '#utils/blob'
 import { toEmbed } from '#utils/embed'
@@ -43,6 +44,8 @@ export default class ActivityTransformer extends BaseTransformer<Activity> {
         return new AppBskyFeedPost(resource, this.#context).toObject()
       case 'app.bsky.graph.follow':
         return new AppBskyGraphFollow(resource).toObject()
+      case 'community.lexicon.calendar.rsvp':
+        return new CommunityLexiconCalendarRsvp(resource).toObject()
       case 'site.standard.document':
         return new SiteStandardDocument(resource, this.#context).toObject()
       default:
@@ -99,6 +102,17 @@ class AppBskyGraphFollow extends BaseTransformer<lexicon.app.bsky.graph.follow.M
       createdAt: toCreatedAt(this.resource)?.toISO(),
       openUri,
       subject,
+    }
+  }
+}
+
+class CommunityLexiconCalendarRsvp extends BaseTransformer<lexicon.community.lexicon.calendar.rsvp.Main> {
+  toObject() {
+    return {
+      ...this.pick(this.resource, ['$type']),
+      createdAt: toCreatedAt(this.resource)?.toISO(),
+      openUri: this.resource.subject.uri,
+      status: toRsvpStatus(this.resource.status),
     }
   }
 }

@@ -1,5 +1,6 @@
 import clsx from 'clsx'
 import {
+  CalendarCheck,
   Heart,
   type LucideIcon,
   MessageSquareText,
@@ -9,6 +10,7 @@ import {
 } from 'lucide-react'
 import type { ActivityRow } from '#services/activity_service'
 import type { MessageKey } from '#shared/i18n'
+import { toRsvpStatus } from '#shared/rsvp'
 import type { SupportedCollection } from '#utils/activity'
 import { ClickableCard } from '~/lib/card'
 import { Link } from '~/lib/link'
@@ -20,6 +22,7 @@ const icons = {
   'app.bsky.feed.post': MessageSquareText,
   'app.bsky.feed.repost': Repeat2,
   'app.bsky.graph.follow': UserPlus,
+  'community.lexicon.calendar.rsvp': CalendarCheck,
   'site.standard.document': Newspaper,
 } satisfies Record<SupportedCollection, LucideIcon>
 
@@ -28,15 +31,20 @@ const labelKeys = {
   'app.bsky.feed.post': 'activity.type.post',
   'app.bsky.feed.repost': 'activity.type.repost',
   'app.bsky.graph.follow': 'activity.type.follow',
+  'community.lexicon.calendar.rsvp': 'activity.type.rsvp',
   'site.standard.document': 'activity.type.article',
 } satisfies Record<SupportedCollection, MessageKey>
 
 export function ActivityItem({ activity }: { activity: ActivityRow }) {
-  const { collection, createdAt, text, uri } = activity
+  const { collection, createdAt, uri } = activity
   const { t } = useT()
   const Icon = icons[collection]
   const label = t(labelKeys[collection])
   const rkey = uri.split('/').pop() ?? ''
+  const text =
+    collection === 'community.lexicon.calendar.rsvp'
+      ? t(`activity.rsvp.${toRsvpStatus(activity.text) ?? 'other'}`)
+      : activity.text
 
   return (
     <li>
@@ -55,7 +63,7 @@ export function ActivityItem({ activity }: { activity: ActivityRow }) {
             <RelativeTime value={createdAt} />
           </span>
         </div>
-        {text && (
+        {text ? (
           <p
             className={clsx('mt-2', {
               'font-bold': collection === 'site.standard.document',
@@ -65,7 +73,7 @@ export function ActivityItem({ activity }: { activity: ActivityRow }) {
           >
             {text}
           </p>
-        )}
+        ) : undefined}
       </ClickableCard>
     </li>
   )

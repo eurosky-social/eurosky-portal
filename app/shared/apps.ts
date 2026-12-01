@@ -90,6 +90,21 @@ export const apps: ReadonlyArray<CatalogApp> = [
   {
     atUri: 'at://did:plc:b63bmauox6z5rbibwrhxrdnw/fyi.atstore.listing.detail/3moebodfjt2oq',
     category: 'apps.category.events',
+    launcher: {
+      fromAtUri: (parts) => {
+        if ('tag' in parts) return
+        if (parts.collection === 'community.lexicon.calendar.event' && parts.rkey)
+          return `https://atmo.rsvp/p/${parts.authority}/e/${parts.rkey}`
+      },
+      toAtUri: (url) => {
+        if (url.hostname !== 'atmo.rsvp') return
+        const event = /^\/p\/([^/]+)\/e\/([^/]+)\/?$/.exec(url.pathname)
+        const authority = event ? ifAtIdentifierString(event[1]) : undefined
+        if (event && authority) {
+          return { authority, collection: 'community.lexicon.calendar.event', rkey: event[2] }
+        }
+      },
+    },
     madeInEurope: true,
     recommended: true,
   },
@@ -336,6 +351,21 @@ export const apps: ReadonlyArray<CatalogApp> = [
   {
     atUri: 'at://did:plc:dvy6bdnofdfc4php4s5b457d/fyi.atstore.listing.detail/3mj66hobtig2d',
     category: 'apps.category.events',
+    launcher: {
+      fromAtUri: (parts) => {
+        if ('tag' in parts) return
+        if (parts.collection === 'community.lexicon.calendar.event' && parts.rkey)
+          return `https://smokesignal.events/${parts.authority}/${parts.rkey}`
+      },
+      toAtUri: (url) => {
+        if (url.hostname !== 'smokesignal.events') return
+        const event = /^\/([^/]+)\/([^/]+)\/?$/.exec(url.pathname)
+        const authority = event ? ifAtIdentifierString(event[1]) : undefined
+        if (event && authority) {
+          return { authority, collection: 'community.lexicon.calendar.event', rkey: event[2] }
+        }
+      },
+    },
   },
   // Spark
   {

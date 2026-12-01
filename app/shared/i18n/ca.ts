@@ -27,7 +27,7 @@ const ca = {
   'activity.article.tags': 'Etiquetes: {tags}',
   'activity.article.updated': 'Actualitzat: {date, date, medium} a les {date, time, short}',
   'activity.description':
-    'Les vostres publicacions, republicacions, m’agrades, seguiments i articles, d’aplicacions com Mu, Bluesky i Leaflet.',
+    'Les vostres publicacions, m’agrades i més, d’aplicacions com Mu, Bluesky i d’altres.',
   'activity.detail.followed': 'Heu començat a seguir <user>aquest compte</user>',
   'activity.detail.inReplyTo': 'En resposta a <user>aquest compte</user>',
   'activity.detail.likedPostBy': 'Us ha agradat una publicació d’<user>aquest compte</user>',
@@ -36,7 +36,16 @@ const ca = {
   'activity.embed.quoting': 'Citant <user>aquest compte</user>',
   'activity.empty':
     'Encara no hi ha res. Feu una publicació a <mu>Mu</mu> o <apps>trobeu altres aplicacions</apps>.',
+  'activity.event.localTime': '{time} hora local',
+  'activity.event.status.cancelled': 'Cancel·lat',
+  'activity.event.status.postponed': 'Ajornat',
+  'activity.event.status.rescheduled': 'Reprogramat',
+  'activity.event.unavailable': 'No s’ha pogut carregar aquest esdeveniment.',
   'activity.loadMore': 'Carrega’n més',
+  'activity.rsvp.going': 'Assistireu a un esdeveniment',
+  'activity.rsvp.interested': 'Us interessa un esdeveniment',
+  'activity.rsvp.notgoing': 'No assistireu a un esdeveniment',
+  'activity.rsvp.other': 'Heu respost a un esdeveniment',
   'activity.showing':
     'Es mostren {count, number} de {total, plural, one {# activitat} other {# activitats}}.',
   'activity.type.article': 'Article',
@@ -44,6 +53,7 @@ const ca = {
   'activity.type.like': 'M’agrada',
   'activity.type.post': 'Publicació',
   'activity.type.repost': 'Republicació',
+  'activity.type.rsvp': 'Resposta',
   'activity.underConstruction.text':
     'És possible que hi falti part de la vostra activitat. Aviat ho millorarem.',
   'apps.addFavoriteNamed': 'Afegiu {name} a les aplicacions preferides',
@@ -90,8 +100,7 @@ const ca = {
   'createAccount.subtitle': 'Abans de començar, reviseu i accepteu les nostres condicions.',
   'createAccount.title': 'Creeu el compte {orgName}.',
   'dashboard.activity.heading': 'Activitat recent',
-  'dashboard.activity.subheading':
-    'Les vostres darreres publicacions, republicacions, m’agrades, seguiments i articles.',
+  'dashboard.activity.subheading': 'Les vostres darreres publicacions, m’agrades i més.',
   'dashboard.activity.syncing':
     'S’està sincronitzant la vostra activitat, això pot trigar una estona…',
   'dashboard.activity.viewAll': 'Visualitza tota l’activitat',
