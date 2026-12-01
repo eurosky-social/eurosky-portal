@@ -10,7 +10,7 @@
 */
 
 import { Env } from '@adonisjs/core/env'
-import { commaSeparated } from '#utils/env'
+import { commaSeparated, webSocketUrl } from '#utils/env'
 
 const validateDomain = Env.schema.string({ format: 'url', protocol: false, tld: true })
 const validateUrl = Env.schema.string({ format: 'url', protocol: true, tld: false })
@@ -57,6 +57,9 @@ export default await Env.create(new URL('../../', import.meta.url), {
   OAUTH2_CLIENT_NAME: Env.schema.string.optional(),
   OAUTH2_CLIENT_REDIRECT_URIS: commaSeparated(validateUrl),
   OAUTH2_CLIENT_SECRET: Env.schema.secret.optional(),
+
+  // Jetstream (default: `wss://jetstream1.eurosky.network`).
+  JETSTREAM_URL: webSocketUrl,
 
   // OpenTelemetry for observability
   OTEL_ENABLED: Env.schema.boolean.optional(),

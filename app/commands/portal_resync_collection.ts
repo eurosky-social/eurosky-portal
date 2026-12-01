@@ -35,6 +35,8 @@ export default class PortalResyncCollection extends BaseCommand {
   override async run() {
     const { default: Account } = await import('#models/account')
     const { default: activityService } = await import('#services/activity_service')
+    const { default: jetstreamService } = await import('#services/jetstream_service')
+    const { PdsNotOursError } = await import('#utils/pds')
     const { toSqlDateTime } = await import('#utils/database')
     const { dormancyCutoff } = await import('#utils/dormancy')
     const { collection } = this
@@ -72,7 +74,12 @@ export default class PortalResyncCollection extends BaseCommand {
           try {
             await activityService.backfillCollection(did, collection)
           } catch (error) {
-            this.logger.error(`Failed for ${did}: ${error}`)
+            if (error instanceof PdsNotOursError) {
+              await jetstreamService.forget(did)
+              this.logger.info(`Forgot ${did}: moved to \`${error.pds}\``)
+            } else {
+              this.logger.error(`Failed for ${did}: ${error}`)
+            }
           } finally {
             done++
           }

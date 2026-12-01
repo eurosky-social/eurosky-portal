@@ -13,11 +13,12 @@ import Account from '#models/account'
 import ActivityRecord from '#models/activity_record'
 import { supportedCollections, toPreview, toValue } from '#utils/activity'
 import { toSqlDateTime } from '#utils/database'
+import env from '#start/env'
 import { dormancyCutoff } from '#utils/dormancy'
+import { PdsNotOursError, pdsClient } from '#utils/pds'
 
 const cursorCacheKey = 'jetstream:cursor'
 const cursorSaveInterval = 500
-const jetstreamUrl = 'wss://jetstream1.eurosky.network'
 const wantedCollections = [...supportedCollections]
 
 type Events = ReturnType<JetstreamSubscription[typeof Symbol.asyncIterator]>
@@ -59,6 +60,20 @@ export class JetstreamService {
   removeDid(did: DidString): undefined {
     if (!this.#dids.delete(did)) return
     this.#update()
+  }
+
+  /**
+   * Forget an account: stop watching it and remove it with its data
+   * (activity, files, connections).
+   *
+   * @param did
+   *   DID.
+   * @returns
+   *   Promise that resolves when done.
+   */
+  async forget(did: DidString): Promise<undefined> {
+    this.removeDid(did)
+    await Account.query().where('did', did).delete()
   }
 
   /**
@@ -108,6 +123,7 @@ export class JetstreamService {
    *   Nothing.
    */
   #connect(): undefined {
+    const jetstreamUrl = env.get('JETSTREAM_URL', 'wss://jetstream1.eurosky.network')
     const subscription = new JetstreamSubscription({
       cursor: this.#cursor,
       onConnectionClose() {
@@ -168,6 +184,8 @@ export class JetstreamService {
       await this.#handleCommit(event.did, event.commit)
     } else if (event.kind === 'account') {
       await this.#handleAccount(event.did, event.account)
+    } else if (event.kind === 'identity') {
+      await this.#handleIdentity(event.did)
     }
 
     this.#cursor = event.time_us
@@ -262,7 +280,28 @@ export class JetstreamService {
       await oauthClient.client.revoke(did).catch((err: unknown) => {
         logger.warn({ did, err }, 'jetstream: cannot revoke oauth session for deleted account')
       })
-      await Account.query().where('did', did).delete()
+      await this.forget(did)
+    }
+  }
+
+  /**
+   * Handle identity changes:
+   * forget accounts that moved to a PDS that is not ours.
+   *
+   * @param did
+   *   DID.
+   * @returns
+   *   Promise that resolves when handled.
+   */
+  async #handleIdentity(did: DidString): Promise<undefined> {
+    if (!this.#dids.has(did)) return
+
+    try {
+      await pdsClient(did, { fresh: true })
+    } catch (err) {
+      if (!(err instanceof PdsNotOursError)) throw err
+      logger.info({ did, pds: err.pds }, 'jetstream: account moved to another PDS, forgetting it')
+      await this.forget(did)
     }
   }
 
