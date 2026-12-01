@@ -1,5 +1,47 @@
 # eurosky-portal
 
+## 1.9.1
+
+### Patch Changes
+
+- [#341](https://github.com/eurosky-social/eurosky-portal/pull/341) [`cc8ba4b`](https://github.com/eurosky-social/eurosky-portal/commit/cc8ba4b47836240fcc7b148999c7b0ea27f32b45) Thanks [@wooorm](https://github.com/wooorm)! - Add your account page
+
+- [#321](https://github.com/eurosky-social/eurosky-portal/pull/321) [`0f4ef3a`](https://github.com/eurosky-social/eurosky-portal/commit/0f4ef3ae90c7e26838e5f3915936ed26e05de06f) Thanks [@wooorm](https://github.com/wooorm)! - Fix login with a DID
+
+- [#333](https://github.com/eurosky-social/eurosky-portal/pull/333) [`eaaf732`](https://github.com/eurosky-social/eurosky-portal/commit/eaaf73284b525b8e4e4592f73776c8f14930d70a) Thanks [@wooorm](https://github.com/wooorm)! - Remove slingshot
+
+- [#329](https://github.com/eurosky-social/eurosky-portal/pull/329) [`e19b585`](https://github.com/eurosky-social/eurosky-portal/commit/e19b5858a6bf956a0e20aab194fc312cf6746328) Thanks [@wooorm](https://github.com/wooorm)! - Fix transfers continuing after session end
+
+- [#348](https://github.com/eurosky-social/eurosky-portal/pull/348) [`4287454`](https://github.com/eurosky-social/eurosky-portal/commit/4287454ce502af41698df8c0957462ab07f575fc) Thanks [@wooorm](https://github.com/wooorm)! - Add repost as activity
+
+- [#347](https://github.com/eurosky-social/eurosky-portal/pull/347) [`35a9f52`](https://github.com/eurosky-social/eurosky-portal/commit/35a9f528cc4222763cd03ca66dad983cfd6c589d) Thanks [@wooorm](https://github.com/wooorm)! - Add more consistency between pages
+
+- [#319](https://github.com/eurosky-social/eurosky-portal/pull/319) [`d6b54dd`](https://github.com/eurosky-social/eurosky-portal/commit/d6b54dd4722b42b087e9ddbb5f3aee405cd12e0b) Thanks [@wooorm](https://github.com/wooorm)! - Fix scopes lost when logging in again
+
+- [#349](https://github.com/eurosky-social/eurosky-portal/pull/349) [`61c1a29`](https://github.com/eurosky-social/eurosky-portal/commit/61c1a29457b0167b9d4c9966c7c536b2d6c13ee0) Thanks [@wooorm](https://github.com/wooorm)! - Add RSVP activities
+
+- [#342](https://github.com/eurosky-social/eurosky-portal/pull/342) [`542a2b3`](https://github.com/eurosky-social/eurosky-portal/commit/542a2b3e9e250c0535385869ab5e4211b0c4406a) Thanks [@wooorm](https://github.com/wooorm)! - Add mu, more known pds hosts
+
+- [#344](https://github.com/eurosky-social/eurosky-portal/pull/344) [`77b5806`](https://github.com/eurosky-social/eurosky-portal/commit/77b580630323949bd99a196203391dc7de105025) Thanks [@wooorm](https://github.com/wooorm)! - Add email address to account page
+
+- [#324](https://github.com/eurosky-social/eurosky-portal/pull/324) [`2ee962f`](https://github.com/eurosky-social/eurosky-portal/commit/2ee962f58a4ed7dcc51fa3ac5129d3ce1991ffee) Thanks [@wooorm](https://github.com/wooorm)! - Add Content Security Policy
+
+- [#343](https://github.com/eurosky-social/eurosky-portal/pull/343) [`a06280e`](https://github.com/eurosky-social/eurosky-portal/commit/a06280eb09f123d9ac42900be27e893c364d0719) Thanks [@wooorm](https://github.com/wooorm)! - Fix button hover, selection in dark mode
+
+- [#337](https://github.com/eurosky-social/eurosky-portal/pull/337) [`0c043a9`](https://github.com/eurosky-social/eurosky-portal/commit/0c043a9e1fab2ad9d3df29d96df269af5e906fbd) Thanks [@wooorm](https://github.com/wooorm)! - Add forced exit within seconds of SIGTERM
+
+- [#327](https://github.com/eurosky-social/eurosky-portal/pull/327) [`a1b2a13`](https://github.com/eurosky-social/eurosky-portal/commit/a1b2a13e968e62662c7713c63e1a0fa9c82239bd) Thanks [@wooorm](https://github.com/wooorm)! - Fix tests and dev server interfering
+
+- [#338](https://github.com/eurosky-social/eurosky-portal/pull/338) [`156eae4`](https://github.com/eurosky-social/eurosky-portal/commit/156eae42a7b7bd33862b6c77992d4faf4a838bc7) Thanks [@wooorm](https://github.com/wooorm)! - Add request IDs to all logs
+
+- [#345](https://github.com/eurosky-social/eurosky-portal/pull/345) [`7cd5d7b`](https://github.com/eurosky-social/eurosky-portal/commit/7cd5d7b8fff40dcec168f7dc58e7190f12d66f08) Thanks [@wooorm](https://github.com/wooorm)! - Add link to account from dashboard
+
+- [#323](https://github.com/eurosky-social/eurosky-portal/pull/323) [`61d4e9c`](https://github.com/eurosky-social/eurosky-portal/commit/61d4e9c61bcb10d028946c57429d2ab5afeb3a36) Thanks [@wooorm](https://github.com/wooorm)! - Add rate limiting
+
+- [#316](https://github.com/eurosky-social/eurosky-portal/pull/316) [`8f7ebdf`](https://github.com/eurosky-social/eurosky-portal/commit/8f7ebdf2c8552a8086cdf4142fb4c5813e982670) Thanks [@wooorm](https://github.com/wooorm)! - Fix migrations after moving them to `app/`
+
+- [#336](https://github.com/eurosky-social/eurosky-portal/pull/336) [`b58f764`](https://github.com/eurosky-social/eurosky-portal/commit/b58f764d52b82eba216251df17336c56d7cdc293) Thanks [@wooorm](https://github.com/wooorm)! - Add container logs tags
+
 ## 1.9.0
 
 ### Minor Changes
