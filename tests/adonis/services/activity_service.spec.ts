@@ -1,3 +1,4 @@
+import app from '@adonisjs/core/services/app'
 import testUtils from '@adonisjs/core/services/test_utils'
 import { AtUri } from '@atproto/syntax'
 import { test } from '@japa/runner'
@@ -5,7 +6,9 @@ import { DateTime } from 'luxon'
 import * as lexicon from '#lexicons/index'
 import Account from '#models/account'
 import ActivityRecord from '#models/activity_record'
-import activityService from '#services/activity_service'
+import activityService, { ActivityService } from '#services/activity_service'
+import IdentityService from '#services/identity_service'
+import { maxActivitiesPerUser } from '#shared/activity'
 import { pdsUrl } from '../../pds.ts'
 import { signIn } from '../helpers.ts'
 
@@ -179,10 +182,10 @@ test.group('services / activity / prune', function (group) {
     return testUtils.db().wrapInGlobalTransaction()
   })
 
-  test('should keep 1000 records', async function ({ assert }) {
+  test('should keep the max number of records', async function ({ assert }) {
     await Account.create({ did })
     await ActivityRecord.createMany(
-      Array.from({ length: 1002 }, function (_, index) {
+      Array.from({ length: maxActivitiesPerUser + 2 }, function (_, index) {
         return {
           ...post,
           createdAt: DateTime.fromMillis(index * 1000),
@@ -194,13 +197,13 @@ test.group('services / activity / prune', function (group) {
     await activityService.prune(did)
     const rows = await ActivityRecord.query().where('did', did)
 
-    assert.equal(rows.length, 1000)
+    assert.equal(rows.length, maxActivitiesPerUser)
   })
 
   test('should remove the oldest records', async function ({ assert }) {
     await Account.create({ did })
     await ActivityRecord.createMany(
-      Array.from({ length: 1002 }, function (_, index) {
+      Array.from({ length: maxActivitiesPerUser + 2 }, function (_, index) {
         return {
           ...post,
           createdAt: DateTime.fromMillis(index * 1000),
@@ -238,6 +241,46 @@ test.group('services / activity / with a PDS', function (group) {
       [['app.bsky.feed.post', 'a']]
     )
     assert.isNotNull(account.lastActivitySyncAt)
+  })
+
+  test('should stop backfilling a collection once it would be pruned', async function ({ assert }) {
+    const { did, repo } = await signIn()
+    const service = new ActivityService({ max: 2, pageSize: 1 })
+    const identity = await app.container.make(IdentityService)
+    const fetch = identity.fetch
+    let likePages = 0
+
+    for (const day of [1, 2, 3]) {
+      await repo.create(lexicon.app.bsky.feed.like.main, {
+        createdAt: `2026-01-0${day}T00:00:00.000Z`,
+        subject: {
+          cid: `bafkrei${'a'.repeat(52)}`,
+          uri: 'at://did:web:a.com/app.bsky.feed.post/b',
+        },
+      })
+    }
+    for (const day of [1, 2]) {
+      await repo.create(lexicon.app.bsky.feed.post.main, {
+        createdAt: `2026-02-0${day}T00:00:00.000Z`,
+        text: 'a',
+      })
+    }
+
+    identity.fetch = function (input, init) {
+      const url = new URL(input instanceof Request ? input.url : input)
+      if (url.searchParams.get('collection') === 'app.bsky.feed.like') likePages++
+      return fetch(input, init)
+    }
+
+    try {
+      await service.backfillCollection(did, 'app.bsky.feed.post')
+      await service.backfillCollection(did, 'app.bsky.feed.like')
+    } finally {
+      identity.fetch = fetch
+    }
+
+    // The newest like is older than the 2 posts: no need for older likes.
+    assert.equal(likePages, 1)
   })
 
   test('should backfill reposts from the repo', async function ({ assert }) {

@@ -24,13 +24,7 @@ import {
 import { pdsClient } from '#utils/pds'
 import { decodeToken, encodeToken } from '#utils/token'
 import { upsert } from '#utils/database'
-
-/**
- * Max activities per user across all collections;
- * see {@linkcode ActivityService.prune}.
- * Very low for now.
- */
-const maxActivitiesPerUser = 1000
+import { activityPageSize, maxActivitiesPerUser } from '#shared/activity'
 
 /**
  * Max `Retry-After` seconds before giving up;
@@ -128,6 +122,23 @@ interface GetRecordsOptions {
 }
 
 export class ActivityService {
+  #max: number
+  #pageSize: number
+
+  /**
+   * @param options
+   *   Configuration, optional;
+   *   smaller numbers are for tests.
+   * @param options.max
+   *   Activities to keep per person (default: `maxActivitiesPerUser`).
+   * @param options.pageSize
+   *   Records to request per page when syncing (default: `100`).
+   */
+  constructor(options?: { max?: number | undefined; pageSize?: number | undefined }) {
+    this.#max = options?.max ?? maxActivitiesPerUser
+    this.#pageSize = options?.pageSize ?? 100
+  }
+
   /**
    * Backfill a collection in a user.
    *
@@ -256,7 +267,7 @@ export class ActivityService {
           .where('did', did)
           .orderByRaw('created_at DESC NULLS LAST')
           .orderBy('uri', 'desc')
-          .limit(maxActivitiesPerUser)
+          .limit(this.#max)
           .select('uri')
       )
       .delete()
@@ -273,7 +284,7 @@ export class ActivityService {
    *   Promise that resolves to records.
    */
   async getRecords(options: GetRecordsOptions): Promise<GetRecordsResult> {
-    const { did, ip, limit = 20, snapshot, userAgent } = options
+    const { did, ip, limit = activityPageSize, snapshot, userAgent } = options
 
     const account = await Account.findOrFail(did)
 
@@ -417,7 +428,7 @@ export class ActivityService {
       const result = await withRateLimitRetry(() =>
         client.listRecords(collection, {
           cursor,
-          limit: 100,
+          limit: this.#pageSize,
           repo: did,
           signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]),
         })
@@ -457,7 +468,36 @@ export class ActivityService {
       }
 
       cursor = result.body.cursor
-    } while (cursor && seen < maxActivitiesPerUser)
+      if (await this.#isPruned(did, update)) break
+    } while (cursor && seen < this.#max)
+  }
+
+  /**
+   * Check whether a page of records would be pruned:
+   * when all are older than the newest kept records.
+   *
+   * `listRecords` gives the newest records first,
+   * so the rest of the collection would be pruned too.
+   *
+   * @param did
+   *   DID.
+   * @param rows
+   *   Records of a page.
+   * @returns
+   *   Promise that resolves to whether they would be pruned.
+   */
+  async #isPruned(did: DidString, rows: ReadonlyArray<Partial<ActivityRecord>>): Promise<boolean> {
+    // Only the date matters, so the index on `did, created_at` covers this.
+    const last = await ActivityRecord.query()
+      .where('did', did)
+      .orderBy('created_at', 'desc')
+      .offset(this.#max - 1)
+      .select('created_at')
+      .first()
+    const cutoff = last?.createdAt
+    if (!cutoff) return false
+
+    return rows.every((row) => !row.createdAt || row.createdAt < cutoff)
   }
 }
 
