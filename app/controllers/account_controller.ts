@@ -10,6 +10,7 @@ import env from '#start/env'
 import LegalDocumentsTransformer from '#transformers/legal_documents_transformer'
 import { connectionValidator } from '#validators/connections'
 import { termsRequestValidator } from '#validators/legal'
+import { upsert } from '#utils/database'
 
 export default class RegistrationController {
   async create({ inertia }: HttpContext) {
@@ -41,7 +42,7 @@ export default class RegistrationController {
 
     await request.validateUsing(termsRequestValidator)
 
-    await Account.updateOrCreate({ did: user.did }, { termsAcceptedAt: DateTime.now() })
+    await upsert(Account, ['did'], [{ did: user.did, termsAcceptedAt: DateTime.now() }])
 
     TermsAccepted.dispatch({
       ip: request.ip(),

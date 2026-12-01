@@ -23,6 +23,7 @@ import {
 } from '#utils/activity'
 import { pdsClient } from '#utils/pds'
 import { decodeToken, encodeToken } from '#utils/token'
+import { upsert } from '#utils/database'
 
 /**
  * Max activities per user across all collections;
@@ -450,7 +451,7 @@ export class ActivityService {
         }
       }
 
-      if (update.length > 0) await ActivityRecord.updateOrCreateMany('uri', update)
+      await upsert(ActivityRecord, ['uri'], update)
       if (remove.length > 0) {
         await ActivityRecord.query().where('did', did).whereIn('uri', remove).delete()
       }

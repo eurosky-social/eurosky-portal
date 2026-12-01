@@ -1,11 +1,8 @@
-import {
-  defineConfig,
-  lucidSessionStore,
-  lucidStateStore,
-} from '@thisismissem/adonisjs-atproto-oauth'
+import { defineConfig } from '@thisismissem/adonisjs-atproto-oauth'
 import { brand } from '#shared/brand'
 import env from '#start/env'
 import { favoriteScope, importScopes, loginScopes } from '#utils/oauth'
+import { sessionStore, stateStore } from '#utils/oauth_stores'
 
 export default defineConfig({
   publicUrl: env.get('APP_URL'),
@@ -24,9 +21,6 @@ export default defineConfig({
   // For a confidential client, set this environment variable:
   // Empty values are ignored
   jwks: [env.get('ATPROTO_OAUTH_JWT_PRIVATE_KEY')],
-  // Models to store OAuth State and Sessions:
-  stores: {
-    states: lucidStateStore(() => import('#models/oauth_state')),
-    sessions: lucidSessionStore(() => import('#models/oauth_session')),
-  },
+  // Stores of OAuth states and sessions, which wait for other processes:
+  stores: { sessions: sessionStore, states: stateStore },
 })

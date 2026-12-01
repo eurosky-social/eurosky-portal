@@ -12,6 +12,7 @@ import { normalizeMimeType, mediaType } from '#shared/mime'
 import { type StorageCategory, type StorageTab, isStorageCategory } from '#shared/storage'
 import { pdsClient } from '#utils/pds'
 import { decodeToken, encodeToken } from '#utils/token'
+import { upsert } from '#utils/database'
 
 /**
  * Blobs to return per page.
@@ -319,7 +320,7 @@ export class StorageService {
       const rows = results.filter((row) => row !== undefined)
       skipped += results.length - rows.length - (errors.length - errorsBefore)
 
-      if (rows.length > 0) await Blob.updateOrCreateMany(['cid', 'creator'], rows)
+      await upsert(Blob, ['cid', 'creator'], rows)
 
       index += slice.length
     }
