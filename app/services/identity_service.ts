@@ -46,6 +46,18 @@ export default class IdentityService {
   fetch: typeof globalThis.fetch = safeFetch
 
   /**
+   * Whether a PDS is one we read from (see `pdsOrigins`).
+   *
+   * @param url
+   *   URL of the PDS, or of something on it.
+   * @returns
+   *   Whether it is ours.
+   */
+  isOurPds(url: URL | string): boolean {
+    return !this.pdsOrigins || this.pdsOrigins.has(new URL(url).origin)
+  }
+
+  /**
    * Handle resolver.
    */
   handleResolver: HandleResolver = handleResolver
@@ -67,10 +79,10 @@ export default class IdentityService {
    * Fetch for PDSes: rejects origins not in `pdsOrigins`.
    */
   pdsFetch: typeof globalThis.fetch = async (input, init) => {
-    const { origin } = new URL(input instanceof Request ? input.url : input)
+    const url = input instanceof Request ? input.url : input
 
-    if (this.pdsOrigins && !this.pdsOrigins.has(origin)) {
-      throw new Error(`Cannot read from PDS \`${origin}\`: not ours`)
+    if (!this.isOurPds(url)) {
+      throw new Error(`Cannot read from PDS \`${new URL(url).origin}\`: not ours`)
     }
 
     return this.fetch(input, init)

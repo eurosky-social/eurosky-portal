@@ -240,3 +240,28 @@ export function setEnv<Key extends keyof EnvValues>(
     if (next === undefined) Reflect.deleteProperty(process.env, key)
   }
 }
+
+/**
+ * Wait until something is true,
+ * such as after the app handled an event that came in over a socket.
+ *
+ * @param check
+ *   Check.
+ * @param timeout
+ *   Milliseconds to wait at most (default: `2000`).
+ * @returns
+ *   Promise that resolves when `check` is true.
+ * @throws
+ *   When `check` is still false after `timeout`.
+ */
+export async function waitFor(
+  check: () => Promise<boolean> | boolean,
+  timeout = 2000
+): Promise<undefined> {
+  const end = Date.now() + timeout
+
+  while (!(await check())) {
+    if (Date.now() > end) throw new Error('Timed out waiting')
+    await new Promise((resolve) => setTimeout(resolve, 10))
+  }
+}

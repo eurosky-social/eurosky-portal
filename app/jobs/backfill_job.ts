@@ -4,6 +4,8 @@ import type { DidString } from '@atproto/lex'
 import ActivityBackfillCompleted from '#events/activity_backfill_completed'
 import ActivityBackfillStarted from '#events/activity_backfill_started'
 import activityService from '#services/activity_service'
+import jetstreamService from '#services/jetstream_service'
+import { PdsNotOursError } from '#utils/pds'
 
 interface Options {
   did: DidString
@@ -29,7 +31,15 @@ export default class BackfillJob extends Job<Options> {
     }
 
     this.#start = Date.now()
-    await activityService.backfill(did, this.signal)
+
+    try {
+      await activityService.backfill(did, this.signal)
+    } catch (err) {
+      if (!(err instanceof PdsNotOursError)) throw err
+      logger.info({ did, pds: err.pds }, 'activity: account moved to another PDS, forgetting it')
+      await jetstreamService.forget(did)
+      return
+    }
 
     ActivityBackfillCompleted.dispatch({
       durationMs: Date.now() - this.#start,

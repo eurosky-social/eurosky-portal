@@ -21,3 +21,24 @@ export function commaSeparated(
       .map((item) => (validate ? validate(key, item) : item))
   }
 }
+
+/**
+ * Parse a WebSocket URL (`ws:` or `wss:`);
+ * `Env.schema.string({ format: 'url' })` only allows `http:`, `https:`, and
+ * `ftp:`.
+ *
+ * @param key
+ *   Name of the variable.
+ * @param value
+ *   Value, if set.
+ * @returns
+ *   URL, or `undefined` if not set.
+ * @throws
+ *   When not a WebSocket URL.
+ */
+export function webSocketUrl(key: string, value?: string): string | undefined {
+  if (!value) return
+  const url = URL.parse(value)
+  if (url && (url.protocol === 'ws:' || url.protocol === 'wss:')) return value
+  throw new Error(`Expected \`${key}\` to be a \`ws:\` or \`wss:\` URL, not \`${value}\``)
+}
