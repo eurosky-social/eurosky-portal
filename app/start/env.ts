@@ -45,7 +45,6 @@ export default await Env.create(new URL('../../', import.meta.url), {
   ATPROTO_RESOLVE_TIMEOUT: Env.schema.number.optional(),
   OAUTH_SERVICE: Env.schema.string({ format: 'url', tld: true, protocol: true }),
   MIGRATION_SERVICE: Env.schema.string.optional({ format: 'url', tld: true, protocol: true }),
-  ATPROTO_OAUTH_CLIENT_ID: Env.schema.string.optional({ format: 'url', tld: true, protocol: true }),
   ATPROTO_OAUTH_JWT_PRIVATE_KEY: Env.schema.secret.optional(),
 
   OAUTH2_ALLOWED_DIDS: commaSeparated(),

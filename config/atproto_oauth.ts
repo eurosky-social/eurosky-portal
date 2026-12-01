@@ -10,8 +10,6 @@ import { favoriteScope, importScopes, loginScopes } from '#utils/oauth'
 export default defineConfig({
   publicUrl: env.get('APP_URL'),
   metadata: {
-    // If ATPROTO_OAUTH_CLIENT_ID is set, the client metadata will be fetched from that URL:
-    client_id: env.get('ATPROTO_OAUTH_CLIENT_ID'),
     client_name: brand.productTitle,
     client_uri: new URL('/', env.get('APP_URL')).toString(),
     // All scopes ever requested;

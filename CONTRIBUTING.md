@@ -53,7 +53,7 @@ Open <http://127.0.0.1:4075> and sign in.
 ### About the development environment
 
 - **Use the URL from `APP_URL`.** AT Protocol OAuth is strict about redirect URLs, so in development the app redirects any request on another host (for example `localhost` instead of `127.0.0.1`) to the host configured in `APP_URL`.
-- **OAuth client.** Leave `ATPROTO_OAUTH_CLIENT_ID` unset locally. Production uses a published client metadata document instead.
+- **OAuth client.** On start, the app registers its OAuth client metadata with `cimd-service.fly.dev`, because a PDS cannot fetch metadata from your machine. In production the Portal serves it itself, at `/oauth-client-metadata.json`.
 - **Which PDS you sign in to.** `.env.example` sets `OAUTH_SERVICE=https://pds.rip/` (a test PDS) and `ALLOW_EXTERNAL_LOGINS=true`, so you can sign in with an existing account on any PDS. Using "Create account" creates a real account on whatever `OAUTH_SERVICE` points to, so do not point it at the production Eurosky PDS when testing sign-up.
 - **External services.** In development the Portal still talks to public network services: the PLC directory and DNS (identity resolution), the public Bluesky AppView (profiles and posts), atstore (app listings) and a Eurosky Jetstream (live activity). You need internet access, and some features degrade gracefully if one is unavailable.
 - **Resetting state.** Stop the server and delete `tmp/db.sqlite3*`, then run `pnpm db:migrate` again.
