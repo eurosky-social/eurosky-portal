@@ -25,10 +25,17 @@ export default class ActivityController {
 
   async show({ auth, inertia, request }: HttpContext) {
     const { did } = auth.getUserOrFail()
-    const { limit, snapshot } = await request.validateUsing(activityQueryValidator)
+    const { after, kind, snapshot } = await request.validateUsing(activityQueryValidator)
     const ip = request.ip()
     const userAgent = request.header('user-agent')
-    const result = await activityService.getRecords({ did, ip, limit, snapshot, userAgent })
+    const result = await activityService.getRecords({
+      after,
+      did,
+      ip,
+      kind,
+      snapshot,
+      userAgent,
+    })
 
     // Ignore partial reloads (frontend polls for backfill progress).
     if (!inertia.requestInfo().isPartialRequest) {
@@ -42,9 +49,12 @@ export default class ActivityController {
       return inertia.render('activity/show', { state: inertia.always(result.state) })
     }
 
-    // `snapshot`/`state`/`total` must stay fresh.
     const props = {
-      activities: result.activities,
+      // Pages are appended on the client; tab switches reset them.
+      activities: inertia.merge(result.activities).matchOn('uri'),
+      counts: result.counts,
+      kind: inertia.always(result.kind),
+      next: inertia.always(result.next),
       snapshot: inertia.always(result.snapshot),
       state: inertia.always(result.state),
       total: inertia.always(result.total),

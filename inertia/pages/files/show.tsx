@@ -1,4 +1,3 @@
-import * as Headless from '@headlessui/react'
 import { Head, router } from '@inertiajs/react'
 import { useState } from 'react'
 import type {
@@ -9,6 +8,7 @@ import type {
 import type { Jsonify } from '#shared/json'
 import { type StorageCategory, type StorageTab, storageCategories } from '#shared/storage'
 import { urlFor } from '~/client'
+import { CountTabs } from '~/components/CountTabs'
 import { PageHeader } from '~/components/PageHeader'
 import { UnderConstruction } from '~/components/UnderConstruction'
 import { Button } from '~/lib/button'
@@ -19,7 +19,6 @@ import { Text } from '~/lib/text'
 import type { InertiaProps } from '~/types'
 import { formatByteSize } from '~/utils/bytes'
 import { formatList } from '~/utils/list'
-import { formatNumber } from '~/utils/number'
 import { usePoll } from '~/utils/use_poll'
 import BlobItem from './BlobItem'
 
@@ -172,67 +171,41 @@ function FilesBrowser(properties: {
   totalFiles: number
 }): React.ReactNode {
   const { blobs, breakdown, category, did, next, pds, snapshot, total, totalFiles } = properties
-  const { locale, t, tPlain } = useT()
+  const { t, tPlain } = useT()
   const [error, setError] = useState<string | undefined>()
   const [loading, setLoading] = useState<boolean>(false)
 
   return (
     <>
-      <Headless.TabGroup
-        onChange={function (index) {
-          const tab = storageTabs[index]
-          if (tab) switchTab(tab)
-        }}
-        selectedIndex={storageTabs.indexOf(category)}
-      >
-        <Headless.TabList className="mt-4 flex flex-wrap gap-2">
-          {storageTabs.map(function (tab) {
+      <div className="mt-4">
+        <CountTabs
+          onChange={switchTab}
+          selected={category}
+          tabs={storageTabs.map(function (tab) {
             const count =
               tab === 'all'
                 ? totalFiles
                 : (breakdown.find((row) => row.category === tab)?.files ?? 0)
-            return (
-              <Headless.Tab
-                aria-label={formatList(
-                  [tPlain(`files.category.${tab}`), tPlain('files.count', { count })],
-                  locale,
-                  { style: 'short', type: 'unit' }
-                )}
-                className="group inline-flex items-center gap-2 rounded-full border border-stone-mid px-4 py-1.5 text-sm font-medium text-ink outline-offset-2 transition-colors data-hover:border-charcoal data-selected:border-ink data-selected:bg-ink data-selected:text-cotton dark:border-neutral-700 dark:text-white dark:data-hover:border-neutral-400 dark:data-selected:border-white dark:data-selected:bg-white dark:data-selected:text-ink"
-                key={tab}
-              >
-                <span>{t(`files.category.${tab}`)}</span>
-                <span className="inline-flex min-w-6 justify-center rounded-full bg-stone-light px-2 py-0.5 text-xs/5 font-semibold tabular-nums text-ink group-data-selected:bg-white/20 group-data-selected:text-cotton dark:bg-white/10 dark:text-white dark:group-data-selected:bg-ink/10 dark:group-data-selected:text-ink">
-                  {formatNumber(count, locale)}
-                </span>
-              </Headless.Tab>
-            )
+            return {
+              count,
+              countLabel: tPlain('files.count', { count }),
+              label: t(`files.category.${tab}`),
+              labelPlain: tPlain(`files.category.${tab}`),
+              tab,
+            }
           })}
-        </Headless.TabList>
-
-        <Headless.TabPanels>
-          {storageTabs.map(function (tab) {
-            const visible = tab === category ? blobs : []
-
-            return (
-              <Headless.TabPanel
-                className="rounded-md outline-offset-2 data-focus:outline-2 data-focus:outline-blue-600"
-                key={tab}
-              >
-                {visible.length === 0 ? (
-                  <Text className="mt-4">{t('files.emptyCategory')}</Text>
-                ) : (
-                  <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
-                    {visible.map(function (blob) {
-                      return <BlobItem blob={blob} did={did} key={blob.cid} pds={pds} />
-                    })}
-                  </ul>
-                )}
-              </Headless.TabPanel>
-            )
-          })}
-        </Headless.TabPanels>
-      </Headless.TabGroup>
+        >
+          {blobs.length === 0 ? (
+            <Text className="mt-4">{t('files.emptyCategory')}</Text>
+          ) : (
+            <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+              {blobs.map(function (blob) {
+                return <BlobItem blob={blob} did={did} key={blob.cid} pds={pds} />
+              })}
+            </ul>
+          )}
+        </CountTabs>
+      </div>
 
       {blobs.length === 0 ? undefined : (
         <div className="mt-6 flex flex-col items-center gap-3">

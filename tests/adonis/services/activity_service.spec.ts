@@ -39,6 +39,14 @@ const undatedPost = {
   text: 'e',
   uri: `at://${did}/app.bsky.feed.post/e`,
 } as const
+const like = {
+  ...post,
+  collection: 'app.bsky.feed.like',
+  createdAt: DateTime.fromISO('2026-01-03'),
+  rkey: 'g',
+  text: null,
+  uri: `at://${did}/app.bsky.feed.like/g`,
+} as const
 // Not a supported collection.
 const block = {
   ...post,
@@ -145,7 +153,7 @@ test.group('services / activity / getRecords', function (group) {
     await Account.create({ did, lastActivitySyncAt: indexedAt })
     await ActivityRecord.create(post)
     const first = await activityService.getRecords({ did, ip })
-    const firstSnapshot = 'snapshot' in first ? first.snapshot : undefined
+    const firstSnapshot = 'snapshot' in first ? (first.snapshot ?? undefined) : undefined
     await ActivityRecord.create(otherPost)
     const result = await activityService.getRecords({ did, ip, snapshot: firstSnapshot })
     const snapshot = 'snapshot' in result ? result.snapshot : undefined
@@ -154,11 +162,81 @@ test.group('services / activity / getRecords', function (group) {
     assert.equal(snapshot, firstSnapshot)
   })
 
+  test('should continue after `next`', async function ({ assert }) {
+    await Account.create({ did, lastActivitySyncAt: indexedAt })
+    await ActivityRecord.createMany([post, otherPost, undatedPost])
+    const texts: Array<string | undefined> = []
+    let after: string | undefined
+    let pages = 0
+
+    do {
+      const result = await activityService.getRecords({ after, did, ip, limit: 1 })
+      if (result.state !== 'ready') break
+      texts.push(...result.activities.map((d) => d.text))
+      after = result.next ?? undefined
+      pages++
+    } while (after && pages < 5)
+
+    assert.deepEqual(texts, ['d', 'c', 'e'])
+    assert.equal(pages, 3)
+  })
+
+  test('should have `next` as `null` on the last page', async function ({ assert }) {
+    await Account.create({ did, lastActivitySyncAt: indexedAt })
+    await ActivityRecord.create(post)
+    const result = await activityService.getRecords({ did, ip })
+
+    // Not `undefined`, which Inertia would leave out, keeping an old value.
+    assert.isNull(result.state === 'ready' ? result.next : undefined)
+  })
+
+  test('should filter by kind', async function ({ assert }) {
+    await Account.create({ did, lastActivitySyncAt: indexedAt })
+    await ActivityRecord.createMany([post, like])
+    const result = await activityService.getRecords({ did, ip, kind: 'like' })
+
+    assert.equal(result.state === 'ready' ? result.total : undefined, 1)
+    assert.deepEqual(result.state === 'ready' ? result.activities.map((d) => d.uri) : [], [
+      like.uri,
+    ])
+  })
+
+  test('should count each kind', async function ({ assert }) {
+    await Account.create({ did, lastActivitySyncAt: indexedAt })
+    await ActivityRecord.createMany([post, otherPost, like, block])
+    const result = await activityService.getRecords({ did, ip, kind: 'like' })
+
+    assert.deepEqual(result.state === 'ready' ? result.counts : undefined, {
+      article: 0,
+      follow: 0,
+      like: 1,
+      post: 2,
+      repost: 0,
+      rsvp: 0,
+    })
+  })
+
+  test('should leave out later records of the same day with `snapshot`', async function ({
+    assert,
+  }) {
+    await Account.create({ did, lastActivitySyncAt: indexedAt })
+    await ActivityRecord.create({ ...post, createdAt: DateTime.fromISO('2026-01-01T10:00:00Z') })
+    const first = await activityService.getRecords({ did, ip })
+    const snapshot = first.state === 'ready' ? (first.snapshot ?? undefined) : undefined
+    await ActivityRecord.create({
+      ...otherPost,
+      createdAt: DateTime.fromISO('2026-01-01T12:00:00Z'),
+    })
+    const result = await activityService.getRecords({ did, ip, snapshot })
+
+    assert.deepEqual(result.state === 'ready' ? result.activities.map((d) => d.text) : [], ['c'])
+  })
+
   test('should leave out later records with `snapshot`', async function ({ assert }) {
     await Account.create({ did, lastActivitySyncAt: indexedAt })
     await ActivityRecord.create(post)
     const first = await activityService.getRecords({ did, ip })
-    const firstSnapshot = 'snapshot' in first ? first.snapshot : undefined
+    const firstSnapshot = 'snapshot' in first ? (first.snapshot ?? undefined) : undefined
     await ActivityRecord.create(otherPost)
     const result = await activityService.getRecords({
       did,
