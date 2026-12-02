@@ -226,6 +226,7 @@ test.group('services / activity / getRecords', function (group) {
       like: 1,
       post: 2,
       repost: 0,
+      review: 0,
     })
   })
 
@@ -392,6 +393,25 @@ test.group('services / activity / with a PDS', function (group) {
         return row.collection
       }),
       ['app.bsky.feed.post', 'app.bsky.feed.repost']
+    )
+  })
+
+  test('should backfill Bookhive books from the repo', async function ({ assert }) {
+    const { did, repo } = await signIn()
+    await repo.create(lexicon.buzz.bookhive.book.main, {
+      authors: 'a',
+      createdAt: '2026-01-01T00:00:00.000Z',
+      hiveId: 'bk_b',
+      title: 'c',
+    })
+    await activityService.backfill(did)
+    const rows = await ActivityRecord.query().where('did', did)
+
+    assert.deepEqual(
+      rows.map(function (row) {
+        return [row.collection, row.text]
+      }),
+      [['buzz.bookhive.book', 'c']]
     )
   })
 

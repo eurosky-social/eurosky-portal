@@ -77,6 +77,42 @@ test('ActivityTransformer', function () {
     })
   })
 
+  test('should open the book of Bookhive books in its catalog', function () {
+    const book = {
+      $type: 'buzz.bookhive.book',
+      authors: 'a\tb',
+      createdAt,
+      hiveBookUri: 'at://did:plc:enu2j5xjlqsjaylv3du4myh4/buzz.bookhive.catalogBook/bk_c',
+      hiveId: 'bk_c',
+      review: '<p>d<script>e</script></p>',
+      stars: 7,
+      status: 'buzz.bookhive.defs#finished',
+      title: 'f',
+    } as const
+    const result = new ActivityTransformer(book, context).toObject()
+
+    assert.deepEqual(result, {
+      $type: 'buzz.bookhive.book',
+      authors: ['a', 'b'],
+      cover: undefined,
+      createdAt: iso,
+      finishedAt: undefined,
+      openUri: 'at://did:plc:enu2j5xjlqsjaylv3du4myh4/buzz.bookhive.catalogBook/bk_c',
+      review: [
+        {
+          children: [{ type: 'text', value: 'd' }],
+          properties: {},
+          tagName: 'p',
+          type: 'element',
+        },
+      ],
+      stars: 7,
+      startedAt: undefined,
+      status: 'finished',
+      title: 'f',
+    })
+  })
+
   test('should open posts themselves, with what they reply to', function () {
     const post = {
       $type: 'app.bsky.feed.post',

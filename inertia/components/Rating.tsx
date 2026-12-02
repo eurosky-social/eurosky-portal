@@ -4,12 +4,12 @@ import { formatNumber } from '~/utils/number'
 
 interface Properties {
   /**
-   * Review count.
+   * Review count if `value` is an average.
    */
-  count: number
+  count?: number | undefined
 
   /**
-   * Total rating (between `0` and `5`).
+   * Rating (between `0` and `5`).
    */
   value: number
 }
@@ -25,7 +25,10 @@ export function Rating(properties: Properties): React.JSX.Element {
   const { locale, tPlain } = useT()
   const rounded = Math.round(value * 2) / 2
   const stars = Math.floor(rounded)
-  const label = tPlain('apps.rating', { count, value })
+  const label =
+    count === undefined
+      ? tPlain('apps.ratingValue', { value })
+      : tPlain('apps.rating', { count, value })
 
   return (
     <span
@@ -44,9 +47,11 @@ export function Rating(properties: Properties): React.JSX.Element {
           </span>
         )}
       </span>
-      <span className="ml-0.5 text-neutral-500 dark:text-neutral-400">
-        ({formatNumber(count, locale)})
-      </span>
+      {count === undefined ? undefined : (
+        <span className="ml-0.5 text-neutral-500 dark:text-neutral-400">
+          ({formatNumber(count, locale)})
+        </span>
+      )}
     </span>
   )
 }

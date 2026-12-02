@@ -2,6 +2,7 @@ import { Link as LinkIcon, type LucideIcon, MapPin } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { CalendarEvent as CalendarEventData } from '#services/event_service'
 import { BlobImage } from '~/components/BlobImage'
+import { CalendarDay, CalendarRow } from '~/components/CalendarRow'
 import { NewTab } from '~/components/NewTab'
 import { RichText } from '~/components/RichText'
 import { Badge } from '~/lib/badge'
@@ -75,12 +76,12 @@ function Event({ event }: { event: CalendarEventData }): ReactNode {
             <When end={parseDate(event.endsAt)} start={startsAt} timeZone={event.timeZone} />
           ) : undefined}
           {event.places.map((place, index) => (
-            <Row icon={<Icon icon={MapPin} />} key={index}>
+            <CalendarRow icon={<Icon icon={MapPin} />} key={index}>
               {place}
-            </Row>
+            </CalendarRow>
           ))}
           {event.links.map((link) => (
-            <Row icon={<Icon icon={LinkIcon} />} key={link.url}>
+            <CalendarRow icon={<Icon icon={LinkIcon} />} key={link.url}>
               <a
                 className={linkClassName}
                 href={link.url}
@@ -90,7 +91,7 @@ function Event({ event }: { event: CalendarEventData }): ReactNode {
                 {link.text}
                 <NewTab icon={false} />
               </a>
-            </Row>
+            </CalendarRow>
           ))}
         </ul>
       </div>
@@ -137,45 +138,12 @@ function When({
   const times = oneDay && until ? time.formatRange(start, until) : time.format(start)
 
   return (
-    <Row
-      icon={
-        <>
-          <span className="text-[0.625rem]/3 font-semibold uppercase">
-            {new Intl.DateTimeFormat(locale, { month: 'short', timeZone: zone }).format(start)}
-          </span>
-          <span className="text-base/5 font-semibold">
-            {new Intl.DateTimeFormat(locale, { day: 'numeric', timeZone: zone }).format(start)}
-          </span>
-        </>
-      }
-    >
+    <CalendarRow icon={<CalendarDay date={start} timeZone={zone} />}>
       <time className="block font-medium" dateTime={start.toISOString()}>
         {until && !oneDay ? date.formatRange(start, until) : date.format(start)}
       </time>
       {timeZone ? t('activity.event.localTime', { time: times }) : times}
-    </Row>
-  )
-}
-
-/**
- * Render a row with a box on the side, like a calendar page.
- *
- * @param properties
- *   Properties.
- * @returns
- *   Element.
- */
-function Row({ children, icon }: { children: ReactNode; icon: ReactNode }): ReactNode {
-  return (
-    <li className="flex items-center gap-3 text-base/6 text-neutral-500 sm:text-sm/6 dark:text-neutral-400">
-      <span
-        aria-hidden="true"
-        className="flex size-10 shrink-0 flex-col items-center justify-center rounded-lg border border-neutral-950/10 dark:border-white/10"
-      >
-        {icon}
-      </span>
-      <span className="min-w-0 break-words">{children}</span>
-    </li>
+    </CalendarRow>
   )
 }
 

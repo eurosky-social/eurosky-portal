@@ -1,8 +1,9 @@
-import { Heart, type LucideIcon, MessageSquareText, Repeat2, UserPlus } from 'lucide-react'
+import { Heart, type LucideIcon, MessageSquareText, Repeat2, Star, UserPlus } from 'lucide-react'
 import { AtUri } from '@atproto/syntax'
 import type { ReactNode } from 'react'
 import type { ActivityRow } from '#services/activity_service'
 import { type ActivityKind, collectionKinds, collectionTargets } from '#shared/activity'
+import { toBookStatus } from '#shared/book'
 import { toRsvpStatus } from '#shared/rsvp'
 import { Avatar } from '~/lib/avatar'
 import { ClickableCard } from '~/lib/card'
@@ -19,6 +20,7 @@ export const kindIcons = {
   like: Heart,
   post: MessageSquareText,
   repost: Repeat2,
+  review: Star,
 } satisfies Record<ActivityKind, LucideIcon>
 
 /**
@@ -100,6 +102,8 @@ function Summary({ activity }: { activity: ActivityRow }): ReactNode {
       return t('activity.item.repost')
     case 'app.bsky.graph.follow':
       return t('activity.item.follow')
+    case 'buzz.bookhive.book':
+      return t(`activity.item.book.${toBookStatus(status) ?? 'other'}`)
     case 'community.lexicon.calendar.rsvp':
       return t(`activity.rsvp.${toRsvpStatus(status) ?? 'other'}`)
     case 'site.standard.document':
