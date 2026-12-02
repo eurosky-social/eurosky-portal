@@ -246,13 +246,13 @@ export class JetstreamService {
       return
     }
 
-    const { createdAt, text } = toPreview(activity)
+    const { createdAt, status, text } = toPreview(activity)
     const indexedAt = DateTime.now()
 
     await upsert(
       ActivityRecord,
       ['uri'],
-      [{ cid, collection, createdAt, did, indexedAt, rkey, text, uri }]
+      [{ cid, collection, createdAt, did, indexedAt, rkey, status, text, uri }]
     )
 
     const { default: activityService } = await import('#services/activity_service')

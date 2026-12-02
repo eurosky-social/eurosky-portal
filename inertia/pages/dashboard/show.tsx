@@ -1,6 +1,7 @@
 import { useCallback, useEffect } from 'react'
 import { Head, router as inertiaRouter } from '@inertiajs/react'
 import type { ActivityRow, GetRecordsResult } from '#services/activity_service'
+import type { LauncherApp } from '#services/atstore_service'
 import { ActivityList } from '~/components/ActivityList'
 import { NoActivity } from '~/components/NoActivity'
 import { UserAvatar } from '~/components/UserAvatar'
@@ -32,6 +33,7 @@ export default function Dashboard({
   apps: Data.AppSummary[]
   appsKind: 'featured' | 'yours'
   favorites: Array<string>
+  launcherApps: Array<LauncherApp>
   profile: Data.Profile | undefined
   showWelcomeMessage: boolean
 }>) {

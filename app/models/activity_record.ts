@@ -9,6 +9,7 @@ export default class ActivityRecord extends BaseModel {
   declare did: l.DidString
   declare indexedAt: DateTime
   declare rkey: string
+  declare status: string | null
   declare text: string | null
   declare uri: string
 
@@ -19,6 +20,7 @@ export default class ActivityRecord extends BaseModel {
     column()(this.prototype, 'did')
     column.dateTime()(this.prototype, 'indexedAt')
     column()(this.prototype, 'rkey')
+    column()(this.prototype, 'status')
     column()(this.prototype, 'text')
     column({ isPrimary: true })(this.prototype, 'uri')
   }

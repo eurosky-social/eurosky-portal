@@ -19,7 +19,7 @@ export const activityPageSize = 48
  * Kinds of activity, in display order:
  * what you made, then how you reacted to others.
  */
-export const activityKinds = ['post', 'article', 'rsvp', 'repost', 'like', 'follow'] as const
+export const activityKinds = ['post', 'repost', 'like', 'follow'] as const
 
 /**
  * Tabs, in display order.
@@ -34,9 +34,22 @@ export const collectionKinds = {
   'app.bsky.feed.post': 'post',
   'app.bsky.feed.repost': 'repost',
   'app.bsky.graph.follow': 'follow',
-  'community.lexicon.calendar.rsvp': 'rsvp',
-  'site.standard.document': 'article',
+  'community.lexicon.calendar.rsvp': 'like',
+  'site.standard.document': 'post',
 } as const satisfies Record<SupportedCollection, ActivityKind>
+
+/**
+ * What each collection points at;
+ * `undefined` for a profile.
+ */
+export const collectionTargets = {
+  'app.bsky.feed.like': 'app.bsky.feed.post',
+  'app.bsky.feed.post': 'app.bsky.feed.post',
+  'app.bsky.feed.repost': 'app.bsky.feed.post',
+  'app.bsky.graph.follow': undefined,
+  'community.lexicon.calendar.rsvp': 'community.lexicon.calendar.event',
+  'site.standard.document': 'site.standard.document',
+} as const satisfies Record<SupportedCollection, string | undefined>
 
 /**
  * Max activities per person, across all collections;

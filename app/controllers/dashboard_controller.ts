@@ -57,6 +57,7 @@ export default class DashboardController {
       appsKind: favoriteApps.length > 0 ? ('yours' as const) : ('featured' as const),
       favorites,
       activities: activityResult.state === 'ready' ? activityResult.activities : [],
+      launcherApps: await atstore.getLauncherApps(favorites),
       activityState: activityResult.state,
       profile: profile ? ProfileTransformer.transform(profile) : undefined,
       showWelcomeMessage: !account.welcomeDismissed,

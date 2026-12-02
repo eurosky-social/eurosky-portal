@@ -74,6 +74,11 @@ export type ActivityRow = {
   createdAt: string | undefined
 
   /**
+   * Status.
+   */
+  status: string | undefined
+
+  /**
    * Preview.
    */
   text: string | undefined
@@ -376,12 +381,10 @@ export class ActivityService {
     ])
 
     const counts: Record<ActivityKind, number> = {
-      article: 0,
       follow: 0,
       like: 0,
       post: 0,
       repost: 0,
-      rsvp: 0,
     }
     for (const row of countRows) {
       if (isSupportedCollection(row.collection)) {
@@ -400,6 +403,7 @@ export class ActivityService {
           cid: row.cid,
           collection: row.collection,
           createdAt: row.createdAt?.toISO() ?? undefined,
+          status: row.status ?? undefined,
           text: row.text ?? undefined,
           uri: row.uri,
         }
@@ -527,8 +531,8 @@ export class ActivityService {
 
         const activity = toValue(collection, value)
         if (activity) {
-          const { createdAt, text } = toPreview(activity)
-          update.push({ cid, collection, createdAt, did, indexedAt, rkey, text, uri })
+          const { createdAt, status, text } = toPreview(activity)
+          update.push({ cid, collection, createdAt, did, indexedAt, rkey, status, text, uri })
         } else {
           remove.push(uri)
         }

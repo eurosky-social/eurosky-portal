@@ -1,7 +1,8 @@
-import { ArrowTurnDownRightIcon, ChevronLeftIcon } from '@heroicons/react/20/solid'
+import { ChevronLeftIcon } from '@heroicons/react/20/solid'
 import { Head } from '@inertiajs/react'
 import type { ReactNode } from 'react'
 import type { LauncherApp } from '#services/atstore_service'
+import { collectionKinds } from '#shared/activity'
 import type { BskyAppPost, BskyAppProfile } from '#services/bsky_app_service'
 import type { CalendarEvent as CalendarEventData } from '#services/event_service'
 import type { ActivityDetail } from '#transformers/activity_transformer'
@@ -35,9 +36,9 @@ export default function ActivityDetailPage({
   const { tPlain, t } = useT()
   let actions: ReactNode
   let detail: ReactNode
-  let title: string
 
   const { $type } = activity
+  const title = tPlain(`activity.type.${collectionKinds[$type]}`)
 
   switch ($type) {
     case 'app.bsky.feed.like':
@@ -72,33 +73,25 @@ export default function ActivityDetailPage({
           </div>
         </div>
       )
-      title = tPlain(
-        $type === 'app.bsky.feed.repost' ? 'activity.type.repost' : 'activity.type.like'
-      )
       break
     }
     case 'app.bsky.feed.post':
       actions = <OpenWith uri={activity.openUri} />
       detail = (
         <>
-          {activity.replyUri ? (
-            <p className="text-sm text-neutral-500 dark:text-neutral-400">
-              <ArrowTurnDownRightIcon
-                aria-hidden="true"
-                className="size-2.5 shrink-0 inline-block"
-              />{' '}
-              {t('activity.detail.inReplyTo', {
-                user() {
-                  return <UserName user={post?.author} />
-                },
-              })}
-            </p>
-          ) : undefined}
+          <p className="text-sm text-neutral-900 dark:text-white">
+            {activity.replyUri
+              ? t('activity.detail.repliedTo', {
+                  user() {
+                    return <UserName user={post?.author} />
+                  },
+                })
+              : t('activity.item.post')}
+          </p>
           <RichText className="text-base text-neutral-900 dark:text-white" text={activity.text} />
           {activity.embed ? <Embed embed={activity.embed} quotedPost={quotedPost} /> : undefined}
         </>
       )
-      title = tPlain('activity.type.post')
       break
     case 'app.bsky.graph.follow':
       actions = <OpenWith uri={activity.openUri} />
@@ -116,19 +109,30 @@ export default function ActivityDetailPage({
           </p>
         </div>
       )
-      title = tPlain('activity.type.follow')
       break
-    case 'community.lexicon.calendar.rsvp':
+    case 'community.lexicon.calendar.rsvp': {
+      const status = activity.status ?? 'other'
       actions = <OpenWith uri={activity.openUri} />
       detail = (
-        <CalendarEvent event={event} rsvp={t(`activity.rsvp.${activity.status ?? 'other'}`)} />
+        <CalendarEvent
+          event={event}
+          summary={
+            event
+              ? t(`activity.rsvp.${status}Named`, { name: event.name, strong })
+              : t(`activity.rsvp.${status}`)
+          }
+        />
       )
-      title = tPlain('activity.type.rsvp')
       break
+    }
     case 'site.standard.document':
       actions = <OpenWith uri={activity.openUri} />
-      detail = <SiteStandardDocument activity={activity} />
-      title = tPlain('activity.type.article')
+      detail = (
+        <>
+          <p className="text-sm text-neutral-900 dark:text-white">{t('activity.item.article')}</p>
+          <SiteStandardDocument activity={activity} />
+        </>
+      )
       break
     default:
       throw new Error(`Unsupported activity type: ${$type}`)
@@ -166,4 +170,14 @@ export default function ActivityDetailPage({
       <div className="mt-6 space-y-4">{detail}</div>
     </Card>
   )
+}
+
+/**
+ * @param chunks
+ *   Name in a sentence.
+ * @returns
+ *   Bold name.
+ */
+function strong(chunks: Array<ReactNode>): ReactNode {
+  return <strong className="font-semibold">{chunks}</strong>
 }

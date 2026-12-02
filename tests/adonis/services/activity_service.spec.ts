@@ -201,18 +201,31 @@ test.group('services / activity / getRecords', function (group) {
     ])
   })
 
+  test('should count collections in their kind', async function ({ assert }) {
+    await Account.create({ did, lastActivitySyncAt: indexedAt })
+    await ActivityRecord.createMany([
+      post,
+      {
+        ...post,
+        collection: 'site.standard.document',
+        uri: `at://${did}/site.standard.document/c`,
+      },
+    ])
+    const result = await activityService.getRecords({ did, ip, kind: 'post' })
+
+    assert.equal(result.state === 'ready' ? result.total : undefined, 2)
+  })
+
   test('should count each kind', async function ({ assert }) {
     await Account.create({ did, lastActivitySyncAt: indexedAt })
     await ActivityRecord.createMany([post, otherPost, like, block])
     const result = await activityService.getRecords({ did, ip, kind: 'like' })
 
     assert.deepEqual(result.state === 'ready' ? result.counts : undefined, {
-      article: 0,
       follow: 0,
       like: 1,
       post: 2,
       repost: 0,
-      rsvp: 0,
     })
   })
 

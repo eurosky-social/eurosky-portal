@@ -97,8 +97,8 @@ test('toPreview', function () {
     assert.equal(result, Date.parse(createdAt))
   })
 
-  test('should use the status of RSVPs as text', function () {
-    const result = toPreview(rsvp).text
+  test('should use the status of RSVPs', function () {
+    const result = toPreview(rsvp).status
 
     assert.equal(result, 'community.lexicon.calendar.rsvp#going')
   })
@@ -121,6 +121,14 @@ test('toPreview', function () {
     const result = toPreview(post).text
 
     assert.equal(result, 'a')
+  })
+
+  test('should mark replies', function () {
+    const ref = { cid: `bafkrei${'a'.repeat(52)}`, uri: 'at://did:web:a.com/app.bsky.feed.post/b' }
+    const reply = lexicon.app.bsky.feed.post.$parse({ ...post, reply: { parent: ref, root: ref } })
+    const result = toPreview(reply).status
+
+    assert.equal(result, 'reply')
   })
 
   test('should not have text for follows', function () {
