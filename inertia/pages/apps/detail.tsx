@@ -44,7 +44,7 @@ export default function AppDetailPage({
     <>
       <Head title={name} />
 
-      <div className="mb-8 flex items-start justify-between gap-4">
+      <div className="mb-8 flex items-center justify-between gap-4">
         <nav
           aria-label={tPlain('common.breadcrumb')}
           className="text-sm text-neutral-500 dark:text-neutral-400"

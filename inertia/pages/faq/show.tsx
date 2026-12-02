@@ -22,9 +22,9 @@ export default function Faq(
           key={idx}
           className="faq border border-stone-light dark:border-neutral-800 rounded-xl mb-4 overflow-hidden hover:border-charcoal dark:hover:border-neutral-600 transition-colors"
         >
-          <summary className="flex items-center justify-between relative font-semibold text-ink dark:text-white p-6 cursor-pointer hover:bg-stone-light dark:hover:bg-neutral-900 transition-colors">
+          <summary className="flex items-center justify-between gap-4 relative font-semibold text-ink dark:text-white p-6 cursor-pointer hover:bg-stone-light dark:hover:bg-neutral-900 transition-colors">
             {entry.question}
-            <ArrowDownIcon className="w-6 h-6 flex text-charcoal dark:text-neutral-400 transition-transform" />
+            <ArrowDownIcon className="size-6 shrink-0 text-charcoal dark:text-neutral-400 transition-transform" />
           </summary>
           <div className="markdown-document text-grey-800 px-6 pt-4 pb-6 text-charcoal! dark:text-neutral-400! leading-relaxed border-stone-light dark:border-neutral-800 border-t">
             {toJsxRuntime(entry.answer, { Fragment, jsx, jsxs })}

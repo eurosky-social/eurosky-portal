@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { formatDate, parseDate } from '../../../inertia/utils/date.ts'
+import { formatDate, formatShortDate, parseDate } from '../../../inertia/utils/date.ts'
 
 const date = new Date(Date.UTC(2026, 0, 1, 13, 5))
 test('formatDate', function () {
@@ -14,6 +14,37 @@ test('formatDate', function () {
     const result = formatDate(date, 'nl')
 
     assert.equal(result, '1 jan 2026, 13:05')
+  })
+})
+
+test('formatShortDate', function () {
+  test('should format the time today', function () {
+    const result = formatShortDate(date, 'nl', new Date(Date.UTC(2026, 0, 1, 20)))
+
+    assert.equal(result, '13:05')
+  })
+
+  test('should format the day and month this year', function () {
+    const result = formatShortDate(date, 'nl', new Date(Date.UTC(2026, 5, 1)))
+
+    assert.equal(result, '1 jan')
+  })
+
+  test('should format the year in other years', function () {
+    const result = formatShortDate(date, 'en', new Date(Date.UTC(2027, 0, 1)))
+
+    assert.equal(result, 'Jan 1, 2026')
+  })
+
+  test('should use a time zone', function () {
+    const result = formatShortDate(
+      date,
+      'en',
+      new Date(Date.UTC(2026, 0, 1, 20)),
+      'Pacific/Kiritimati'
+    )
+
+    assert.equal(result, '3:05 AM')
   })
 })
 
