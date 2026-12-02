@@ -173,7 +173,8 @@ export default function ActivityDetailPage({
       {/* Articles have their own titles. */}
       {$type === 'site.standard.document' ? undefined : <h1 className="sr-only">{title}</h1>}
 
-      <div className="mb-8 flex items-start justify-between gap-4">
+      {/* Actions go on their own row on phones. */}
+      <div className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-3">
         <nav
           aria-label={tPlain('common.breadcrumb')}
           className="text-sm text-neutral-500 dark:text-neutral-400"
@@ -188,12 +189,10 @@ export default function ActivityDetailPage({
           {' / '}
           <span aria-current="page">{title}</span>
         </nav>
-        <div className="flex flex-col items-end gap-2 sm:flex-row sm:items-center sm:gap-3">
-          <span className="text-sm text-neutral-500 dark:text-neutral-400">
-            <RelativeTime value={activity.createdAt} />
-          </span>
-          {actions}
-        </div>
+        <span className="ml-auto text-sm text-neutral-500 dark:text-neutral-400">
+          <RelativeTime value={activity.createdAt} />
+        </span>
+        {actions ? <div className="max-sm:basis-full">{actions}</div> : undefined}
       </div>
 
       <div className="mt-6 space-y-4">{detail}</div>

@@ -67,7 +67,9 @@ export function FavoriteButton(properties: Properties) {
         ) : (
           <Button disabled={processing} outline type="submit">
             {icon}
-            {favorite ? t('apps.detail.removeFavorite') : t('apps.detail.addFavorite')}
+            <span className="max-sm:sr-only">
+              {favorite ? t('apps.detail.removeFavorite') : t('apps.detail.addFavorite')}
+            </span>
           </Button>
         )
       }

@@ -110,9 +110,9 @@ function PolicyDetails({ header, document }: { header: ReactNode; document: Json
       name="policy"
       className="legal-details overflow-auto rounded-lg shadow-xs dark:bg-neutral-800/50 border border-neutral-200 dark:border-neutral-600"
     >
-      <summary className="p-4 text-neutral-600 dark:text-neutral-300 list-none flex flex-row justify-between bg-white dark:bg-neutral-800">
+      <summary className="p-4 text-neutral-600 dark:text-neutral-300 list-none flex flex-row justify-between gap-4 bg-white dark:bg-neutral-800">
         <span className="flex flex-row gap-1">{header}</span>
-        <ChevronDownIcon className="details-icon w-6 h-6 flex" />
+        <ChevronDownIcon className="details-icon size-6 shrink-0" />
       </summary>
       <div className="markdown-document dark:text-neutral-200 text-grey-800 p-4" lang="en">
         {toJsxRuntime(document, { Fragment, jsx, jsxs })}

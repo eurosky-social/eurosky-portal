@@ -45,7 +45,7 @@ export function RelativeTime(properties: Properties) {
   if (!date) return
   const absolute = formatDate(date, locale)
   return (
-    <relative-time aria-label={absolute} datetime={value} tense="past">
+    <relative-time aria-label={absolute} datetime={value} lang={locale} tense="past">
       {absolute}
     </relative-time>
   )
