@@ -125,6 +125,7 @@ function ActivityBrowser({ result }: { result: GetRecordsReadyResult }): ReactNo
         onError,
         onFinish() {
           setLoading(false)
+          router.replace({ preserveScroll: true, preserveState: true })
         },
         onStart() {
           setLoading(true)

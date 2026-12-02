@@ -240,6 +240,7 @@ function FilesBrowser(properties: {
         onError: onPaginationError,
         onFinish() {
           setLoading(false)
+          router.replace({ preserveScroll: true, preserveState: true })
         },
         onStart() {
           setLoading(true)
