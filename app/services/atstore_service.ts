@@ -184,6 +184,18 @@ export class AtStoreService {
   }
 
   /**
+   * Get any app on atstore, in our catalog or not.
+   *
+   * @param atUri
+   *   URI of the listing.
+   * @returns
+   *   App.
+   */
+  async getListing(atUri: AtUriString): Promise<App> {
+    return this.#hydrate(apps.find((d) => d.atUri === atUri) ?? { atUri })
+  }
+
+  /**
    * Augment an app with remote info.
    */
   async #hydrate(localApp: CatalogApp): Promise<App> {

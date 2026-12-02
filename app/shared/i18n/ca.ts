@@ -31,6 +31,7 @@ const ca = {
   'activity.count': '{count, plural, one {# activitat} other {# activitats}}',
   'activity.description':
     'Les vostres publicacions, m’agrades i més, d’aplicacions com Mu, Bluesky i d’altres.',
+  'activity.detail.favoriteApp': 'Heu afegit <strong>{name}</strong> als vostres preferits',
   'activity.detail.followed': 'Heu començat a seguir <user>aquest compte</user>',
   'activity.detail.likedPostBy': 'Us ha agradat una publicació d’<user>aquest compte</user>',
   'activity.detail.repliedTo': 'Heu respost a <user>aquest compte</user>',
@@ -52,6 +53,7 @@ const ca = {
   'activity.item.book.reading': 'Esteu llegint un llibre',
   'activity.item.book.wantToRead': 'Voleu llegir un llibre',
   'activity.item.event': 'Heu creat un esdeveniment',
+  'activity.item.favoriteApp': 'Heu afegit una aplicació als vostres preferits',
   'activity.item.follow': 'Heu començat a seguir algú',
   'activity.item.like': 'Us ha agradat una publicació',
   'activity.item.post': 'Heu fet una publicació',

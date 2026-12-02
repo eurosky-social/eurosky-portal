@@ -5,7 +5,7 @@ import { Avatar } from '~/lib/avatar'
 import { Button } from '~/lib/button'
 import { Dropdown, DropdownButton, DropdownItem, DropdownMenu } from '~/lib/dropdown'
 import { prefer } from '~/utils/apps'
-import { useLauncher } from '~/utils/use_launcher'
+import { useLauncher, useLauncherApps } from '~/utils/use_launcher'
 import { NewTab } from '~/components/NewTab'
 import { useT } from '~/lib/i18n'
 
@@ -15,12 +15,12 @@ interface Properties {
 
 export function OpenWith({ uri }: Properties) {
   const { t, tPlain } = useT()
-  const { choice, choices, launcherApps, value } = useLauncher(uri)
+  const { app: preferredApp, choice, choices, value } = useLauncher(uri)
+  const launcherApps = useLauncherApps()
 
   if (!choice) return
 
   const [preferredUri, preferredUrl] = choice
-  const preferredApp = launcherApps.find((app) => app.atUri === preferredUri)
   const preferredName = preferredApp?.name ?? new URL(preferredUrl).hostname
 
   return (

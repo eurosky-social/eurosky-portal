@@ -35,11 +35,8 @@ export function ActivityItem({ activity }: { activity: ActivityRow }): ReactNode
   const { collection, createdAt, uri } = activity
   const { t } = useT()
   const { host, rkey } = new AtUri(uri)
-  const target = collectionTargets[collection]
-  const { choice, launcherApps } = useLauncher(
-    (target ? AtUri.make(host, target, 'a') : AtUri.make(host)).toString()
-  )
-  const app = launcherApps.find((d) => d.atUri === choice?.[0])
+  const target = AtUri.make(host, collectionTargets[collection], 'self')
+  const { app } = useLauncher(target.toString())
   const kind = collectionKinds[collection]
   const KindIcon = kindIcons[kind]
 
@@ -108,6 +105,8 @@ function Summary({ activity }: { activity: ActivityRow }): ReactNode {
       return t('activity.item.event')
     case 'community.lexicon.calendar.rsvp':
       return t(`activity.rsvp.${toRsvpStatus(status) ?? 'other'}`)
+    case 'fyi.atstore.listing.favorite':
+      return t('activity.item.favoriteApp')
     case 'site.standard.document':
       return t('activity.item.article')
   }

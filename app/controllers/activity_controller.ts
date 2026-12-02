@@ -10,10 +10,12 @@ import {
   type ActivityDetail,
   default as ActivityTransformer,
 } from '#transformers/activity_transformer'
+import AppSummaryTransformer from '#transformers/app_summary_transformer'
 import type { CalendarEvent } from '#utils/calendar_event'
 import { activityDetailValidator, activityQueryValidator } from '#validators/activity'
 
 type Related = {
+  app?: ReturnType<AppSummaryTransformer['toObject']> | undefined
   event?: CalendarEvent | undefined
   post?: BskyAppPost | undefined
   profile?: BskyAppProfile | undefined
@@ -107,6 +109,10 @@ export default class ActivityController {
       case 'app.bsky.graph.follow': {
         const profile = await this.#bskyApp.getProfile(activity.subject)
         return { profile }
+      }
+      case 'fyi.atstore.listing.favorite': {
+        const app = await new AtStoreService().getListing(activity.openUri).catch(() => undefined)
+        return { app: app ? new AppSummaryTransformer(app).toObject() : undefined }
       }
       case 'community.lexicon.calendar.rsvp': {
         const event = await this.#events.getEvent(activity.openUri)

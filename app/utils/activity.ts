@@ -13,6 +13,7 @@ export type Activity =
   | lexicon.buzz.bookhive.book.Main
   | lexicon.community.lexicon.calendar.event.Main
   | lexicon.community.lexicon.calendar.rsvp.Main
+  | lexicon.fyi.atstore.listing.favorite.Main
   | lexicon.site.standard.document.Main
 
 /**
@@ -62,6 +63,7 @@ export const supportedCollections = [
   'buzz.bookhive.book',
   'community.lexicon.calendar.event',
   'community.lexicon.calendar.rsvp',
+  'fyi.atstore.listing.favorite',
   'site.standard.document',
 ] as const satisfies ReadonlyArray<NsidString>
 
@@ -114,6 +116,8 @@ export function toPreview(value: Activity): Preview {
       return { createdAt, text: value.name }
     case 'community.lexicon.calendar.rsvp':
       return { createdAt, status: value.status, text: undefined }
+    case 'fyi.atstore.listing.favorite':
+      return { createdAt, text: undefined }
     case 'site.standard.document':
       return { createdAt, text: value.title }
     default:
@@ -159,6 +163,8 @@ export function toCreatedAt(value: Activity): DateTime<true> | undefined {
       return 'createdAt' in value && typeof value.createdAt === 'string'
         ? toDate(value.createdAt)
         : undefined
+    case 'fyi.atstore.listing.favorite':
+      return toDate(value.createdAt)
     case 'site.standard.document':
       return toDate(value.publishedAt)
     default:
@@ -192,6 +198,8 @@ export function toValue(collection: NsidString, value: unknown): Activity | unde
       return lexicon.community.lexicon.calendar.event.$ifMatches(value)
     case 'community.lexicon.calendar.rsvp':
       return lexicon.community.lexicon.calendar.rsvp.$ifMatches(value)
+    case 'fyi.atstore.listing.favorite':
+      return lexicon.fyi.atstore.listing.favorite.$ifMatches(value)
     case 'site.standard.document':
       return lexicon.site.standard.document.$ifMatches(value)
     default:

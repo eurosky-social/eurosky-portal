@@ -55,6 +55,8 @@ export default class ActivityTransformer extends BaseTransformer<Activity> {
         return new CommunityLexiconCalendarEvent(resource, this.#context).toObject()
       case 'community.lexicon.calendar.rsvp':
         return new CommunityLexiconCalendarRsvp(resource).toObject()
+      case 'fyi.atstore.listing.favorite':
+        return new FyiAtstoreListingFavorite(resource).toObject()
       case 'site.standard.document':
         return new SiteStandardDocument(resource, this.#context).toObject()
       default:
@@ -163,6 +165,16 @@ class CommunityLexiconCalendarRsvp extends BaseTransformer<lexicon.community.lex
       createdAt: toCreatedAt(this.resource)?.toISO(),
       openUri: this.resource.subject.uri,
       status: toRsvpStatus(this.resource.status),
+    }
+  }
+}
+
+class FyiAtstoreListingFavorite extends BaseTransformer<lexicon.fyi.atstore.listing.favorite.Main> {
+  toObject() {
+    return {
+      ...this.pick(this.resource, ['$type']),
+      createdAt: toCreatedAt(this.resource)?.toISO(),
+      openUri: this.resource.subject,
     }
   }
 }

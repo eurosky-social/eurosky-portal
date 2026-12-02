@@ -70,6 +70,16 @@ for (const [name, rkey, host] of [
       assert.equal(result, `https://${host}/profile/${did}`)
     })
 
+    test('should open profile records', function () {
+      const result = launcher?.fromAtUri({
+        authority: did,
+        collection: 'app.bsky.actor.profile',
+        rkey: 'self',
+      })
+
+      assert.equal(result, `https://${host}/profile/${did}`)
+    })
+
     test('should open posts', function () {
       const result = launcher?.fromAtUri(post)
 

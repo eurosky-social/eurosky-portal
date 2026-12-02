@@ -37,23 +37,24 @@ export const collectionKinds = {
   'buzz.bookhive.book': 'review',
   'community.lexicon.calendar.event': 'post',
   'community.lexicon.calendar.rsvp': 'like',
+  'fyi.atstore.listing.favorite': 'like',
   'site.standard.document': 'post',
 } as const satisfies Record<SupportedCollection, ActivityKind>
 
 /**
- * What each collection points at;
- * `undefined` for a profile.
+ * What each collection points at, to find the apps that open such records.
  */
 export const collectionTargets = {
   'app.bsky.feed.like': 'app.bsky.feed.post',
   'app.bsky.feed.post': 'app.bsky.feed.post',
   'app.bsky.feed.repost': 'app.bsky.feed.post',
-  'app.bsky.graph.follow': undefined,
+  'app.bsky.graph.follow': 'app.bsky.actor.profile',
   'buzz.bookhive.book': 'buzz.bookhive.catalogBook',
   'community.lexicon.calendar.event': 'community.lexicon.calendar.event',
   'community.lexicon.calendar.rsvp': 'community.lexicon.calendar.event',
+  'fyi.atstore.listing.favorite': 'fyi.atstore.listing.detail',
   'site.standard.document': 'site.standard.document',
-} as const satisfies Record<SupportedCollection, string | undefined>
+} as const satisfies Record<SupportedCollection, string>
 
 /**
  * Max activities per person, across all collections;

@@ -6,6 +6,8 @@ import { collectionKinds } from '#shared/activity'
 import type { BskyAppPost, BskyAppProfile } from '#services/bsky_app_service'
 import type { CalendarEvent as CalendarEventData } from '#utils/calendar_event'
 import type { ActivityDetail } from '#transformers/activity_transformer'
+import type { Data } from '@generated/data'
+import { App } from '~/components/App'
 import { BookhiveBook } from '~/components/BookhiveBook'
 import { CalendarEvent } from '~/components/CalendarEvent'
 import { Embed } from '~/components/Embed'
@@ -22,12 +24,14 @@ import { useT } from '~/lib/i18n'
 
 export default function ActivityDetailPage({
   activity,
+  app,
   event,
   post,
   profile,
   quotedPost,
 }: InertiaProps<{
   activity: ActivityDetail
+  app?: Data.AppSummary | undefined
   event?: CalendarEventData | undefined
   launcherApps: Array<LauncherApp>
   post?: BskyAppPost | undefined
@@ -134,6 +138,22 @@ export default function ActivityDetailPage({
       )
       break
     }
+    case 'fyi.atstore.listing.favorite':
+      detail = (
+        <>
+          <p className="text-sm text-neutral-900 dark:text-white">
+            {app
+              ? t('activity.detail.favoriteApp', { name: app.listing.name, strong })
+              : t('activity.item.favoriteApp')}
+          </p>
+          {app ? (
+            <ul className="grid max-w-md grid-cols-1">
+              <App app={app} />
+            </ul>
+          ) : undefined}
+        </>
+      )
+      break
     case 'site.standard.document':
       actions = <OpenWith uri={activity.openUri} />
       detail = (
