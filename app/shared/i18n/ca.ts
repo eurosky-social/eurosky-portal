@@ -51,6 +51,7 @@ const ca = {
   'activity.item.book.other': 'Heu afegit un llibre',
   'activity.item.book.reading': 'Esteu llegint un llibre',
   'activity.item.book.wantToRead': 'Voleu llegir un llibre',
+  'activity.item.event': 'Heu creat un esdeveniment',
   'activity.item.follow': 'Heu començat a seguir algú',
   'activity.item.like': 'Us ha agradat una publicació',
   'activity.item.post': 'Heu fet una publicació',

@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import type { LauncherApp } from '#services/atstore_service'
 import { collectionKinds } from '#shared/activity'
 import type { BskyAppPost, BskyAppProfile } from '#services/bsky_app_service'
-import type { CalendarEvent as CalendarEventData } from '#services/event_service'
+import type { CalendarEvent as CalendarEventData } from '#utils/calendar_event'
 import type { ActivityDetail } from '#transformers/activity_transformer'
 import { BookhiveBook } from '~/components/BookhiveBook'
 import { CalendarEvent } from '~/components/CalendarEvent'
@@ -114,6 +114,10 @@ export default function ActivityDetailPage({
     case 'buzz.bookhive.book':
       actions = <OpenWith uri={activity.openUri} />
       detail = <BookhiveBook book={activity} />
+      break
+    case 'community.lexicon.calendar.event':
+      actions = <OpenWith uri={activity.openUri} />
+      detail = <CalendarEvent event={activity.event} summary={t('activity.item.event')} />
       break
     case 'community.lexicon.calendar.rsvp': {
       const status = activity.status ?? 'other'

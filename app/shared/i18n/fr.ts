@@ -52,6 +52,7 @@ const fr = {
   'activity.item.book.other': 'Vous avez ajouté un livre',
   'activity.item.book.reading': 'Vous lisez un livre',
   'activity.item.book.wantToRead': 'Vous voulez lire un livre',
+  'activity.item.event': 'Vous avez créé un événement',
   'activity.item.follow': 'Vous avez suivi quelqu’un',
   'activity.item.like': 'Vous avez aimé une publication',
   'activity.item.post': 'Vous avez publié un message',

@@ -49,6 +49,7 @@ const nl = {
   'activity.item.book.other': 'Je hebt een boek toegevoegd',
   'activity.item.book.reading': 'Je leest een boek',
   'activity.item.book.wantToRead': 'Je wilt een boek lezen',
+  'activity.item.event': 'Je hebt een evenement gemaakt',
   'activity.item.follow': 'Je volgde iemand',
   'activity.item.like': 'Je vond een bericht leuk',
   'activity.item.post': 'Je hebt een bericht geplaatst',

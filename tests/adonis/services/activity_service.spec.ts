@@ -426,13 +426,13 @@ test.group('services / activity / with a PDS', function (group) {
       subject: { cid, uri },
     })
     await activityService.backfill(did)
-    const rows = await ActivityRecord.query().where('did', did)
+    const rows = await ActivityRecord.query().where('did', did).orderBy('collection')
 
     assert.deepEqual(
       rows.map(function (row) {
         return row.collection
       }),
-      ['community.lexicon.calendar.rsvp']
+      ['community.lexicon.calendar.event', 'community.lexicon.calendar.rsvp']
     )
   })
 

@@ -113,6 +113,20 @@ test('ActivityTransformer', function () {
     })
   })
 
+  test('should open events themselves, with their details', function () {
+    const event = {
+      $type: 'community.lexicon.calendar.event',
+      createdAt,
+      name: 'a',
+    } as const
+    const result = new ActivityTransformer(event, context).toObject()
+
+    assert.deepEqual('event' in result ? [result.openUri, result.event.name] : [], [
+      context.uri,
+      'a',
+    ])
+  })
+
   test('should open posts themselves, with what they reply to', function () {
     const post = {
       $type: 'app.bsky.feed.post',

@@ -9,6 +9,7 @@ import type { Jsonify } from '#shared/json'
 import { toRsvpStatus } from '#shared/rsvp'
 import { type Activity, toCreatedAt } from '#utils/activity'
 import { type Context, toBlobLocator } from '#utils/blob'
+import { toCalendarEvent } from '#utils/calendar_event'
 import { toEmbed } from '#utils/embed'
 import { htmlToHast } from '#utils/html'
 import { toHast as bskyRichtextToHast } from '#utils/bsky_richtext'
@@ -50,6 +51,8 @@ export default class ActivityTransformer extends BaseTransformer<Activity> {
         return new AppBskyGraphFollow(resource).toObject()
       case 'buzz.bookhive.book':
         return new BuzzBookhiveBook(resource, this.#context).toObject()
+      case 'community.lexicon.calendar.event':
+        return new CommunityLexiconCalendarEvent(resource, this.#context).toObject()
       case 'community.lexicon.calendar.rsvp':
         return new CommunityLexiconCalendarRsvp(resource).toObject()
       case 'site.standard.document':
@@ -131,6 +134,24 @@ class BuzzBookhiveBook extends BaseTransformer<lexicon.buzz.bookhive.book.Main> 
       openUri: ifAtUriString(hiveBookUri) ?? this.#context.uri,
       review: review ? htmlToHast(review) : undefined,
       status: toBookStatus(this.resource.status),
+    }
+  }
+}
+
+class CommunityLexiconCalendarEvent extends BaseTransformer<lexicon.community.lexicon.calendar.event.Main> {
+  #context: RecordContext
+
+  constructor(resource: lexicon.community.lexicon.calendar.event.Main, context: RecordContext) {
+    super(resource)
+    this.#context = context
+  }
+
+  toObject() {
+    return {
+      ...this.pick(this.resource, ['$type']),
+      createdAt: toCreatedAt(this.resource)?.toISO(),
+      event: toCalendarEvent(this.resource, this.#context),
+      openUri: this.#context.uri,
     }
   }
 }

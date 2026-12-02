@@ -104,6 +104,8 @@ function Summary({ activity }: { activity: ActivityRow }): ReactNode {
       return t('activity.item.follow')
     case 'buzz.bookhive.book':
       return t(`activity.item.book.${toBookStatus(status) ?? 'other'}`)
+    case 'community.lexicon.calendar.event':
+      return t('activity.item.event')
     case 'community.lexicon.calendar.rsvp':
       return t(`activity.rsvp.${toRsvpStatus(status) ?? 'other'}`)
     case 'site.standard.document':

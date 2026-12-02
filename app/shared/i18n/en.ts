@@ -48,6 +48,7 @@ const en = {
   'activity.item.book.other': 'You added a book',
   'activity.item.book.reading': 'You’re reading a book',
   'activity.item.book.wantToRead': 'You want to read a book',
+  'activity.item.event': 'You created an event',
   'activity.item.follow': 'You followed someone',
   'activity.item.like': 'You liked a post',
   'activity.item.post': 'You posted',
