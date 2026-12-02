@@ -4,12 +4,13 @@ import ActivityFeedViewed from '#events/activity_feed_viewed'
 import activityService from '#services/activity_service'
 import { AtStoreService } from '#services/atstore_service'
 import { type BskyAppPost, type BskyAppProfile, BskyAppService } from '#services/bsky_app_service'
-import { type CalendarEvent, EventService } from '#services/event_service'
+import { EventService } from '#services/event_service'
 import { FavoriteService } from '#services/favorite_service'
 import {
   type ActivityDetail,
   default as ActivityTransformer,
 } from '#transformers/activity_transformer'
+import type { CalendarEvent } from '#utils/calendar_event'
 import { activityDetailValidator, activityQueryValidator } from '#validators/activity'
 
 type Related = {

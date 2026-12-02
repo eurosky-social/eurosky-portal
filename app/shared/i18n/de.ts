@@ -50,6 +50,7 @@ const de = {
   'activity.item.book.other': 'Du hast ein Buch hinzugefügt',
   'activity.item.book.reading': 'Du liest ein Buch',
   'activity.item.book.wantToRead': 'Du möchtest ein Buch lesen',
+  'activity.item.event': 'Du hast eine Veranstaltung erstellt',
   'activity.item.follow': 'Du bist jemandem gefolgt',
   'activity.item.like': 'Dir hat ein Beitrag gefallen',
   'activity.item.post': 'Du hast einen Beitrag veröffentlicht',

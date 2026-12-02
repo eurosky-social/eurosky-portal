@@ -1,6 +1,6 @@
 import { Link as LinkIcon, type LucideIcon, MapPin } from 'lucide-react'
 import type { ReactNode } from 'react'
-import type { CalendarEvent as CalendarEventData } from '#services/event_service'
+import type { CalendarEvent as CalendarEventData } from '#utils/calendar_event'
 import { BlobImage } from '~/components/BlobImage'
 import { CalendarDay, CalendarRow } from '~/components/CalendarRow'
 import { NewTab } from '~/components/NewTab'

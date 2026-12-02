@@ -36,6 +36,11 @@ const book = lexicon.buzz.bookhive.book.$parse({
   status: 'buzz.bookhive.defs#reading',
   title: 'c',
 })
+const event = lexicon.community.lexicon.calendar.event.$parse({
+  $type: 'community.lexicon.calendar.event',
+  createdAt,
+  name: 'd',
+})
 const rsvp = lexicon.community.lexicon.calendar.rsvp.$parse({
   $type: 'community.lexicon.calendar.rsvp',
   status: 'community.lexicon.calendar.rsvp#going',
@@ -116,6 +121,12 @@ test('toPreview', function () {
     const result = toPreview({ ...book, finishedAt }).createdAt?.toMillis()
 
     assert.equal(result, Date.parse(finishedAt))
+  })
+
+  test('should use the name of events as text', function () {
+    const result = toPreview(event).text
+
+    assert.equal(result, 'd')
   })
 
   test('should use the status of RSVPs', function () {

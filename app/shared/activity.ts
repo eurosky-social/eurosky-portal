@@ -35,6 +35,7 @@ export const collectionKinds = {
   'app.bsky.feed.repost': 'repost',
   'app.bsky.graph.follow': 'follow',
   'buzz.bookhive.book': 'review',
+  'community.lexicon.calendar.event': 'post',
   'community.lexicon.calendar.rsvp': 'like',
   'site.standard.document': 'post',
 } as const satisfies Record<SupportedCollection, ActivityKind>
@@ -49,6 +50,7 @@ export const collectionTargets = {
   'app.bsky.feed.repost': 'app.bsky.feed.post',
   'app.bsky.graph.follow': undefined,
   'buzz.bookhive.book': 'buzz.bookhive.catalogBook',
+  'community.lexicon.calendar.event': 'community.lexicon.calendar.event',
   'community.lexicon.calendar.rsvp': 'community.lexicon.calendar.event',
   'site.standard.document': 'site.standard.document',
 } as const satisfies Record<SupportedCollection, string | undefined>
