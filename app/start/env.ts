@@ -10,7 +10,7 @@
 */
 
 import { Env } from '@adonisjs/core/env'
-import { commaSeparated, webSocketUrl } from '#utils/env'
+import { commaSeparated, oauthPrivateKey, webSocketUrl } from '#utils/env'
 
 const validateDomain = Env.schema.string({ format: 'url', protocol: false, tld: true })
 const validateUrl = Env.schema.string({ format: 'url', protocol: true, tld: false })
@@ -45,7 +45,7 @@ export default await Env.create(new URL('../../', import.meta.url), {
   ATPROTO_RESOLVE_TIMEOUT: Env.schema.number.optional(),
   OAUTH_SERVICE: Env.schema.string({ format: 'url', tld: true, protocol: true }),
   MIGRATION_SERVICE: Env.schema.string.optional({ format: 'url', tld: true, protocol: true }),
-  ATPROTO_OAUTH_JWT_PRIVATE_KEY: Env.schema.secret.optional(),
+  ATPROTO_OAUTH_JWT_PRIVATE_KEY: oauthPrivateKey,
 
   OAUTH2_ALLOWED_DIDS: commaSeparated(),
   OAUTH2_CLIENT_CONNECT_URL: Env.schema.string.optional({

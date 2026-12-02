@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { commaSeparated, webSocketUrl } from '#utils/env'
+import { generateKeyPairSync } from 'node:crypto'
+import { commaSeparated, oauthPrivateKey, webSocketUrl } from '#utils/env'
 
 test('commaSeparated', function () {
   test('should split on commas and trim', function () {
@@ -60,4 +61,44 @@ test('webSocketUrl', function () {
       webSocketUrl('A', 'https://a.com')
     }, /`ws:` or `wss:`/)
   })
+})
+
+test('oauthPrivateKey', function () {
+  const { d, ...ec } = generateKeyPairSync('ec', { namedCurve: 'P-256' }).privateKey.export({
+    format: 'jwk',
+  })
+  const rsa = generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({
+    format: 'jwk',
+  })
+
+  test('should allow an ES256 private key with `kid`', function () {
+    const value = JSON.stringify({ ...ec, d, kid: 'a' })
+    const result = oauthPrivateKey('A', value)
+
+    assert.equal(result?.release(), value)
+  })
+
+  test('should be `undefined` if not set', function () {
+    const result = oauthPrivateKey('A', undefined)
+
+    assert.equal(result, undefined)
+  })
+
+  for (const [name, value] of [
+    ['RSA keys', JSON.stringify({ ...rsa, kid: 'a' })],
+    ['keys w/o `kid`', JSON.stringify({ ...ec, d })],
+    ['public keys', JSON.stringify({ ...ec, kid: 'a' })],
+    ['other values', 'not-json'],
+  ] as const) {
+    test(`should not allow ${name}, w/o showing them`, function () {
+      assert.throws(
+        function () {
+          oauthPrivateKey('A', value)
+        },
+        function (error: Error) {
+          return error.message.includes('ES256') && !error.message.includes(value)
+        }
+      )
+    })
+  }
 })

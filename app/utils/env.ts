@@ -1,3 +1,5 @@
+import { Secret } from '@adonisjs/core/helpers'
+
 /**
  * Create a parser of comma-separated environment variables.
  *
@@ -41,4 +43,33 @@ export function webSocketUrl(key: string, value?: string): string | undefined {
   const url = URL.parse(value)
   if (url && (url.protocol === 'ws:' || url.protocol === 'wss:')) return value
   throw new Error(`Expected \`${key}\` to be a \`ws:\` or \`wss:\` URL, not \`${value}\``)
+}
+
+/**
+ * Parse an ES256 private key, as JWK JSON with a `kid`;
+ * other keys would only fail when someone signs in.
+ * Errors do not show the value, as it is secret.
+ *
+ * @param key
+ *   Name of the variable.
+ * @param value
+ *   Value, if set.
+ * @returns
+ *   Key, or `undefined` if not set.
+ * @throws
+ *   When not such a key.
+ */
+export function oauthPrivateKey(key: string, value?: string): Secret<string> | undefined {
+  if (!value) return
+  let jwk: Partial<Record<string, unknown>> = {}
+
+  try {
+    jwk = Object(JSON.parse(value))
+  } catch {}
+
+  if (jwk.kty !== 'EC' || jwk.crv !== 'P-256' || typeof jwk.d !== 'string' || !jwk.kid) {
+    throw new Error(`Expected \`${key}\` to be an ES256 private key as JWK JSON, with a \`kid\``)
+  }
+
+  return new Secret(value)
 }
