@@ -127,6 +127,21 @@ test('ActivityTransformer', function () {
     ])
   })
 
+  test('should open the subject of favorites', function () {
+    const favorite = {
+      $type: 'fyi.atstore.listing.favorite',
+      createdAt,
+      subject: 'at://did:web:g.com/fyi.atstore.listing.detail/h',
+    } as const
+    const result = new ActivityTransformer(favorite, context).toObject()
+
+    assert.deepEqual(result, {
+      $type: 'fyi.atstore.listing.favorite',
+      createdAt: iso,
+      openUri: favorite.subject,
+    })
+  })
+
   test('should open posts themselves, with what they reply to', function () {
     const post = {
       $type: 'app.bsky.feed.post',

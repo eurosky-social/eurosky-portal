@@ -41,6 +41,11 @@ const event = lexicon.community.lexicon.calendar.event.$parse({
   createdAt,
   name: 'd',
 })
+const favorite = lexicon.fyi.atstore.listing.favorite.$parse({
+  $type: 'fyi.atstore.listing.favorite',
+  createdAt,
+  subject: 'at://did:web:a.com/fyi.atstore.listing.detail/b',
+})
 const rsvp = lexicon.community.lexicon.calendar.rsvp.$parse({
   $type: 'community.lexicon.calendar.rsvp',
   status: 'community.lexicon.calendar.rsvp#going',
@@ -127,6 +132,12 @@ test('toPreview', function () {
     const result = toPreview(event).text
 
     assert.equal(result, 'd')
+  })
+
+  test('should not have text for favorites', function () {
+    const result = toPreview(favorite).text
+
+    assert.equal(result, undefined)
   })
 
   test('should use the status of RSVPs', function () {

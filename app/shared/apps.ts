@@ -127,7 +127,7 @@ export const apps: ReadonlyArray<CatalogApp> = [
       fromAtUri: (parts) => {
         if ('tag' in parts) return `https://bsky.app/hashtag/${encodeURIComponent(parts.tag)}`
         const base = `https://bsky.app/profile/${parts.authority}`
-        if (!parts.collection) return base
+        if (!parts.collection || parts.collection === 'app.bsky.actor.profile') return base
         if (parts.collection === 'app.bsky.feed.post' && parts.rkey) {
           return `${base}/post/${parts.rkey}`
         }
@@ -278,7 +278,7 @@ export const apps: ReadonlyArray<CatalogApp> = [
       fromAtUri: (parts) => {
         if ('tag' in parts) return `https://mu.social/hashtag/${encodeURIComponent(parts.tag)}`
         const base = `https://mu.social/profile/${parts.authority}`
-        if (!parts.collection) return base
+        if (!parts.collection || parts.collection === 'app.bsky.actor.profile') return base
         if (parts.collection === 'app.bsky.feed.post' && parts.rkey)
           return `${base}/post/${parts.rkey}`
       },

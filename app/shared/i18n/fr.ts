@@ -31,6 +31,7 @@ const fr = {
   'activity.count': '{count, plural, one {# activité} other {# activités}}',
   'activity.description':
     'Vos publications, j’aime et plus encore, depuis des applications comme Mu, Bluesky et d’autres.',
+  'activity.detail.favoriteApp': 'Vous avez ajouté <strong>{name}</strong> à vos favoris',
   'activity.detail.followed': 'Vous avez suivi <user>cette personne</user>',
   'activity.detail.likedPostBy': 'Vous avez aimé une publication de <user>cette personne</user>',
   'activity.detail.repliedTo': 'Vous avez répondu à <user>cette personne</user>',
@@ -53,6 +54,7 @@ const fr = {
   'activity.item.book.reading': 'Vous lisez un livre',
   'activity.item.book.wantToRead': 'Vous voulez lire un livre',
   'activity.item.event': 'Vous avez créé un événement',
+  'activity.item.favoriteApp': 'Vous avez ajouté une application à vos favoris',
   'activity.item.follow': 'Vous avez suivi quelqu’un',
   'activity.item.like': 'Vous avez aimé une publication',
   'activity.item.post': 'Vous avez publié un message',
