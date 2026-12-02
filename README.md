@@ -127,13 +127,19 @@ Configuration is read from environment variables and validated at start-up in [`
 | `ALLOW_EXTERNAL_LOGINS`         | no       | When `true`, accounts hosted on any PDS may sign in. Defaults to `false` (only `OAUTH_SERVICE` accounts).                                                            |
 | `ATPROTO_HANDLE_DOMAIN`         | no       | Handle domain(s) of accounts on the PDS, comma-separated (for example `eurosky.social`). The first completes bare usernames, so people can type just their username. |
 | `ATPROTO_RESOLVE_TIMEOUT`       | no       | Milliseconds allowed to resolve an identity, such as a custom handle (default `5000`).                                                                               |
-| `ATPROTO_OAUTH_JWT_PRIVATE_KEY` | no       | Private key for running as a confidential OAuth client.                                                                                                              |
+| `ATPROTO_OAUTH_JWT_PRIVATE_KEY` | no       | Private key, for longer sessions; see [Confidential OAuth client](#confidential-oauth-client).                                                                       |
 | `DATABASE_PATH`                 | no       | SQLite file path. Defaults to `tmp/db.sqlite3`.                                                                                                                      |
 | `DATABASE_AUTOMIGRATE`          | no       | Run pending migrations on start-up. Used in the Docker image.                                                                                                        |
 | `SESSION_DRIVER`                | yes      | `cookie` (as in `.env.example`), `memory` or `database`.                                                                                                             |
 | `OTEL_ENABLED`                  | no       | Enable OpenTelemetry, configured with the standard `OTEL_*` variables; see [Monitoring](#monitoring).                                                                |
 | `PLAUSIBLE_ENABLED`             | no       | Send privacy-friendly analytics events to Plausible.                                                                                                                 |
 | `VITE_ALIAS_HOSTS`              | no       | Comma-separated hosts the Vite dev server accepts besides the default (`localhost`).                                                                                 |
+
+### Confidential OAuth client
+
+With `ATPROTO_OAUTH_JWT_PRIVATE_KEY`, PDSs keep sessions up to 2 years total, 3 months without use.
+Otherwise it is 2 weeks total.
+This value must be an ES256 private key as JWK JSON with a `kid`.
 
 ### Monitoring
 
