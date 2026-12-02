@@ -24,7 +24,8 @@ export const kindIcons = {
 } satisfies Record<ActivityKind, LucideIcon>
 
 /**
- * Render an activity: the app it opens in, its kind, and a sentence.
+ * Render an activity: its kind, and a card with the app it opens in, a sentence,
+ * and its text.
  *
  * @param properties
  *   Properties.
@@ -33,7 +34,6 @@ export const kindIcons = {
  */
 export function ActivityItem({ activity }: { activity: ActivityRow }): ReactNode {
   const { collection, createdAt, uri } = activity
-  const { t } = useT()
   const { host, rkey } = new AtUri(uri)
   const target = AtUri.make(host, collectionTargets[collection], 'self')
   const { app } = useLauncher(target.toString())
@@ -41,35 +41,33 @@ export function ActivityItem({ activity }: { activity: ActivityRow }): ReactNode
   const KindIcon = kindIcons[kind]
 
   return (
-    <li>
+    <li className="flex items-start gap-3">
+      <KindIcon
+        aria-hidden="true"
+        className="mt-5.5 size-4 shrink-0 text-neutral-500 dark:text-neutral-400"
+      />
       <ClickableCard
         as={Link}
-        className="block w-full p-4"
+        className="grid min-w-0 grow grid-cols-[1.75rem_1fr_auto] grid-rows-[minmax(1.75rem,auto)] items-center gap-x-3 gap-y-1 p-4"
         route="activity.detail"
         routeParams={{ collection, rkey }}
       >
-        <div className="flex items-center gap-3">
-          {app ? (
-            <Avatar
-              alt={app.name}
-              className="size-7 bg-neutral-100 dark:bg-neutral-800"
-              square
-              src={app.iconUrl}
-            />
-          ) : undefined}
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-mid px-3 py-0.5 text-sm font-medium text-ink dark:border-neutral-700 dark:text-white">
-            <KindIcon aria-hidden="true" className="size-3.5" />
-            {t(`activity.type.${kind}`)}
-          </span>
-          <span className="ml-auto text-sm text-neutral-500 dark:text-neutral-400">
-            <RelativeTime value={createdAt} />
-          </span>
-        </div>
-        <p className="mt-2 text-sm">
+        {app ? (
+          <Avatar
+            alt={app.name}
+            className="size-7 bg-neutral-100 dark:bg-neutral-800"
+            square
+            src={app.iconUrl}
+          />
+        ) : undefined}
+        <p className="col-start-2 text-sm text-neutral-900 dark:text-white">
           <Summary activity={activity} />
         </p>
+        <span className="text-sm text-neutral-500 dark:text-neutral-400">
+          <RelativeTime value={createdAt} />
+        </span>
         {activity.text ? (
-          <p className="mt-1 line-clamp-2 text-sm text-neutral-500 dark:text-neutral-400">
+          <p className="col-start-2 line-clamp-2 text-sm text-neutral-500 dark:text-neutral-400">
             {activity.text}
           </p>
         ) : undefined}
