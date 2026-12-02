@@ -10,6 +10,7 @@ export type Activity =
   | lexicon.app.bsky.feed.post.Main
   | lexicon.app.bsky.feed.repost.Main
   | lexicon.app.bsky.graph.follow.Main
+  | lexicon.buzz.bookhive.book.Main
   | lexicon.community.lexicon.calendar.rsvp.Main
   | lexicon.site.standard.document.Main
 
@@ -57,6 +58,7 @@ export const supportedCollections = [
   'app.bsky.feed.post',
   'app.bsky.feed.repost',
   'app.bsky.graph.follow',
+  'buzz.bookhive.book',
   'community.lexicon.calendar.rsvp',
   'site.standard.document',
 ] as const satisfies ReadonlyArray<NsidString>
@@ -104,6 +106,8 @@ export function toPreview(value: Activity): Preview {
       return { createdAt, text: undefined }
     case 'app.bsky.graph.follow':
       return { createdAt, text: undefined }
+    case 'buzz.bookhive.book':
+      return { createdAt, status: value.status, text: value.title }
     case 'community.lexicon.calendar.rsvp':
       return { createdAt, status: value.status, text: undefined }
     case 'site.standard.document':
@@ -114,6 +118,10 @@ export function toPreview(value: Activity): Preview {
 }
 
 /**
+ * Get when someone last did something, to order activity:
+ * mostly `createdAt`, but `publishedAt` for documents,
+ * and the latest of adding, starting, finishing, or progress for books.
+ *
  * @param value
  *   Value.
  * @returns
@@ -131,6 +139,15 @@ export function toCreatedAt(value: Activity): DateTime<true> | undefined {
       return toDate(value.createdAt)
     case 'app.bsky.graph.follow':
       return toDate(value.createdAt)
+    case 'buzz.bookhive.book': {
+      const dates = [
+        value.createdAt,
+        value.startedAt,
+        value.finishedAt,
+        value.bookProgress?.updatedAt,
+      ].flatMap((d) => (d ? (toDate(d) ?? []) : []))
+      return dates.length > 0 ? DateTime.max(...dates) : undefined
+    }
     case 'community.lexicon.calendar.rsvp':
       // Not in lexicon but common.
       return 'createdAt' in value && typeof value.createdAt === 'string'
@@ -163,6 +180,8 @@ export function toValue(collection: NsidString, value: unknown): Activity | unde
       return lexicon.app.bsky.feed.repost.$ifMatches(value)
     case 'app.bsky.graph.follow':
       return lexicon.app.bsky.graph.follow.$ifMatches(value)
+    case 'buzz.bookhive.book':
+      return lexicon.buzz.bookhive.book.$ifMatches(value)
     case 'community.lexicon.calendar.rsvp':
       return lexicon.community.lexicon.calendar.rsvp.$ifMatches(value)
     case 'site.standard.document':

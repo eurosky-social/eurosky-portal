@@ -385,6 +385,7 @@ export class ActivityService {
       like: 0,
       post: 0,
       repost: 0,
+      review: 0,
     }
     for (const row of countRows) {
       if (isSupportedCollection(row.collection)) {

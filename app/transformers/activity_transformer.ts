@@ -1,13 +1,16 @@
 import { BaseTransformer } from '@adonisjs/core/transformers'
 import type { AtUriString } from '@atproto/lex'
+import { ifAtUriString } from '@atproto/syntax'
 import type { ElementContent, Root } from 'hast'
 import { truncate } from 'hast-util-truncate'
 import * as lexicon from '#lexicons/index'
+import { toBookStatus } from '#shared/book'
 import type { Jsonify } from '#shared/json'
 import { toRsvpStatus } from '#shared/rsvp'
 import { type Activity, toCreatedAt } from '#utils/activity'
 import { type Context, toBlobLocator } from '#utils/blob'
 import { toEmbed } from '#utils/embed'
+import { htmlToHast } from '#utils/html'
 import { toHast as bskyRichtextToHast } from '#utils/bsky_richtext'
 import { toHast as leafletToHast } from '#utils/leaflet'
 
@@ -15,6 +18,7 @@ export type ActivityDetail = ReturnType<ActivityTransformer['toObject']>
 export type AppBskyFeedLikeDetail = ReturnType<AppBskyFeedLike['toObject']>
 export type AppBskyFeedPostDetail = ReturnType<AppBskyFeedPost['toObject']>
 export type AppBskyGraphFollowDetail = ReturnType<AppBskyGraphFollow['toObject']>
+export type BuzzBookhiveBookDetail = ReturnType<BuzzBookhiveBook['toObject']>
 export type SiteStandardDocumentDetail = ReturnType<SiteStandardDocument['toObject']>
 
 export interface RecordContext extends Context {
@@ -44,6 +48,8 @@ export default class ActivityTransformer extends BaseTransformer<Activity> {
         return new AppBskyFeedPost(resource, this.#context).toObject()
       case 'app.bsky.graph.follow':
         return new AppBskyGraphFollow(resource).toObject()
+      case 'buzz.bookhive.book':
+        return new BuzzBookhiveBook(resource, this.#context).toObject()
       case 'community.lexicon.calendar.rsvp':
         return new CommunityLexiconCalendarRsvp(resource).toObject()
       case 'site.standard.document':
@@ -102,6 +108,29 @@ class AppBskyGraphFollow extends BaseTransformer<lexicon.app.bsky.graph.follow.M
       createdAt: toCreatedAt(this.resource)?.toISO(),
       openUri,
       subject,
+    }
+  }
+}
+
+class BuzzBookhiveBook extends BaseTransformer<lexicon.buzz.bookhive.book.Main> {
+  #context: RecordContext
+
+  constructor(resource: lexicon.buzz.bookhive.book.Main, context: RecordContext) {
+    super(resource)
+    this.#context = context
+  }
+
+  toObject() {
+    const { authors, cover, hiveBookUri, review } = this.resource
+
+    return {
+      ...this.pick(this.resource, ['$type', 'finishedAt', 'stars', 'startedAt', 'title']),
+      authors: authors.split('\t').filter(Boolean),
+      cover: cover ? toBlobLocator(cover, this.#context) : undefined,
+      createdAt: toCreatedAt(this.resource)?.toISO(),
+      openUri: ifAtUriString(hiveBookUri) ?? this.#context.uri,
+      review: review ? htmlToHast(review) : undefined,
+      status: toBookStatus(this.resource.status),
     }
   }
 }

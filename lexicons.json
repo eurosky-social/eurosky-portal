@@ -7,6 +7,7 @@
     "app.bsky.feed.post",
     "app.bsky.feed.repost",
     "app.bsky.graph.follow",
+    "buzz.bookhive.book",
     "com.atproto.repo.describeRepo",
     "com.atproto.server.createAccount",
     "com.atproto.server.deactivateAccount",
@@ -105,6 +106,14 @@
     "app.bsky.richtext.facet": {
       "uri": "at://did:plc:4v4y5r3lwsbtmsxhile2ljac/com.atproto.lexicon.schema/app.bsky.richtext.facet",
       "cid": "bafyreidg56eo7zynf6ihz4xb627vwoqf5idnevkmwp7sxc4tijg6xngbu4"
+    },
+    "buzz.bookhive.book": {
+      "uri": "at://did:plc:enu2j5xjlqsjaylv3du4myh4/com.atproto.lexicon.schema/buzz.bookhive.book",
+      "cid": "bafyreialscgpknm7si2e2imqbejkpvk3djcww7bim3rnvgqeyw6s7rnpcu"
+    },
+    "buzz.bookhive.defs": {
+      "uri": "at://did:plc:enu2j5xjlqsjaylv3du4myh4/com.atproto.lexicon.schema/buzz.bookhive.defs",
+      "cid": "bafyreidsae7soy4e3mqwp2blxqkjov544lietetq6lyd4n5rugsmr2l6jq"
     },
     "com.atproto.label.defs": {
       "uri": "at://did:plc:6msi3pj7krzih5qxqtryxlzw/com.atproto.lexicon.schema/com.atproto.label.defs",

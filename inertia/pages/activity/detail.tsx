@@ -6,6 +6,7 @@ import { collectionKinds } from '#shared/activity'
 import type { BskyAppPost, BskyAppProfile } from '#services/bsky_app_service'
 import type { CalendarEvent as CalendarEventData } from '#services/event_service'
 import type { ActivityDetail } from '#transformers/activity_transformer'
+import { BookhiveBook } from '~/components/BookhiveBook'
 import { CalendarEvent } from '~/components/CalendarEvent'
 import { Embed } from '~/components/Embed'
 import { OpenWith } from '~/components/OpenWith'
@@ -109,6 +110,10 @@ export default function ActivityDetailPage({
           </p>
         </div>
       )
+      break
+    case 'buzz.bookhive.book':
+      actions = <OpenWith uri={activity.openUri} />
+      detail = <BookhiveBook book={activity} />
       break
     case 'community.lexicon.calendar.rsvp': {
       const status = activity.status ?? 'other'

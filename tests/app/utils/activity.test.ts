@@ -28,6 +28,14 @@ const follow = lexicon.app.bsky.graph.follow.$parse({
   createdAt,
   subject: 'did:web:a.com',
 })
+const book = lexicon.buzz.bookhive.book.$parse({
+  $type: 'buzz.bookhive.book',
+  authors: 'a',
+  createdAt,
+  hiveId: 'bk_b',
+  status: 'buzz.bookhive.defs#reading',
+  title: 'c',
+})
 const rsvp = lexicon.community.lexicon.calendar.rsvp.$parse({
   $type: 'community.lexicon.calendar.rsvp',
   status: 'community.lexicon.calendar.rsvp#going',
@@ -95,6 +103,19 @@ test('toPreview', function () {
     const result = toPreview(repost).createdAt?.toMillis()
 
     assert.equal(result, Date.parse(createdAt))
+  })
+
+  test('should use the status and title of books', function () {
+    const result = toPreview(book)
+
+    assert.deepEqual([result.status, result.text], ['buzz.bookhive.defs#reading', 'c'])
+  })
+
+  test('should use the last date of books', function () {
+    const finishedAt = '2026-02-01T00:00:00.000Z'
+    const result = toPreview({ ...book, finishedAt }).createdAt?.toMillis()
+
+    assert.equal(result, Date.parse(finishedAt))
   })
 
   test('should use the status of RSVPs', function () {

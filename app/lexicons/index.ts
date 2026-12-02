@@ -5,6 +5,7 @@
 export * as app from './app.ts'
 export * as com from './com.ts'
 export * as community from './community.ts'
+export * as buzz from './buzz.ts'
 export * as fyi from './fyi.ts'
 export * as pub from './pub.ts'
 export * as site from './site.ts'

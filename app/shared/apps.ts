@@ -158,6 +158,24 @@ export const apps: ReadonlyArray<CatalogApp> = [
   {
     atUri: 'at://did:plc:enu2j5xjlqsjaylv3du4myh4/fyi.atstore.listing.detail/3mkigtshwosb3',
     category: 'apps.category.reviews',
+    launcher: {
+      fromAtUri: (parts) => {
+        if ('tag' in parts) return
+        if (parts.collection === 'buzz.bookhive.catalogBook' && parts.rkey)
+          return `https://bookhive.buzz/books/${parts.rkey}`
+      },
+      toAtUri: (url) => {
+        if (url.hostname !== 'bookhive.buzz') return
+        const book = /^\/books\/([^/]+)\/?$/.exec(url.pathname)
+        if (book?.[1]) {
+          return {
+            authority: 'did:plc:enu2j5xjlqsjaylv3du4myh4',
+            collection: 'buzz.bookhive.catalogBook',
+            rkey: book[1],
+          }
+        }
+      },
+    },
   },
   // Cartes.app
   {

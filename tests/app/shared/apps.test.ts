@@ -13,6 +13,14 @@ const event: AtUriParts = {
 }
 const profile: AtUriParts = { authority: did }
 const tag: AtTagUriParts = { tag: 'b c' }
+const book: AtUriParts = {
+  authority: 'did:plc:enu2j5xjlqsjaylv3du4myh4',
+  collection: 'buzz.bookhive.catalogBook',
+  rkey: 'bk_b',
+}
+const bookhive = apps.find(function (app) {
+  return app.atUri.endsWith('/3mkigtshwosb3')
+})?.launcher
 const atmoRsvp = apps.find(function (app) {
   return app.atUri.endsWith('/3moebodfjt2oq')
 })?.launcher
@@ -329,6 +337,46 @@ test('Smoke Signal: toAtUri', function () {
 
   test('should not support other hosts', function () {
     const result = smokeSignal?.toAtUri(new URL(`https://a.com/${did}/b`))
+
+    assert.equal(result, undefined)
+  })
+})
+
+test('Bookhive: fromAtUri', function () {
+  test('should open books', function () {
+    const result = bookhive?.fromAtUri(book)
+
+    assert.equal(result, 'https://bookhive.buzz/books/bk_b')
+  })
+
+  test('should not open profiles', function () {
+    const result = bookhive?.fromAtUri(profile)
+
+    assert.equal(result, undefined)
+  })
+
+  test('should not open posts', function () {
+    const result = bookhive?.fromAtUri(post)
+
+    assert.equal(result, undefined)
+  })
+
+  test('should not open tags', function () {
+    const result = bookhive?.fromAtUri(tag)
+
+    assert.equal(result, undefined)
+  })
+})
+
+test('Bookhive: toAtUri', function () {
+  test('should support books', function () {
+    const result = bookhive?.toAtUri(new URL('https://bookhive.buzz/books/bk_b'))
+
+    assert.deepEqual(result, book)
+  })
+
+  test('should not support other hosts', function () {
+    const result = bookhive?.toAtUri(new URL('https://a.com/books/bk_b'))
 
     assert.equal(result, undefined)
   })
