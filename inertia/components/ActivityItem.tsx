@@ -1,50 +1,45 @@
-import clsx from 'clsx'
-import {
-  CalendarCheck,
-  Heart,
-  type LucideIcon,
-  MessageSquareText,
-  Newspaper,
-  Repeat2,
-  UserPlus,
-} from 'lucide-react'
+import { Heart, type LucideIcon, MessageSquareText, Repeat2, UserPlus } from 'lucide-react'
+import { AtUri } from '@atproto/syntax'
+import type { ReactNode } from 'react'
 import type { ActivityRow } from '#services/activity_service'
-import type { MessageKey } from '#shared/i18n'
+import { type ActivityKind, collectionKinds, collectionTargets } from '#shared/activity'
 import { toRsvpStatus } from '#shared/rsvp'
-import type { SupportedCollection } from '#utils/activity'
+import { Avatar } from '~/lib/avatar'
 import { ClickableCard } from '~/lib/card'
+import { useT } from '~/lib/i18n'
 import { Link } from '~/lib/link'
 import { RelativeTime } from '~/lib/relative-time'
-import { useT } from '~/lib/i18n'
+import { useLauncher } from '~/utils/use_launcher'
 
-const icons = {
-  'app.bsky.feed.like': Heart,
-  'app.bsky.feed.post': MessageSquareText,
-  'app.bsky.feed.repost': Repeat2,
-  'app.bsky.graph.follow': UserPlus,
-  'community.lexicon.calendar.rsvp': CalendarCheck,
-  'site.standard.document': Newspaper,
-} satisfies Record<SupportedCollection, LucideIcon>
+/**
+ * Icon of each kind, also used by the tabs.
+ */
+export const kindIcons = {
+  follow: UserPlus,
+  like: Heart,
+  post: MessageSquareText,
+  repost: Repeat2,
+} satisfies Record<ActivityKind, LucideIcon>
 
-const labelKeys = {
-  'app.bsky.feed.like': 'activity.type.like',
-  'app.bsky.feed.post': 'activity.type.post',
-  'app.bsky.feed.repost': 'activity.type.repost',
-  'app.bsky.graph.follow': 'activity.type.follow',
-  'community.lexicon.calendar.rsvp': 'activity.type.rsvp',
-  'site.standard.document': 'activity.type.article',
-} satisfies Record<SupportedCollection, MessageKey>
-
-export function ActivityItem({ activity }: { activity: ActivityRow }) {
+/**
+ * Render an activity: the app it opens in, its kind, and a sentence.
+ *
+ * @param properties
+ *   Properties.
+ * @returns
+ *   Element.
+ */
+export function ActivityItem({ activity }: { activity: ActivityRow }): ReactNode {
   const { collection, createdAt, uri } = activity
   const { t } = useT()
-  const Icon = icons[collection]
-  const label = t(labelKeys[collection])
-  const rkey = uri.split('/').pop() ?? ''
-  const text =
-    collection === 'community.lexicon.calendar.rsvp'
-      ? t(`activity.rsvp.${toRsvpStatus(activity.text) ?? 'other'}`)
-      : activity.text
+  const { host, rkey } = new AtUri(uri)
+  const target = collectionTargets[collection]
+  const { choice, launcherApps } = useLauncher(
+    (target ? AtUri.make(host, target, 'a') : AtUri.make(host)).toString()
+  )
+  const app = launcherApps.find((d) => d.atUri === choice?.[0])
+  const kind = collectionKinds[collection]
+  const KindIcon = kindIcons[kind]
 
   return (
     <li>
@@ -54,27 +49,60 @@ export function ActivityItem({ activity }: { activity: ActivityRow }) {
         route="activity.detail"
         routeParams={{ collection, rkey }}
       >
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 px-2 py-1 text-sm font-medium dark:border-neutral-600">
-            <Icon aria-hidden="true" className="h-4 w-4" />
-            {label}
+        <div className="flex items-center gap-3">
+          {app ? (
+            <Avatar
+              alt={app.name}
+              className="size-7 bg-neutral-100 dark:bg-neutral-800"
+              square
+              src={app.iconUrl}
+            />
+          ) : undefined}
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-mid px-3 py-0.5 text-sm font-medium text-ink dark:border-neutral-700 dark:text-white">
+            <KindIcon aria-hidden="true" className="size-3.5" />
+            {t(`activity.type.${kind}`)}
           </span>
-          <span className="text-sm text-neutral-500 dark:text-neutral-400">
+          <span className="ml-auto text-sm text-neutral-500 dark:text-neutral-400">
             <RelativeTime value={createdAt} />
           </span>
         </div>
-        {text ? (
-          <p
-            className={clsx('mt-2', {
-              'font-bold': collection === 'site.standard.document',
-              'text-sm': collection !== 'site.standard.document',
-              'text-xl': collection === 'site.standard.document',
-            })}
-          >
-            {text}
+        <p className="mt-2 text-sm">
+          <Summary activity={activity} />
+        </p>
+        {activity.text ? (
+          <p className="mt-1 line-clamp-2 text-sm text-neutral-500 dark:text-neutral-400">
+            {activity.text}
           </p>
         ) : undefined}
       </ClickableCard>
     </li>
   )
+}
+
+/**
+ * Render what someone did.
+ *
+ * @param properties
+ *   Properties.
+ * @returns
+ *   Element.
+ */
+function Summary({ activity }: { activity: ActivityRow }): ReactNode {
+  const { status } = activity
+  const { t } = useT()
+
+  switch (activity.collection) {
+    case 'app.bsky.feed.like':
+      return t('activity.item.like')
+    case 'app.bsky.feed.post':
+      return t(status === 'reply' ? 'activity.item.reply' : 'activity.item.post')
+    case 'app.bsky.feed.repost':
+      return t('activity.item.repost')
+    case 'app.bsky.graph.follow':
+      return t('activity.item.follow')
+    case 'community.lexicon.calendar.rsvp':
+      return t(`activity.rsvp.${toRsvpStatus(status) ?? 'other'}`)
+    case 'site.standard.document':
+      return t('activity.item.article')
+  }
 }

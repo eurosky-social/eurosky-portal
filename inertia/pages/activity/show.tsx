@@ -3,6 +3,7 @@ import { type ReactNode, useState } from 'react'
 import type { GetRecordsReadyResult, GetRecordsResult } from '#services/activity_service'
 import { type ActivityTab, activityKinds } from '#shared/activity'
 import { urlFor } from '~/client'
+import { kindIcons } from '~/components/ActivityItem'
 import { ActivityList } from '~/components/ActivityList'
 import { CountTabs } from '~/components/CountTabs'
 import { NoActivity } from '~/components/NoActivity'
@@ -81,6 +82,7 @@ function ActivityBrowser({ result }: { result: GetRecordsReadyResult }): ReactNo
           return {
             count,
             countLabel: tPlain('activity.count', { count }),
+            icon: tab === 'all' ? undefined : kindIcons[tab],
             label: t(`activity.tab.${tab}`),
             labelPlain: tPlain(`activity.tab.${tab}`),
             tab,

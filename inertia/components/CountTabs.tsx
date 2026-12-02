@@ -1,4 +1,5 @@
 import * as Headless from '@headlessui/react'
+import type { LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useT } from '~/lib/i18n'
 import { formatList } from '~/utils/list'
@@ -17,6 +18,11 @@ export interface CountTab<Tab extends string> {
    * Count, in words, for screen readers (example: `12 files`).
    */
   countLabel: string
+
+  /**
+   * Icon, if any.
+   */
+  icon?: LucideIcon | undefined
 
   /**
    * Label.
@@ -70,6 +76,7 @@ export function CountTabs<Tab extends string>(properties: {
               className="group inline-flex items-center gap-2 rounded-full border border-stone-mid px-4 py-1.5 text-sm font-medium text-ink outline-offset-2 transition-colors data-hover:border-charcoal data-selected:border-ink data-selected:bg-ink data-selected:text-cotton dark:border-neutral-700 dark:text-white dark:data-hover:border-neutral-400 dark:data-selected:border-white dark:data-selected:bg-white dark:data-selected:text-ink"
               key={tab.tab}
             >
+              {tab.icon ? <tab.icon aria-hidden="true" className="-ml-1 size-3.5" /> : undefined}
               <span>{tab.label}</span>
               <span className="inline-flex min-w-6 justify-center rounded-full bg-stone-light px-2 py-0.5 text-xs/5 font-semibold tabular-nums text-ink group-data-selected:bg-white/20 group-data-selected:text-cotton dark:bg-white/10 dark:text-white dark:group-data-selected:bg-ink/10 dark:group-data-selected:text-ink">
                 {formatNumber(tab.count, locale)}

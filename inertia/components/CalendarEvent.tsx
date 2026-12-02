@@ -14,7 +14,7 @@ const linkClassName =
   'underline decoration-ink/50 underline-offset-2 hover:decoration-ink dark:decoration-white/50 dark:hover:decoration-white'
 
 /**
- * Render an RSVP.
+ * Render an event.
  *
  * @param properties
  *   Properties.
@@ -23,16 +23,16 @@ const linkClassName =
  */
 export function CalendarEvent({
   event,
-  rsvp,
+  summary,
 }: {
   event?: CalendarEventData | undefined
-  rsvp: ReactNode
+  summary: ReactNode
 }): ReactNode {
   const { t } = useT()
 
   return (
     <>
-      <p className="text-sm text-neutral-900 dark:text-white">{rsvp}</p>
+      <p className="text-sm text-neutral-900 dark:text-white">{summary}</p>
       {event ? <Event event={event} /> : <Text>{t('activity.event.unavailable')}</Text>}
     </>
   )

@@ -23,6 +23,11 @@ interface Preview {
   createdAt: DateTime<true> | undefined
 
   /**
+   * Status.
+   */
+  status?: string | undefined
+
+  /**
    * Preview text.
    */
   text: string | undefined
@@ -94,13 +99,13 @@ export function toPreview(value: Activity): Preview {
     case 'app.bsky.feed.like':
       return { createdAt, text: undefined }
     case 'app.bsky.feed.post':
-      return { createdAt, text: value.text }
+      return { createdAt, status: value.reply ? 'reply' : undefined, text: value.text }
     case 'app.bsky.feed.repost':
       return { createdAt, text: undefined }
     case 'app.bsky.graph.follow':
       return { createdAt, text: undefined }
     case 'community.lexicon.calendar.rsvp':
-      return { createdAt, text: value.status }
+      return { createdAt, status: value.status, text: undefined }
     case 'site.standard.document':
       return { createdAt, text: value.title }
     default:

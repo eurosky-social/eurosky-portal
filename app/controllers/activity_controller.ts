@@ -24,7 +24,8 @@ export default class ActivityController {
   #events = new EventService()
 
   async show({ auth, inertia, request }: HttpContext) {
-    const { did } = auth.getUserOrFail()
+    const user = auth.getUserOrFail()
+    const { did } = user
     const { after, kind, snapshot } = await request.validateUsing(activityQueryValidator)
     const ip = request.ip()
     const userAgent = request.header('user-agent')
@@ -54,6 +55,11 @@ export default class ActivityController {
       activities: inertia.merge(result.activities).matchOn('uri'),
       counts: result.counts,
       kind: inertia.always(result.kind),
+      // Function means it is not recomputed for partial reloads.
+      async launcherApps() {
+        const favorites = await new FavoriteService().getFavorites(user)
+        return new AtStoreService().getLauncherApps(favorites)
+      },
       next: inertia.always(result.next),
       snapshot: inertia.always(result.snapshot),
       state: inertia.always(result.state),

@@ -1,13 +1,11 @@
 import type { AtUriString } from '@atproto/lex'
-import { usePage } from '@inertiajs/react'
 import { CheckIcon, ChevronDownIcon, HeartIcon } from '@heroicons/react/16/solid'
 import clsx from 'clsx'
-import { useSyncExternalStore } from 'react'
 import { Avatar } from '~/lib/avatar'
 import { Button } from '~/lib/button'
 import { Dropdown, DropdownButton, DropdownItem, DropdownMenu } from '~/lib/dropdown'
-import type { LauncherApp } from '#services/atstore_service'
-import { find, preferred, prefer, serverSnapshot, snapshot, subscribe } from '~/utils/apps'
+import { prefer } from '~/utils/apps'
+import { useLauncher } from '~/utils/use_launcher'
 import { NewTab } from '~/components/NewTab'
 import { useT } from '~/lib/i18n'
 
@@ -17,12 +15,7 @@ interface Properties {
 
 export function OpenWith({ uri }: Properties) {
   const { t, tPlain } = useT()
-  const value = useSyncExternalStore(subscribe, snapshot, serverSnapshot)
-  const { props } = usePage<{ launcherApps?: Array<LauncherApp> }>()
-  const launcherApps = props.launcherApps ?? []
-  const favorites = launcherApps.filter((app) => app.favorite).map((app) => app.atUri)
-  const choices = find(uri)
-  const choice = preferred(choices, value, favorites)
+  const { choice, choices, launcherApps, value } = useLauncher(uri)
 
   if (!choice) return
 
