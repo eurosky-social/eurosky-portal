@@ -12,7 +12,7 @@ import { shouldIntercept } from '@inertiajs/core'
 import React, { forwardRef } from 'react'
 
 /**
- * `Link` that uses `history.back()` when possible, meaning scroll position and
+ * `Link` that goes back when possible, meaning scroll position and
  * pagination are restored, and falls back to a normal link otherwise.
  */
 export const BackLink = forwardRef(function BackLink(
@@ -23,7 +23,12 @@ export const BackLink = forwardRef(function BackLink(
     <Link
       {...props}
       onClick={(event) => {
-        if (window.history.length <= 1 || !shouldIntercept(event.nativeEvent)) return
+        const link = event.currentTarget
+        if (!(link instanceof HTMLAnchorElement) || !shouldIntercept(event.nativeEvent)) return
+        const entries = window.navigation?.entries() ?? []
+        const index = window.navigation?.currentEntry?.index ?? 0
+        const previous = entries[index - 1]?.url
+        if (!previous || new URL(previous).pathname !== link.pathname) return
         event.preventDefault()
         window.history.back()
       }}
