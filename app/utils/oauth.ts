@@ -79,11 +79,7 @@ export const importScopes: ReadonlySet<string> = new Set([
  *
  * See: https://atproto.com/guides/scopes
  */
-export const loginScopes = [
-  'atproto',
-  'account:email',
-  'rpc:app.bsky.actor.getProfile?aud=did:web:api.bsky.app%23bsky_appview',
-]
+export const loginScopes = ['atproto', 'account:email']
 
 /**
  * Redact OAuth callback parameters in a URL, path, or bare query string.

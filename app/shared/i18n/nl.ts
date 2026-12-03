@@ -246,6 +246,8 @@ const nl = {
     '{handle} is een {host} account. {productTitle} werkt momenteel alleen met {orgName} accounts.',
   'oauth.invalidAccount': 'Voer een geldig Atmosphere account in',
   'oauth.loginFailed': 'We konden je op dit moment niet inloggen, probeer het later opnieuw.',
+  'oauth.otherSession':
+    'Deze aanmelding is in een ander tabblad of een andere browser gestart. Meld je hier opnieuw aan.',
   'oauth.signupError': 'Er is een fout opgetreden tijdens het aanmaken van je account',
   'oauth.signupServerError':
     'We konden je account op dit moment niet aanmaken, probeer het later opnieuw.',

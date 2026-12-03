@@ -22,15 +22,15 @@ test.group('ProfileService', function (group) {
     await repo.create(lexicon.app.bsky.actor.profile.main, { avatar: body.blob, displayName: 'a' })
     const result = await new ProfileService().getProfile(did)
 
-    assert.equal(result?.displayName, 'a')
-    assert.equal(result?.avatar?.did, did)
-    assert.equal(result?.avatar?.pds, new URL(pdsUrl()).href)
+    assert.equal(result.displayName, 'a')
+    assert.equal(result.avatar?.did, did)
+    assert.equal(result.avatar?.pds, new URL(pdsUrl()).href)
   })
 
   test('should get nothing without profile', async function ({ assert }) {
     const { did } = await signIn()
     const result = await new ProfileService().getProfile(did)
 
-    assert.isUndefined(result)
+    assert.deepEqual(result, { avatar: undefined, displayName: undefined })
   })
 })

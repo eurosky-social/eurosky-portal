@@ -1,6 +1,6 @@
 import cache from '@adonisjs/cache/services/main'
 import logger from '@adonisjs/core/services/logger'
-import type { DidString } from '@atproto/lex'
+import { type DidString, XrpcResponseError } from '@atproto/lex'
 import * as lexicon from '#lexicons/index'
 import { type BlobLocator, toBlobLocator } from '#utils/blob'
 import { pdsClient } from '#utils/pds'
@@ -32,15 +32,20 @@ export class ProfileService {
    * @param did
    *   DID.
    * @returns
-   *   Profile, if there is one.
+   *   Profile.
    */
-  async getProfile(did: DidString): Promise<ProfileRecord | undefined> {
-    return cache.getOrSet({
-      factory: (ctx) => this.#getProfile(did).then((d) => d ?? ctx.skip()),
-      grace: '10m',
-      key: `profile-record:${did}`,
-      ttl: '10m',
-    })
+  async getProfile(did: DidString): Promise<ProfileRecord> {
+    try {
+      return await cache.getOrSet({
+        factory: () => this.#getProfile(did),
+        grace: '10m',
+        key: `profile-record:${did}`,
+        ttl: '10m',
+      })
+    } catch (err) {
+      logger.warn({ did, err }, 'profile: cannot fetch profile')
+      return { avatar: undefined, displayName: undefined }
+    }
   }
 
   /**
@@ -49,25 +54,24 @@ export class ProfileService {
    * @param did
    *   DID.
    * @returns
-   *   Profile, if there is one.
+   *   Profile.
    */
-  async #getProfile(did: DidString): Promise<ProfileRecord | undefined> {
-    try {
-      const { client, pds } = await pdsClient(did)
-      const response = await client.getRecord('app.bsky.actor.profile', 'self', {
-        repo: did,
-        signal: AbortSignal.timeout(1000),
-      })
-      const profile = lexicon.app.bsky.actor.profile.$ifMatches(response.body.value)
-      if (!profile) return
+  async #getProfile(did: DidString): Promise<ProfileRecord> {
+    const { client, pds } = await pdsClient(did)
+    const value = await client
+      .getRecord('app.bsky.actor.profile', 'self', { repo: did, signal: AbortSignal.timeout(1000) })
+      .then(
+        (response) => response.body.value,
+        (err: unknown): undefined => {
+          if (err instanceof XrpcResponseError && err.error === 'RecordNotFound') return
+          throw err
+        }
+      )
+    const profile = lexicon.app.bsky.actor.profile.$ifMatches(value)
 
-      return {
-        avatar: profile.avatar ? toBlobLocator(profile.avatar, { did, pds }) : undefined,
-        displayName: profile.displayName || undefined,
-      }
-    } catch (err) {
-      // No profile, PDS not ours, too slow, etc.
-      logger.warn({ did, err }, 'profile: cannot fetch profile')
+    return {
+      avatar: profile?.avatar ? toBlobLocator(profile.avatar, { did, pds }) : undefined,
+      displayName: profile?.displayName || undefined,
     }
   }
 }

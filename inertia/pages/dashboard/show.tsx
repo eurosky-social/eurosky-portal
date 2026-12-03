@@ -36,7 +36,7 @@ export default function Dashboard({
   appsKind: 'featured' | 'yours'
   favorites: Array<string>
   launcherApps: Array<LauncherApp>
-  profile: ProfileRecord | undefined
+  profile: ProfileRecord
   showWelcomeMessage: boolean
 }>) {
   const user = useAuth()
@@ -89,11 +89,11 @@ export default function Dashboard({
         <div className="flex flex-row justify-between">
           <div className="flex flex-row gap-6">
             <div className="size-14 md:size-20 md:self-center">
-              <UserAvatar avatar={profile?.avatar} className="relative inline-block size-full" />
+              <UserAvatar avatar={profile.avatar} className="relative inline-block size-full" />
             </div>
             <div className="flex flex-col justify-center">
               <h2 className="text-lg/8 font-semibold text-neutral-950 sm:text-2xl/8 dark:text-white">
-                {profile?.displayName
+                {profile.displayName
                   ? t('dashboard.greeting.withName', { name: profile.displayName })
                   : t('dashboard.greeting.plain')}
               </h2>

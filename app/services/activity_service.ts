@@ -212,10 +212,54 @@ export class ActivityService {
    * @returns
    *   Promise that resolves when done.
    */
-  async backfillCollection(did: DidString, collection: SupportedCollection): Promise<undefined> {
+  async backfillCollection(did: DidString, collection: SupportedCollection): Promise<boolean> {
     const { client } = await pdsClient(did)
+    if (!(await this.#describeRepo(client, did))) return false
     await this.#syncCollection(client, did, collection, DateTime.now())
     await this.prune(did)
+    return true
+  }
+
+  /**
+   * Describe a repo.
+   *
+   * @param client
+   *   Client for the PDS of the repo.
+   * @param did
+   *   DID.
+   * @param signal
+   *   Signal to stop, optional.
+   * @returns
+   *   Description, or `undefined` when the repo is not available
+   *   (deactivated, taken down, or gone);
+   *   nothing to try right now, but also not permanent.
+   */
+  async #describeRepo(
+    client: Client,
+    did: DidString,
+    signal = AbortSignal.any([])
+  ): Promise<XrpcResponse<typeof lexicon.com.atproto.repo.describeRepo.main>['body'] | undefined> {
+    try {
+      const response = await withRateLimitRetry(() =>
+        client.xrpc(lexicon.com.atproto.repo.describeRepo.main, {
+          params: { repo: did },
+          signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
+        })
+      )
+      return response.body
+    } catch (err: unknown) {
+      if (
+        err instanceof XrpcResponseError &&
+        (err.error === 'RepoDeactivated' ||
+          err.error === 'RepoNotFound' ||
+          err.error === 'RepoTakendown')
+      ) {
+        logger.info({ did, err }, 'activity: repo unavailable, skipping')
+        return
+      }
+
+      throw err
+    }
   }
 
   /**
@@ -230,31 +274,10 @@ export class ActivityService {
    */
   async backfill(did: DidString, signal = AbortSignal.any([])): Promise<undefined> {
     const { client } = await pdsClient(did)
+    const description = await this.#describeRepo(client, did, signal)
+    if (!description) return
 
-    let describeResponse: XrpcResponse<typeof lexicon.com.atproto.repo.describeRepo.main>
-    try {
-      describeResponse = await withRateLimitRetry(() =>
-        client.xrpc(lexicon.com.atproto.repo.describeRepo.main, {
-          params: { repo: did },
-          signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
-        })
-      )
-    } catch (err: unknown) {
-      // Nothing to try right now. But also not permanent.
-      if (
-        err instanceof XrpcResponseError &&
-        (err.error === 'RepoDeactivated' ||
-          err.error === 'RepoNotFound' ||
-          err.error === 'RepoTakendown')
-      ) {
-        logger.info({ did, err }, 'activity: repo unavailable, skipping backfill')
-        return
-      }
-
-      throw err
-    }
-
-    const collections = describeResponse.body.collections.filter(isSupportedCollection)
+    const collections = description.collections.filter(isSupportedCollection)
     const indexedAt = DateTime.now()
     const concurrency = 5
     const errors: Array<unknown> = []

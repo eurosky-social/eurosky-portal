@@ -253,6 +253,8 @@ const ca = {
   'oauth.invalidAccount': 'Introduïu un compte d’Atmosphere vàlid',
   'oauth.loginFailed':
     'No s’ha pogut iniciar la sessió en aquest moment. Torneu-ho a provar més tard.',
+  'oauth.otherSession':
+    'Aquest inici de sessió es va començar en una altra pestanya o navegador. Torneu a iniciar la sessió aquí.',
   'oauth.signupError': 'S’ha produït un error durant el registre',
   'oauth.signupServerError':
     'No s’ha pogut crear el compte en aquest moment. Torneu-ho a provar més tard.',

@@ -375,6 +375,13 @@ test.group('services / activity / with a PDS', function (group) {
     assert.equal(likePages, 1)
   })
 
+  test('should skip resyncing a deactivated repo', async function ({ assert }) {
+    const { did, repo } = await signIn()
+    await repo.xrpc(lexicon.com.atproto.server.deactivateAccount.main, { body: {} })
+
+    assert.isFalse(await activityService.backfillCollection(did, 'app.bsky.feed.like'))
+  })
+
   test('should backfill reposts from the repo', async function ({ assert }) {
     const { did, repo } = await signIn()
     const { cid, uri } = await repo.create(lexicon.app.bsky.feed.post.main, {
