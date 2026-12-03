@@ -17,7 +17,7 @@ export default function Home({ sections }: InertiaProps<Data.Apps>) {
         <h2 className="text-lg text-neutral-950 dark:text-white font-bold uppercase text-center">
           {t('home.heading')}
         </h2>
-        <p className="text-center text-neutral-500 dark:text-neutral-400 mb-12">
+        <p className="text-center text-neutral-500 dark:text-neutral-400 mb-10">
           {t('home.subheading')}
         </p>
 

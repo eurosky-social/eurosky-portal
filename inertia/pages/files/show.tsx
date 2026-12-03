@@ -12,7 +12,6 @@ import { CountTabs } from '~/components/CountTabs'
 import { PageHeader } from '~/components/PageHeader'
 import { UnderConstruction } from '~/components/UnderConstruction'
 import { Button } from '~/lib/button'
-import Card from '~/lib/card'
 import { Subheading } from '~/lib/heading'
 import { useT } from '~/lib/i18n'
 import { Text } from '~/lib/text'
@@ -66,18 +65,17 @@ export default function FilesPage(properties: InertiaProps<FilesPageProperties>)
     <>
       <Head title={tPlain('sidebar.files')} />
       <div className="space-y-6">
-        <PageHeader
-          description={t('files.subtitle')}
-          status={
-            state === 'syncing'
-              ? t('files.syncing')
-              : state === 'failed'
-                ? t('files.failed')
-                : undefined
-          }
-          title={t('sidebar.files')}
-        />
+        <PageHeader description={t('files.subtitle')} title={t('sidebar.files')} />
         <UnderConstruction>{t('files.underConstruction.text')}</UnderConstruction>
+
+        {/* Where the list goes; always rendered, so changes are announced. */}
+        <Text aria-live="polite" className="text-center empty:hidden" role="status">
+          {state === 'syncing'
+            ? t('files.syncing')
+            : state === 'failed'
+              ? t('files.failed')
+              : undefined}
+        </Text>
         {state === 'ready' ? (
           <BlobsSection
             blobs={properties.blobs}
@@ -121,32 +119,22 @@ function BlobsSection(properties: {
 
   return (
     <>
-      <Card className="p-5 md:p-6">
-        <FilesBreakdown breakdown={breakdown} />
-      </Card>
-      <Card className="p-5 md:p-6">
-        <div className="flex items-baseline justify-between gap-2">
-          <Subheading level={2}>{t('files.heading')}</Subheading>
-          <span className="text-sm tabular-nums text-neutral-500 dark:text-neutral-400">
-            {t('files.count', { count: totalFiles })}
-          </span>
-        </div>
-        {breakdown.length === 0 ? (
-          <Text className="mt-4">{t('files.empty')}</Text>
-        ) : (
-          <FilesBrowser
-            blobs={blobs}
-            breakdown={breakdown}
-            category={category}
-            did={did}
-            next={next}
-            pds={pds}
-            snapshot={snapshot}
-            total={total}
-            totalFiles={totalFiles}
-          />
-        )}
-      </Card>
+      <FilesBreakdown breakdown={breakdown} />
+      {breakdown.length === 0 ? (
+        <Text className="text-center">{t('files.empty')}</Text>
+      ) : (
+        <FilesBrowser
+          blobs={blobs}
+          breakdown={breakdown}
+          category={category}
+          did={did}
+          next={next}
+          pds={pds}
+          snapshot={snapshot}
+          total={total}
+          totalFiles={totalFiles}
+        />
+      )}
     </>
   )
 }
@@ -177,38 +165,34 @@ function FilesBrowser(properties: {
 
   return (
     <>
-      <div className="mt-4">
-        <CountTabs
-          onChange={switchTab}
-          selected={category}
-          tabs={storageTabs.map(function (tab) {
-            const count =
-              tab === 'all'
-                ? totalFiles
-                : (breakdown.find((row) => row.category === tab)?.files ?? 0)
-            return {
-              count,
-              countLabel: tPlain('files.count', { count }),
-              label: t(`files.category.${tab}`),
-              labelPlain: tPlain(`files.category.${tab}`),
-              tab,
-            }
-          })}
-        >
-          {blobs.length === 0 ? (
-            <Text className="mt-4">{t('files.emptyCategory')}</Text>
-          ) : (
-            <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
-              {blobs.map(function (blob) {
-                return <BlobItem blob={blob} did={did} key={blob.cid} pds={pds} />
-              })}
-            </ul>
-          )}
-        </CountTabs>
-      </div>
+      <CountTabs
+        onChange={switchTab}
+        selected={category}
+        tabs={storageTabs.map(function (tab) {
+          const count =
+            tab === 'all' ? totalFiles : (breakdown.find((row) => row.category === tab)?.files ?? 0)
+          return {
+            count,
+            countLabel: tPlain('files.count', { count }),
+            label: t(`files.category.${tab}`),
+            labelPlain: tPlain(`files.category.${tab}`),
+            tab,
+          }
+        })}
+      >
+        {blobs.length === 0 ? (
+          <Text className="mt-6 text-center">{t('files.emptyCategory')}</Text>
+        ) : (
+          <ul className="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 xl:grid-cols-4">
+            {blobs.map(function (blob) {
+              return <BlobItem blob={blob} did={did} key={blob.cid} pds={pds} />
+            })}
+          </ul>
+        )}
+      </CountTabs>
 
       {blobs.length === 0 ? undefined : (
-        <div className="mt-6 flex flex-col items-center gap-3">
+        <div className="flex flex-col items-center gap-3">
           <Text aria-live="polite">
             {category === 'all'
               ? t('files.showing', { total, visible: blobs.length })
@@ -225,7 +209,7 @@ function FilesBrowser(properties: {
       )}
       <div role="alert">
         {error ? (
-          <p className="mt-4 text-base/6 text-red-600 sm:text-sm/6 dark:text-red-400">{error}</p>
+          <p className="text-base/6 text-red-600 sm:text-sm/6 dark:text-red-400">{error}</p>
         ) : undefined}
       </div>
     </>

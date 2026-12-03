@@ -22,21 +22,9 @@ const linkClassName =
  * @returns
  *   Element.
  */
-export function CalendarEvent({
-  event,
-  summary,
-}: {
-  event?: CalendarEventData | undefined
-  summary: ReactNode
-}): ReactNode {
+export function CalendarEvent({ event }: { event?: CalendarEventData | undefined }): ReactNode {
   const { t } = useT()
-
-  return (
-    <>
-      <p className="text-sm text-neutral-900 dark:text-white">{summary}</p>
-      {event ? <Event event={event} /> : <Text>{t('activity.event.unavailable')}</Text>}
-    </>
-  )
+  return event ? <Event event={event} /> : <Text>{t('activity.event.unavailable')}</Text>
 }
 
 /**

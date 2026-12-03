@@ -23,9 +23,9 @@ const fr = {
   'account.username.unconfirmedText':
     'Nous ne pouvons pas confirmer votre nom d’utilisateur. <link>En savoir plus</link>',
   'activity.article.by': 'Par {contributors}',
-  'activity.article.published': 'Publié: {date, date, medium} à {date, time, short}',
+  'activity.article.published': 'Publié: {date} à {date, time, short}',
   'activity.article.tags': 'Étiquettes: {tags}',
-  'activity.article.updated': 'Mis à jour: {date, date, medium} à {date, time, short}',
+  'activity.article.updated': 'Mis à jour: {date} à {date, time, short}',
   'activity.book.finished': 'Lecture terminée',
   'activity.book.started': 'Lecture commencée',
   'activity.count': '{count, plural, one {# activité} other {# activités}}',
@@ -122,7 +122,7 @@ const fr = {
   'connections.connect': 'Connecter {name}',
   'connections.disconnect': 'Déconnecter',
   'connections.none': 'Vous n’avez connecté aucun service.',
-  'connections.since': 'Connecté le {date, date, medium}',
+  'connections.since': 'Connecté le {date}',
   'connections.subtitle':
     'Les services qui peuvent ajouter du contenu à votre compte, comme des photos et des vidéos. Déconnectez un service pour arrêter.',
   'connections.title': 'Services connectés',
@@ -170,9 +170,6 @@ const fr = {
   'files.emptyCategory': 'Aucun fichier dans cette catégorie.',
   'files.failed':
     'Impossible de synchroniser vos fichiers pour le moment. Nous continuons d’essayer.',
-  'files.field.size': 'Taille',
-  'files.field.type': 'Type',
-  'files.heading': 'Fichiers',
   'files.loadError': 'Impossible de charger les fichiers.',
   'files.loadMore': 'Charger plus',
   'files.open.action': 'Ouvrir',
@@ -315,7 +312,6 @@ const fr = {
   'validator.shared.messages.required': 'Le champ {field} est requis.',
   'validator.shared.messages.terms.required':
     'Vous devez accepter les conditions d’utilisation et la politique de confidentialité pour continuer.',
-  'yourApps.browse': 'Parcourir les applications',
   'yourApps.discover.link': 'Découvrir d’autres applications',
   'yourApps.discover.text': 'Trouvez des applications compatibles avec votre compte {orgName}.',
   'yourApps.empty':

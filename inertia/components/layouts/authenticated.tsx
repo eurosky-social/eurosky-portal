@@ -33,6 +33,7 @@ import { useT } from '~/lib/i18n'
 export function AuthenticatedLayout(props: { children: ReactElement<Data.SharedProps> }) {
   const { url } = usePage()
   const { t, tPlain } = useT()
+  const { pathname } = new URL(url, 'http://localhost')
 
   return (
     <>
@@ -49,30 +50,30 @@ export function AuthenticatedLayout(props: { children: ReactElement<Data.SharedP
             <Sidebar aria-label={tPlain('nav.sidebar')}>
               <SidebarBody>
                 <SidebarSection>
-                  <SidebarItem route="dashboard.show" current={url == '/dashboard'}>
+                  <SidebarItem route="dashboard.show" current={pathname === '/dashboard'}>
                     <HomeIcon />
                     <SidebarLabel>{t('sidebar.dashboard')}</SidebarLabel>
                   </SidebarItem>
-                  <SidebarItem route="account.show" current={url == '/account'}>
+                  <SidebarItem route="account.show" current={isIn('/account')}>
                     <Cog6ToothIcon />
                     <SidebarLabel>{t('sidebar.account')}</SidebarLabel>
                   </SidebarItem>
-                  <SidebarItem route="activity.show" current={url.startsWith('/activity')}>
+                  <SidebarItem route="activity.show" current={isIn('/activity')}>
                     <ClockIcon />
                     <SidebarLabel>{t('sidebar.activity')}</SidebarLabel>
                   </SidebarItem>
-                  <SidebarItem route="dashboard.apps" current={url.startsWith('/dashboard/apps')}>
+                  <SidebarItem route="dashboard.apps" current={isIn('/dashboard/apps')}>
                     <StarIcon />
                     <SidebarLabel>{t('sidebar.favoriteApps')}</SidebarLabel>
                   </SidebarItem>
-                  <SidebarItem route="files.show" current={url == '/files'}>
+                  <SidebarItem route="files.show" current={isIn('/files')}>
                     <CircleStackIcon />
                     <SidebarLabel>{t('sidebar.files')}</SidebarLabel>
                   </SidebarItem>
                 </SidebarSection>
                 <SidebarHeading className="mt-10 font-bold">{t('sidebar.discover')}</SidebarHeading>
                 <SidebarSection>
-                  <SidebarItem href="/apps" current={url.startsWith('/apps')}>
+                  <SidebarItem href="/apps" current={isIn('/apps')}>
                     <GlobeAltIcon />
                     <SidebarLabel>{t('sidebar.apps')}</SidebarLabel>
                   </SidebarItem>
@@ -101,4 +102,14 @@ export function AuthenticatedLayout(props: { children: ReactElement<Data.SharedP
       </div>
     </>
   )
+
+  /**
+   * @param path
+   *   Section.
+   * @returns
+   *   Whether we are in that section.
+   */
+  function isIn(path: string): boolean {
+    return pathname === path || pathname.startsWith(path + '/')
+  }
 }

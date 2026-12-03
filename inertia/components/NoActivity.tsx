@@ -13,7 +13,7 @@ export function NoActivity(): ReactNode {
   const { t } = useT()
 
   return (
-    <Text>
+    <Text className="text-center">
       {t('activity.empty', {
         apps(chunks) {
           return <TextLink route="discover.apps">{chunks}</TextLink>

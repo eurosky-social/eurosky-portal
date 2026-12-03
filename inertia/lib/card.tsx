@@ -1,33 +1,6 @@
 import clsx from 'clsx'
 import { type ElementType, createElement } from 'react'
 
-export default function Card<As extends ElementType = 'div'>({
-  as: asElement,
-  bleed,
-  children,
-  className,
-  ...props
-}: React.ComponentPropsWithoutRef<As> & {
-  as?: As
-  /**
-   * Edge to edge on small screens, over `Container` padding.
-   */
-  bleed?: boolean
-}) {
-  return createElement(
-    asElement ?? 'div',
-    {
-      className: clsx(
-        className,
-        'overflow-hidden rounded-xl border border-stone-light bg-white dark:border-neutral-800 dark:bg-neutral-900',
-        bleed && 'max-sm:-mx-4 max-sm:w-auto max-sm:rounded-none max-sm:border-x-0'
-      ),
-      ...props,
-    },
-    children
-  )
-}
-
 export function ClickableCard<As extends ElementType = 'a'>({
   className,
   as: asElement,

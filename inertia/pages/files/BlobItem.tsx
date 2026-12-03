@@ -34,21 +34,6 @@ interface BlobItemProperties {
 }
 
 /**
- * Cell in data display.
- */
-interface Cell {
-  /**
-   * Key.
-   */
-  key: ReactNode
-
-  /**
-   * Value.
-   */
-  value: ReactNode
-}
-
-/**
  * Classes for action buttons.
  */
 const actionClassName =
@@ -102,7 +87,6 @@ export default function BlobItem(properties: BlobItemProperties): ReactNode {
   let value = (
     <div className="mb-2 aspect-square w-full animate-pulse rounded-md bg-neutral-950/5 dark:bg-white/10" />
   )
-  const cells: Array<Cell> = []
 
   const locator: BlobLocator = {
     cid: blob.cid,
@@ -163,14 +147,9 @@ export default function BlobItem(properties: BlobItemProperties): ReactNode {
     value = <div className={placeholderClassName}>{t('files.preview.notAvailable')}</div>
   }
 
-  cells.push(
-    { key: t('files.field.size'), value: sizeLabel },
-    { key: t('files.field.type'), value: typeLabel }
-  )
-
   return (
-    <li className="group relative rounded-lg border border-neutral-950/10 p-3 dark:border-white/10">
-      <div className="absolute top-5 right-5 z-10 inline-flex items-center gap-2 transition-opacity duration-200 sm:pointer-events-none sm:opacity-0 sm:group-hover:pointer-events-auto sm:group-hover:opacity-100 sm:group-focus-within:pointer-events-auto sm:group-focus-within:opacity-100">
+    <li className="group relative">
+      <div className="absolute top-2 right-2 z-10 inline-flex items-center gap-2 transition-opacity duration-200 sm:pointer-events-none sm:opacity-0 sm:group-hover:pointer-events-auto sm:group-hover:opacity-100 sm:group-focus-within:pointer-events-auto sm:group-focus-within:opacity-100">
         {isKnownMimeType(mimeType) ? (
           <Button
             className={actionClassName}
@@ -220,18 +199,8 @@ export default function BlobItem(properties: BlobItemProperties): ReactNode {
         </Button>
       </div>
       {value}
-      {cells.length > 0 ? (
-        <dl>
-          {cells.map(({ key, value }, index) => (
-            <div className="grid grid-cols-1 gap-1 py-1 md:grid-cols-4" key={index}>
-              <dt className="text-sm font-medium text-neutral-500 dark:text-neutral-400">{key}</dt>
-              <dd className="col-span-3 break-all text-sm text-neutral-950 dark:text-white">
-                {value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      ) : undefined}
+      <p className="text-sm text-neutral-900 dark:text-white">{typeLabel}</p>
+      <p className="text-sm text-neutral-500 dark:text-neutral-400">{sizeLabel}</p>
       <div role="alert">
         {error ? (
           <p className="mt-1 text-base/6 text-red-600 sm:text-sm/6 dark:text-red-400">{error}</p>

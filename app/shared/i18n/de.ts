@@ -23,9 +23,9 @@ const de = {
   'account.username.unconfirmedText':
     'Wir können deinen Benutzernamen nicht bestätigen. <link>Mehr erfahren</link>',
   'activity.article.by': 'Von {contributors}',
-  'activity.article.published': 'Veröffentlicht: {date, date, medium} um {date, time, short}',
+  'activity.article.published': 'Veröffentlicht: {date} um {date, time, short}',
   'activity.article.tags': 'Schlagwörter: {tags}',
-  'activity.article.updated': 'Aktualisiert: {date, date, medium} um {date, time, short}',
+  'activity.article.updated': 'Aktualisiert: {date} um {date, time, short}',
   'activity.book.finished': 'Zu Ende gelesen',
   'activity.book.started': 'Angefangen zu lesen',
   'activity.count': '{count, plural, one {# Aktivität} other {# Aktivitäten}}',
@@ -119,7 +119,7 @@ const de = {
   'connections.connect': '{name} verbinden',
   'connections.disconnect': 'Trennen',
   'connections.none': 'Du hast keine Dienste verbunden.',
-  'connections.since': 'Verbunden am {date, date, medium}',
+  'connections.since': 'Verbunden am {date}',
   'connections.subtitle':
     'Dienste, die deinem Konto Inhalte hinzufügen können, etwa Fotos und Videos. Trenne einen Dienst, um das zu beenden.',
   'connections.title': 'Verbundene Dienste',
@@ -168,9 +168,6 @@ const de = {
   'files.emptyCategory': 'Keine Dateien in dieser Kategorie.',
   'files.failed':
     'Deine Dateien können gerade nicht synchronisiert werden. Wir versuchen es weiter.',
-  'files.field.size': 'Größe',
-  'files.field.type': 'Typ',
-  'files.heading': 'Dateien',
   'files.loadError': 'Dateien können nicht geladen werden.',
   'files.loadMore': 'Mehr laden',
   'files.open.action': 'Öffnen',
@@ -310,7 +307,6 @@ const de = {
   'validator.shared.messages.required': 'Das Feld {field} ist erforderlich.',
   'validator.shared.messages.terms.required':
     'Du musst den Nutzungsbedingungen und der Datenschutzerklärung zustimmen, um fortzufahren.',
-  'yourApps.browse': 'Apps entdecken',
   'yourApps.discover.link': 'Weitere Apps entdecken',
   'yourApps.discover.text': 'Finde Apps, die mit deinem {orgName}-Konto funktionieren.',
   'yourApps.empty':

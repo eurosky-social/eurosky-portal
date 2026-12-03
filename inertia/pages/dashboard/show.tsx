@@ -7,7 +7,8 @@ import { NoActivity } from '~/components/NoActivity'
 import { UserAvatar } from '~/components/UserAvatar'
 import { Badge } from '~/lib/badge'
 import { Button } from '~/lib/button'
-import Card, { ClickableCard } from '~/lib/card'
+import { Callout } from '~/lib/callout'
+import { ClickableCard } from '~/lib/card'
 import { Link } from '~/lib/link'
 import { Text } from '~/lib/text'
 import type { InertiaProps } from '~/types'
@@ -56,25 +57,23 @@ export default function Dashboard({
   }, [activityState])
 
   return (
-    <div className="flex flex-col gap-y-8">
+    <div className="flex flex-col gap-y-6">
       <Head title={tPlain('sidebar.dashboard')} />
       <h1 className="sr-only">{t('sidebar.dashboard')}</h1>
       {showWelcomeMessage && (
-        <Card className="py-3 px-4 flex flex-col grow md:flex-row items-center justify-between gap-x-6 gap-y-4">
-          <div className="flex-1">
-            <h2 className="text-lg/8 sm:text-xl/8 font-semibold text-neutral-900 dark:text-neutral-200 mb-2">
-              {t('dashboard.welcome.heading')}
-            </h2>
-            <p className="mt-0.5 text-sm/6 text-neutral-500 dark:text-neutral-300">
-              {t('dashboard.welcome.text')}
-            </p>
-            {!isHandleInvalid && (
-              <p className="mt-0.5 text-sm/6 text-neutral-500 dark:text-neutral-300">
+        <section>
+          <Callout
+            dismiss={{ label: tPlain('dashboard.welcome.dismiss'), onClick: dismissWelcome }}
+            title={<h2>{t('dashboard.welcome.heading')}</h2>}
+          >
+            <p>{t('dashboard.welcome.text')}</p>
+            {isHandleInvalid ? undefined : (
+              <p>
                 {t('dashboard.welcome.handle', {
                   handle: user.handle,
                   strong(chunks) {
                     return (
-                      <strong className="font-semibold text-ink dark:text-white whitespace-pre">
+                      <strong className="font-semibold whitespace-pre text-ink dark:text-white">
                         {chunks}
                       </strong>
                     )
@@ -82,11 +81,8 @@ export default function Dashboard({
                 })}
               </p>
             )}
-          </div>
-          <Button onClick={dismissWelcome} outline className="w-full md:w-auto">
-            {t('dashboard.welcome.dismiss')}
-          </Button>
-        </Card>
+          </Callout>
+        </section>
       )}
       <ClickableCard as={Link} className="block p-3 md:p-4" route="account.show">
         <div className="flex flex-row justify-between">
@@ -111,7 +107,7 @@ export default function Dashboard({
           </div>
         </div>
       </ClickableCard>
-      <div>
+      <div className="pt-4">
         <h2 className="text-xl font-semibold text-neutral-950 dark:text-white">
           {t('dashboard.activity.heading')}
         </h2>
@@ -120,20 +116,16 @@ export default function Dashboard({
         </p>
 
         {activityState === 'syncing' ? (
-          <Card className="p-4">
-            <Text aria-live="polite" role="status">
-              {t('dashboard.activity.syncing')}
-            </Text>
-          </Card>
+          <Text aria-live="polite" className="text-center" role="status">
+            {t('dashboard.activity.syncing')}
+          </Text>
         ) : activities.length === 0 ? (
-          <Card className="p-4">
-            <NoActivity />
-          </Card>
+          <NoActivity />
         ) : (
           <ActivityList activities={activities} />
         )}
 
-        <div className="mt-4 flex justify-center">
+        <div className="mt-6 flex justify-center">
           <Button route="activity.show" className="w-full sm:w-auto">
             {t('dashboard.activity.viewAll')}
           </Button>
@@ -150,7 +142,7 @@ export default function Dashboard({
 
         <AppGrid apps={apps} favorites={favorites} />
 
-        <div className="mt-1 flex justify-center">
+        <div className="mt-6 flex justify-center">
           <Button
             route={appsKind === 'yours' ? 'dashboard.apps' : 'discover.apps'}
             className="w-full sm:w-auto"

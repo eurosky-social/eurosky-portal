@@ -23,9 +23,9 @@ const ca = {
   'account.username.unconfirmedText':
     'No podem confirmar el vostre nom d’usuari. <link>Més informació</link>',
   'activity.article.by': 'De {contributors}',
-  'activity.article.published': 'Publicat: {date, date, medium} a les {date, time, short}',
+  'activity.article.published': 'Publicat: {date} a les {date, time, short}',
   'activity.article.tags': 'Etiquetes: {tags}',
-  'activity.article.updated': 'Actualitzat: {date, date, medium} a les {date, time, short}',
+  'activity.article.updated': 'Actualitzat: {date} a les {date, time, short}',
   'activity.book.finished': 'Lectura acabada',
   'activity.book.started': 'Lectura començada',
   'activity.count': '{count, plural, one {# activitat} other {# activitats}}',
@@ -120,7 +120,7 @@ const ca = {
   'connections.connect': 'Connecta {name}',
   'connections.disconnect': 'Desconnecta',
   'connections.none': 'No has connectat cap servei.',
-  'connections.since': 'Connectat el {date, date, medium}',
+  'connections.since': 'Connectat el {date}',
   'connections.subtitle':
     'Serveis que poden afegir contingut al teu compte, com ara fotos i vídeos. Desconnecta un servei per aturar-ho.',
   'connections.title': 'Serveis connectats',
@@ -169,9 +169,6 @@ const ca = {
   'files.emptyCategory': 'No hi ha fitxers en aquesta categoria.',
   'files.failed':
     'Ara mateix no es poden sincronitzar els vostres fitxers. Ho continuarem intentant.',
-  'files.field.size': 'Mida',
-  'files.field.type': 'Tipus',
-  'files.heading': 'Fitxers',
   'files.loadError': 'No s’han pogut carregar els fitxers.',
   'files.loadMore': 'Carrega’n més',
   'files.open.action': 'Obre',
@@ -313,7 +310,6 @@ const ca = {
   'validator.shared.messages.required': 'El camp {field} és obligatori.',
   'validator.shared.messages.terms.required':
     'Heu d’acceptar els termes del servei i la política de privadesa per a continuar.',
-  'yourApps.browse': 'Navega per les aplicacions',
   'yourApps.discover.link': 'Descobriu més aplicacions',
   'yourApps.discover.text': 'Trobeu aplicacions compatibles amb el vostre compte {orgName}.',
   'yourApps.empty':
