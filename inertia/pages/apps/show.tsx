@@ -12,10 +12,10 @@ export default function ApplicationsPage({
   const { tPlain, t } = useT()
 
   return (
-    <>
+    <div className="flex flex-col gap-10">
       <Head title={tPlain('sidebar.apps')} />
-      <PageHeader className="mb-8" description={t('apps.subheading')} title={t('sidebar.apps')} />
+      <PageHeader description={t('apps.subheading')} title={t('sidebar.apps')} />
       <Apps favorites={favorites} sections={sections} />
-    </>
+    </div>
   )
 }

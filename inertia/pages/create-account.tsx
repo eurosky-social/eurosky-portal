@@ -1,10 +1,9 @@
 import { PolicyForm } from '~/components/PolicyForm'
-import Card from '~/lib/card'
 import { Text, TextLink } from '~/lib/text'
-import { Container } from '~/lib/container'
 import type { InertiaProps } from '~/types'
 import type { Data } from '@generated/data'
 import { Head } from '@inertiajs/react'
+import { FormPage } from '~/components/FormPage'
 import { useT } from '~/lib/i18n'
 import { MigrationNotice } from '~/components/MigrationNotice'
 import Layout from '~/layouts/default'
@@ -18,34 +17,31 @@ export default function CreateAccount(
 ) {
   const { tPlain, t } = useT()
   return (
-    <div className="bg-neutral-50 dark:bg-neutral-900 min-h-dvh-minus-35">
+    <>
       <Head title={tPlain('createAccount.pageTitle')} />
-      <Container className="pt-6 md:pt-12">
-        {props.migrationUrl && (
-          <div className="w-full md:w-3/4 lg:w-1/2 m-auto">
-            <MigrationNotice migrationUrl={props.migrationUrl} />
-          </div>
-        )}
-        <Card bleed className="w-full md:w-3/4 lg:w-1/2 m-auto p-4 mb-8">
-          <h1 className="mx-auto max-w-4xl mb-2 text-center text-3xl leading-[1.08] font-bold tracking-tight text-balance text-ink dark:text-white sm:text-5xl">
-            {t('createAccount.title')}
-          </h1>
-          <Text className="text-center text-neutral-600">{t('createAccount.subtitle')}</Text>
-          <PolicyForm
-            route="oauth.signup"
-            terms={props.legalDocuments.terms}
-            privacy={props.legalDocuments.privacy}
-          />
-          <Text className="text-center">
-            {t('createAccount.haveAccount', {
-              signIn(chunks) {
-                return <TextLink route="auth.login">{chunks}</TextLink>
-              },
-            })}
-          </Text>
-        </Card>
-      </Container>
-    </div>
+      <FormPage
+        notice={
+          props.migrationUrl ? <MigrationNotice migrationUrl={props.migrationUrl} /> : undefined
+        }
+      >
+        <h1 className="mx-auto max-w-4xl mb-2 text-center text-3xl leading-[1.08] font-bold tracking-tight text-balance text-ink dark:text-white sm:text-5xl">
+          {t('createAccount.title')}
+        </h1>
+        <Text className="text-center text-neutral-600">{t('createAccount.subtitle')}</Text>
+        <PolicyForm
+          route="oauth.signup"
+          terms={props.legalDocuments.terms}
+          privacy={props.legalDocuments.privacy}
+        />
+        <Text className="text-center">
+          {t('createAccount.haveAccount', {
+            signIn(chunks) {
+              return <TextLink route="auth.login">{chunks}</TextLink>
+            },
+          })}
+        </Text>
+      </FormPage>
+    </>
   )
 }
 

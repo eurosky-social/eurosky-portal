@@ -22,9 +22,9 @@ const nl = {
   'account.username.unconfirmedText':
     'We kunnen je gebruikersnaam niet bevestigen. <link>Meer informatie</link>',
   'activity.article.by': 'Door {contributors}',
-  'activity.article.published': 'Gepubliceerd: {date, date, medium} om {date, time, short}',
+  'activity.article.published': 'Gepubliceerd: {date} om {date, time, short}',
   'activity.article.tags': 'Tags: {tags}',
-  'activity.article.updated': 'Bijgewerkt: {date, date, medium} om {date, time, short}',
+  'activity.article.updated': 'Bijgewerkt: {date} om {date, time, short}',
   'activity.book.finished': 'Uitgelezen',
   'activity.book.started': 'Begonnen met lezen',
   'activity.count': '{count, plural, one {# activiteit} other {# activiteiten}}',
@@ -117,7 +117,7 @@ const nl = {
   'connections.connect': '{name} koppelen',
   'connections.disconnect': 'Ontkoppelen',
   'connections.none': 'Je hebt geen diensten gekoppeld.',
-  'connections.since': 'Gekoppeld op {date, date, medium}',
+  'connections.since': 'Gekoppeld op {date}',
   'connections.subtitle':
     'Diensten die dingen aan je account kunnen toevoegen, zoals foto’s en video’s. Ontkoppel een dienst om dat te stoppen.',
   'connections.title': 'Gekoppelde diensten',
@@ -163,9 +163,6 @@ const nl = {
   'files.empty': 'Er zijn geen opgeslagen bestanden gevonden voor dit account.',
   'files.emptyCategory': 'Geen bestanden in deze categorie.',
   'files.failed': 'Je bestanden kunnen nu niet worden gesynchroniseerd. We blijven het proberen.',
-  'files.field.size': 'Grootte',
-  'files.field.type': 'Type',
-  'files.heading': 'Bestanden',
   'files.loadError': 'Bestanden laden mislukt.',
   'files.loadMore': 'Meer laden',
   'files.open.action': 'Openen',
@@ -303,7 +300,6 @@ const nl = {
   'validator.shared.messages.required': 'Het veld {field} is verplicht.',
   'validator.shared.messages.terms.required':
     'Je moet akkoord gaan met de gebruiksvoorwaarden en het privacybeleid om door te gaan.',
-  'yourApps.browse': 'Apps bekijken',
   'yourApps.discover.link': 'Ontdek meer apps',
   'yourApps.discover.text': 'Vind apps die werken met je {orgName} account.',
   'yourApps.empty':

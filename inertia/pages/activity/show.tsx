@@ -10,7 +10,6 @@ import { NoActivity } from '~/components/NoActivity'
 import { PageHeader } from '~/components/PageHeader'
 import { UnderConstruction } from '~/components/UnderConstruction'
 import { Button } from '~/lib/button'
-import Card from '~/lib/card'
 import { useT } from '~/lib/i18n'
 import { Text } from '~/lib/text'
 import type { InertiaProps } from '~/types'
@@ -32,18 +31,16 @@ export default function Activity(result: InertiaProps<GetRecordsResult>): ReactN
   return (
     <div className="flex flex-col gap-y-6">
       <Head title={tPlain('sidebar.activity')} />
-      <PageHeader
-        description={t('activity.description')}
-        status={result.state === 'syncing' ? t('dashboard.activity.syncing') : undefined}
-        title={t('sidebar.activity')}
-      />
+      <PageHeader description={t('activity.description')} title={t('sidebar.activity')} />
 
       <UnderConstruction>{t('activity.underConstruction.text')}</UnderConstruction>
 
+      <Text aria-live="polite" className="text-center empty:hidden" role="status">
+        {result.state === 'syncing' ? t('dashboard.activity.syncing') : undefined}
+      </Text>
+
       {result.state === 'syncing' ? undefined : result.total === 0 && result.kind === 'all' ? (
-        <Card className="p-4">
-          <NoActivity />
-        </Card>
+        <NoActivity />
       ) : (
         <ActivityBrowser result={result} />
       )}
@@ -90,9 +87,9 @@ function ActivityBrowser({ result }: { result: GetRecordsReadyResult }): ReactNo
         })}
       >
         {activities.length === 0 ? (
-          <Text className="mt-4">{t('activity.emptyKind')}</Text>
+          <Text className="mt-6 text-center">{t('activity.emptyKind')}</Text>
         ) : (
-          <div className="mt-4">
+          <div className="mt-6">
             <ActivityList activities={activities} />
           </div>
         )}

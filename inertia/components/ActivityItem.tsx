@@ -9,7 +9,7 @@ import { Avatar } from '~/lib/avatar'
 import { ClickableCard } from '~/lib/card'
 import { useT } from '~/lib/i18n'
 import { Link } from '~/lib/link'
-import { ShortDate } from '~/lib/short-date'
+import { LocalDate } from '~/lib/local-date'
 import { useLauncher } from '~/utils/use_launcher'
 
 /**
@@ -64,7 +64,7 @@ export function ActivityItem({ activity }: { activity: ActivityRow }): ReactNode
           <Summary activity={activity} />
         </p>
         <span className="text-sm text-neutral-500 dark:text-neutral-400">
-          <ShortDate value={createdAt} />
+          <LocalDate short value={createdAt} />
         </span>
         {activity.text ? (
           <p className="col-start-2 line-clamp-2 text-sm text-neutral-500 dark:text-neutral-400">

@@ -147,6 +147,7 @@ details:open summary > svg {
 
 .legal-details {
   max-height: 400px;
+  overflow: auto;
 }
 .legal-details summary {
   position: sticky;

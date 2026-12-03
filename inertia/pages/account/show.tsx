@@ -10,13 +10,14 @@ import { NewTab } from '~/components/NewTab'
 import { PageHeader } from '~/components/PageHeader'
 import { Badge } from '~/lib/badge'
 import { Button } from '~/lib/button'
-import Card, { ClickableCard } from '~/lib/card'
+import { ClickableCard } from '~/lib/card'
 import { useT } from '~/lib/i18n'
+import { LocalDate } from '~/lib/local-date'
 import { Code, Text } from '~/lib/text'
 import type { InertiaProps } from '~/types'
 import { useAuth } from '~/utils/use_auth'
 
-const rowClassName = 'grid grid-cols-1 gap-1 py-4 first:pt-0 last:pb-0 md:grid-cols-4'
+const rowClassName = 'grid grid-cols-1 gap-1 py-4 md:grid-cols-4'
 const keyClassName = 'text-sm font-medium text-neutral-500 dark:text-neutral-400'
 const valueClassName = 'col-span-3 text-sm text-neutral-950 dark:text-white'
 
@@ -94,93 +95,86 @@ export default function AccountShowPage(properties: InertiaProps<Jsonify<Propert
       <Head title={tPlain('sidebar.account')} />
       <PageHeader description={t('account.description')} title={t('sidebar.account')} />
 
-      <Card className="space-y-4 p-4">
-        <dl>
+      <dl className="divide-y divide-neutral-950/5 border-y border-neutral-950/5 dark:divide-white/5 dark:border-white/5">
+        <div className={rowClassName}>
+          <dt className={keyClassName}>{t('account.username')}</dt>
+          <dd className={valueClassName}>
+            {user.handle === INVALID_HANDLE ? (
+              <>
+                <Badge color="amber">{t('account.username.unconfirmed')}</Badge>
+                <Text className="mt-1">
+                  {t('account.username.unconfirmedText', {
+                    link(chunks) {
+                      return (
+                        <a
+                          className="font-semibold text-neutral-950 underline dark:text-white"
+                          href={links.helpInvalidHandle(locale)}
+                          rel="noopener noreferrer"
+                          target="_blank"
+                        >
+                          {chunks}
+                          <NewTab />
+                        </a>
+                      )
+                    },
+                  })}
+                </Text>
+              </>
+            ) : (
+              <>
+                {user.handle ? (
+                  <Code className="break-all">{user.handle}</Code>
+                ) : (
+                  t('account.noUsername')
+                )}
+                <Text className="mt-1">{t('account.username.text')}</Text>
+              </>
+            )}
+          </dd>
+        </div>
+        <div className={rowClassName}>
+          <dt className={keyClassName}>{t('account.did')}</dt>
+          <dd className={valueClassName}>
+            <Code className="break-all">{user.did}</Code>
+            <Text className="mt-1">{t('account.did.text')}</Text>
+          </dd>
+        </div>
+        {host ? (
           <div className={rowClassName}>
-            <dt className={keyClassName}>{t('account.username')}</dt>
+            <dt className={keyClassName}>{t('account.host')}</dt>
             <dd className={valueClassName}>
-              {user.handle === INVALID_HANDLE ? (
-                <>
-                  <Badge color="amber">{t('account.username.unconfirmed')}</Badge>
-                  <Text className="mt-1">
-                    {t('account.username.unconfirmedText', {
-                      link(chunks) {
-                        return (
-                          <a
-                            className="font-semibold text-neutral-950 underline dark:text-white"
-                            href={links.helpInvalidHandle(locale)}
-                            rel="noopener noreferrer"
-                            target="_blank"
-                          >
-                            {chunks}
-                            <NewTab />
-                          </a>
-                        )
-                      },
-                    })}
-                  </Text>
-                </>
-              ) : (
-                <>
-                  {user.handle ? (
-                    <Code className="break-all">{user.handle}</Code>
-                  ) : (
-                    t('account.noUsername')
-                  )}
-                  <Text className="mt-1">{t('account.username.text')}</Text>
-                </>
-              )}
+              {name ? name + ': ' : undefined}
+              <Code className="break-all">{host}</Code>
+              <Text className="mt-1">{t('account.host.text')}</Text>
             </dd>
           </div>
+        ) : undefined}
+        {email ? (
           <div className={rowClassName}>
-            <dt className={keyClassName}>{t('account.did')}</dt>
+            <dt className={keyClassName}>{t('account.email')}</dt>
             <dd className={valueClassName}>
-              <Code className="break-all">{user.did}</Code>
-              <Text className="mt-1">{t('account.did.text')}</Text>
+              <Code className="break-all">{email}</Code>{' '}
+              {emailStatus === 'unconfirmed' ? (
+                <Badge color="amber">{t('account.email.unconfirmed')}</Badge>
+              ) : emailStatus === 'twoFactor' ? (
+                <Badge color="green">{t('account.email.twoFactor')}</Badge>
+              ) : undefined}
+              <Text className="mt-1">{t('account.email.text')}</Text>
+              {emailStatus === 'unconfirmed' && manageUrl && host ? (
+                <a
+                  className="mt-2 inline-block text-sm font-semibold text-neutral-950 underline dark:text-white"
+                  href={manageUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {t('account.email.confirm', { host: name ?? host })}
+                  <NewTab />
+                </a>
+              ) : undefined}
             </dd>
           </div>
-          {host ? (
-            <div className={rowClassName}>
-              <dt className={keyClassName}>{t('account.host')}</dt>
-              <dd className={valueClassName}>
-                {name ? name + ': ' : undefined}
-                <Code className="break-all">{host}</Code>
-                <Text className="mt-1">{t('account.host.text')}</Text>
-              </dd>
-            </div>
-          ) : undefined}
-        </dl>
-      </Card>
-
-      {email ? (
-        <Card className="space-y-4 p-4">
-          <dl>
-            <div className={rowClassName}>
-              <dt className={keyClassName}>{t('account.email')}</dt>
-              <dd className={valueClassName}>
-                <Code className="break-all">{email}</Code>{' '}
-                {emailStatus === 'unconfirmed' ? (
-                  <Badge color="amber">{t('account.email.unconfirmed')}</Badge>
-                ) : emailStatus === 'twoFactor' ? (
-                  <Badge color="green">{t('account.email.twoFactor')}</Badge>
-                ) : undefined}
-                <Text className="mt-1">{t('account.email.text')}</Text>
-              </dd>
-            </div>
-          </dl>
-          {emailStatus === 'unconfirmed' && manageUrl && host ? (
-            <a
-              className="text-sm font-semibold text-neutral-950 underline dark:text-white"
-              href={manageUrl}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              {t('account.email.confirm', { host: name ?? host })}
-              <NewTab />
-            </a>
-          ) : undefined}
-        </Card>
-      ) : undefined}
+        ) : undefined}
+      </dl>
 
       {manageUrl && host ? (
         <ClickableCard
@@ -213,7 +207,7 @@ export default function AccountShowPage(properties: InertiaProps<Jsonify<Propert
       ) : undefined}
 
       {connections ? (
-        <section className="space-y-4 pt-4">
+        <section className="space-y-6 pt-4">
           <div>
             <h2 className="text-xl font-semibold text-neutral-950 dark:text-white">
               {t('connections.title')}
@@ -222,21 +216,23 @@ export default function AccountShowPage(properties: InertiaProps<Jsonify<Propert
               {t('connections.subtitle')}
             </p>
           </div>
-          <Card className="space-y-4 p-4">
+          <div className="divide-y divide-neutral-950/5 border-y border-neutral-950/5 dark:divide-white/5 dark:border-white/5">
             {connections.length === 0 && !connect ? (
-              <Text>{t('connections.none')}</Text>
+              <Text className="py-4">{t('connections.none')}</Text>
             ) : undefined}
             {connections.length === 0 ? undefined : (
               <ul className="divide-y divide-neutral-950/5 dark:divide-white/5">
                 {connections.map((connection) => (
                   <li
-                    className="flex flex-wrap items-center justify-between gap-4 py-3 first:pt-0 last:pb-0"
+                    className="flex flex-wrap items-center justify-between gap-4 py-4"
                     key={connection.clientId}
                   >
                     <div>
                       <p className="font-semibold text-ink dark:text-white">{connection.name}</p>
                       <Text>
-                        {t('connections.since', { date: new Date(connection.createdAt) })}
+                        {t('connections.since', {
+                          date: <LocalDate value={connection.createdAt} />,
+                        })}
                       </Text>
                     </div>
                     <Form
@@ -254,14 +250,14 @@ export default function AccountShowPage(properties: InertiaProps<Jsonify<Propert
               </ul>
             )}
             {connect ? (
-              <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-4 py-4">
                 <p className="font-semibold text-ink dark:text-white">{connect.name}</p>
                 <Button as="a" href={connect.url}>
                   {t('connections.connect', { name: connect.name })}
                 </Button>
               </div>
             ) : undefined}
-          </Card>
+          </div>
         </section>
       ) : undefined}
     </div>

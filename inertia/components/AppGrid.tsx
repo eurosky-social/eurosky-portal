@@ -14,10 +14,7 @@ export function AppGrid({
   favorites?: ReadonlyArray<string> | undefined
 }) {
   return (
-    <ul
-      role="list"
-      className="mt-4 mb-8 grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 md:grid-cols-3"
-    >
+    <ul role="list" className="grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 md:grid-cols-3">
       {apps.map((app) => (
         <App
           key={app.atUri}

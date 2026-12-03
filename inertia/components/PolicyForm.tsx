@@ -1,5 +1,5 @@
 import { Form, type FormRouteProps } from '@adonisjs/inertia/react'
-import { ChevronDownIcon, DocumentTextIcon, LockClosedIcon } from '@heroicons/react/24/solid'
+import { DocumentTextIcon, LockClosedIcon } from '@heroicons/react/24/solid'
 import type { Root } from 'hast'
 import { toJsxRuntime } from 'hast-util-to-jsx-runtime'
 import { Fragment, jsx, jsxs } from 'react/jsx-runtime'
@@ -7,6 +7,7 @@ import type { ReactNode } from 'react'
 import type { Jsonify } from '#shared/json'
 import { Button } from '~/lib/button'
 import { Checkbox, CheckboxField } from '~/lib/checkbox'
+import { Details } from '~/lib/details'
 import { ErrorMessage, Label } from '~/lib/fieldset'
 import { links } from '#shared/links'
 import { NewTab } from '~/components/NewTab'
@@ -31,19 +32,19 @@ export function PolicyForm({ route, terms, privacy }: PolicyFormProps<Routes>) {
       <div className="flex flex-col my-4 gap-4">
         <PolicyDetails
           header={
-            <>
-              <DocumentTextIcon className="w-6 h-6 inline-block text-neutral-500" />
+            <span className="flex items-center gap-2">
+              <DocumentTextIcon className="size-5 shrink-0 text-neutral-500 dark:text-neutral-400" />
               {t('sidebar.termsOfService')}
-            </>
+            </span>
           }
           document={terms}
         />
         <PolicyDetails
           header={
-            <>
-              <LockClosedIcon className="w-6 h-6 inline-block text-neutral-500" />
+            <span className="flex items-center gap-2">
+              <LockClosedIcon className="size-5 shrink-0 text-neutral-500 dark:text-neutral-400" />
               {t('sidebar.privacyPolicy')}
-            </>
+            </span>
           }
           document={privacy}
         />
@@ -106,17 +107,10 @@ export function PolicyForm({ route, terms, privacy }: PolicyFormProps<Routes>) {
 
 function PolicyDetails({ header, document }: { header: ReactNode; document: Jsonify<Root> }) {
   return (
-    <details
-      name="policy"
-      className="legal-details overflow-auto rounded-lg shadow-xs dark:bg-neutral-800/50 border border-neutral-200 dark:border-neutral-600"
-    >
-      <summary className="p-4 text-neutral-600 dark:text-neutral-300 list-none flex flex-row justify-between gap-4 bg-white dark:bg-neutral-800">
-        <span className="flex flex-row gap-1">{header}</span>
-        <ChevronDownIcon className="details-icon size-6 shrink-0" />
-      </summary>
-      <div className="markdown-document dark:text-neutral-200 text-grey-800 p-4" lang="en">
+    <Details className="legal-details" name="policy" summary={header}>
+      <div className="markdown-document text-charcoal dark:text-neutral-400" lang="en">
         {toJsxRuntime(document, { Fragment, jsx, jsxs })}
       </div>
-    </details>
+    </Details>
   )
 }

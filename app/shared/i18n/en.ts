@@ -21,9 +21,9 @@ const en = {
   'account.username.unconfirmed': 'Not confirmed',
   'account.username.unconfirmedText': 'We can’t confirm your username. <link>Learn more</link>',
   'activity.article.by': 'By {contributors}',
-  'activity.article.published': 'Published: {date, date, medium} at {date, time, short}',
+  'activity.article.published': 'Published: {date} at {date, time, short}',
   'activity.article.tags': 'Tags: {tags}',
-  'activity.article.updated': 'Updated: {date, date, medium} at {date, time, short}',
+  'activity.article.updated': 'Updated: {date} at {date, time, short}',
   'activity.book.finished': 'Finished reading',
   'activity.book.started': 'Started reading',
   'activity.count': '{count, plural, one {# activity} other {# activities}}',
@@ -114,7 +114,7 @@ const en = {
   'connections.connect': 'Connect {name}',
   'connections.disconnect': 'Disconnect',
   'connections.none': 'You have not connected any services.',
-  'connections.since': 'Connected on {date, date, medium}',
+  'connections.since': 'Connected on {date}',
   'connections.subtitle':
     'Services that can add things to your account, such as photos and videos. Disconnect a service to stop that.',
   'connections.title': 'Connected services',
@@ -160,9 +160,6 @@ const en = {
   'files.empty': 'No stored files were found for this account.',
   'files.emptyCategory': 'No files in this category.',
   'files.failed': 'Cannot sync your files right now. We will keep trying.',
-  'files.field.size': 'Size',
-  'files.field.type': 'Type',
-  'files.heading': 'Files',
   'files.loadError': 'Cannot load files.',
   'files.loadMore': 'Load more',
   'files.open.action': 'Open',
@@ -297,7 +294,6 @@ const en = {
   'validator.shared.messages.required': 'The {field} field is required.',
   'validator.shared.messages.terms.required':
     'You must accept the terms of service & privacy policy to continue.',
-  'yourApps.browse': 'Browse apps',
   'yourApps.discover.link': 'Discover more apps',
   'yourApps.discover.text': 'Find apps that work with your {orgName} account.',
   'yourApps.empty':

@@ -1,6 +1,7 @@
+import { TriangleAlert } from 'lucide-react'
 import { links, localizeMigration } from '#shared/links'
+import { Callout } from '~/lib/callout'
 import { useT } from '~/lib/i18n'
-import Notice from '~/lib/notice'
 import { NewTab } from './NewTab'
 
 const linkClassName =
@@ -22,28 +23,29 @@ export function MigrationNotice(properties: Properties) {
   const { locale, t, tPlain } = useT()
 
   return (
-    <Notice
-      action={
+    <Callout icon={TriangleAlert} title={tPlain('migrationAlert.title')}>
+      <p>
+        {t('migrationAlert.text', {
+          link(chunks) {
+            return (
+              <a
+                className={linkClassName}
+                href={links.helpCantMigrate(locale)}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {chunks}
+                <NewTab />
+              </a>
+            )
+          },
+        })}
+      </p>
+      <p className="font-medium text-ink dark:text-white">
         <a href={localizeMigration(migrationUrl, locale)} className={linkClassName}>
           {tPlain('migrationAlert.cta')}
         </a>
-      }
-      text={t('migrationAlert.text', {
-        link(chunks) {
-          return (
-            <a
-              className={linkClassName}
-              href={links.helpCantMigrate(locale)}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              {chunks}
-              <NewTab />
-            </a>
-          )
-        },
-      })}
-      title={tPlain('migrationAlert.title')}
-    />
+      </p>
+    </Callout>
   )
 }
