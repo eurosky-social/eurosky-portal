@@ -124,6 +124,8 @@ const de = {
     'Dienste, die deinem Konto Inhalte hinzufügen können, etwa Fotos und Videos. Trenne einen Dienst, um das zu beenden.',
   'connections.title': 'Verbundene Dienste',
   'createAccount.haveAccount': 'Du hast bereits ein {orgName}-Konto? <signIn>Anmelden</signIn>',
+  'createAccount.migrate': 'Ja, zu {orgName} umziehen',
+  'createAccount.new': 'Nein, neues Konto erstellen',
   'createAccount.pageTitle': 'Konto erstellen',
   'createAccount.subtitle':
     'Bevor wir beginnen, lies dir bitte unsere Bedingungen durch und akzeptiere sie.',
@@ -195,7 +197,7 @@ const de = {
   'footer.transparency': 'Transparenz',
   'hero.badge.joinFuture': 'Werde Teil der Zukunft des Webs',
   'hero.badge.nowOpen': 'Jetzt geöffnet',
-  'hero.createAccount': 'Erstelle dein Konto →',
+  'hero.createAccount': 'Erstelle dein Konto',
   'hero.dataPromise': 'Deine Daten gehören dir. Wir werden sie niemals verkaufen.',
   'hero.subtitle': 'Ein Konto. Dutzende Apps. Keine Abhängigkeit.',
   'hero.title': '{orgName}: dein Zugang zur Atmosphere.',
@@ -203,10 +205,14 @@ const de = {
   'home.subheading': 'Es entstehen ständig neue Apps!',
   'legal.loadError': 'Datenschutzerklärung oder Nutzungsbedingungen konnten nicht geladen werden',
   'login.continue': 'Weiter →',
+  'login.forgetAccount': '{handle} aus dieser Liste entfernen',
   'login.forgotPassword': 'Passwort vergessen? <link>Zurücksetzen</link>',
   'login.handleLabel': 'Dein Atmosphere-Handle',
   'login.noAccount': 'Du hast noch kein Konto? <signUp>Registrieren</signUp>',
+  'login.otherAccount': 'Anderes Konto verwenden',
   'login.subtitle': 'Gib unten deinen Handle ein, um dich bei deinem Konto anzumelden',
+  'login.subtitleLast':
+    'Mach mit einem Konto weiter, das du schon verwendet hast, oder verwende ein anderes.',
   'login.title': 'Melde dich bei deinem {orgName}-Konto an.',
   'markdown.error': 'Dieser Inhalt konnte nicht angezeigt werden.',
   'meta.description': 'Dein Zugang zur Atmosphere',
@@ -214,6 +220,7 @@ const de = {
   'migrationAlert.text':
     'Nimm deinen Handle, deine Beiträge und deine Follower mit dem Migrationstool zu {orgName} mit. Ein neues Konto <link>kann später nicht mit einem bestehenden zusammengeführt werden</link>.',
   'migrationAlert.title': 'Du hast bereits ein Bluesky-Konto?',
+  'migrationAlert.titleHost': 'Zieh mit deinem {host}-Konto zu {orgName} um',
   'mimeType.avif': 'AVIF-Bild',
   'mimeType.gif': 'GIF-Bild',
   'mimeType.jpeg': 'JPEG-Bild',
@@ -236,11 +243,12 @@ const de = {
   'nav.sidebar': 'Seitenleiste',
   'nav.signIn': 'Anmelden',
   'nav.skipToContent': 'Zum Inhalt springen',
-  'oauth.accountNotFound': 'Wir konnten dein Atmosphere-Konto nicht finden: {handle}',
-  'oauth.accountNotFoundWithFallback':
-    'Wir konnten dein Atmosphere-Konto nicht finden: {handle}. Versuche es später erneut oder melde dich an mit: {url}',
+  'oauth.accountNotFound':
+    'Wir konnten kein Konto für {handle} finden. Prüfe deinen Handle und versuche es erneut.',
   'oauth.cancelledSignup': 'Du hast die Erstellung deines Kontos abgebrochen',
   'oauth.deniedSignIn': 'Du hast den Anmeldeversuch abgelehnt',
+  'oauth.elsewhereAccount':
+    '{handle} ist ein {host}-Konto. {productTitle} funktioniert derzeit nur mit {orgName}-Konten.',
   'oauth.invalidAccount': 'Bitte gib ein gültiges Atmosphere-Konto ein',
   'oauth.loginFailed': 'Wir konnten dich derzeit nicht anmelden, versuche es später erneut.',
   'oauth.signupError': 'Bei der Registrierung ist ein Fehler aufgetreten',

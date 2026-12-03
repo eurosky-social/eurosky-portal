@@ -50,6 +50,12 @@ const routes = {
     tokens: [[0,"login"]],
     types: placeholder as Registry['auth.login']['types'],
   },
+  'auth.forget': {
+    methods: ["DELETE"],
+    pattern: '/login/accounts/:did',
+    tokens: [[0,"login"],[0,"accounts"],[1,"did"]],
+    types: placeholder as Registry['auth.forget']['types'],
+  },
   'account.show': {
     methods: ["GET","HEAD"],
     pattern: '/account',

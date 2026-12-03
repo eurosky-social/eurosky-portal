@@ -4,3 +4,4 @@
 
 export * as defs from './actor/defs.ts'
 export * as getProfile from './actor/getProfile.ts'
+export * as profile from './actor/profile.ts'

@@ -24,6 +24,7 @@ import jetstreamService from '#services/jetstream_service'
 import { loginRequestValidator, signupRequestValidator } from '#validators/oauth'
 import { createFieldError } from '#utils/errors'
 import { hostName, hosts } from '#shared/hosts'
+import { rememberAccount } from '#utils/last_accounts'
 import { oauth2Callback } from '#controllers/oauth2_controller'
 import oauth2Service from '#services/oauth2_service'
 import {
@@ -114,15 +115,19 @@ export default class OAuthController {
         throw createFieldError(
           'input',
           result.value,
-          i18n.t('oauth.accountNotFoundWithFallback', {
-            handle: result.value,
-            url: oauthServerUrl,
-          })
+          i18n.t('oauth.accountNotFound', { handle: result.value })
         )
       }
 
       if (resolved.authorizationServer.toString() !== oauthServerUrl) {
-        throw createFieldError('input', result.value, i18n.t('oauth.unsupportedAccount'))
+        const host = resolved.authorizationServer.toString()
+        const name = hostName(host) ?? new URL(host).hostname
+        throw createFieldError(
+          'input',
+          result.value,
+          i18n.t('oauth.elsewhereAccount', { handle: result.value, host: name }),
+          { migrate: name }
+        )
       }
 
       resolvedValue = resolved.did
@@ -492,6 +497,8 @@ export default class OAuthController {
 
       await auth.use('web').login(user)
 
+      rememberAccount({ request, response }, did)
+
       AuthFlowCompleted.dispatch({
         ip,
         outcome: 'success',
@@ -672,8 +679,18 @@ function checkAuthInput(
   if (handleDomain && isHandleString(value)) {
     // We know these are not us.
     // Note that `handleDomains` are already filtered out.
-    if (WELL_KNOWN_HANDLE_DOMAINS.some((serviceDomain) => value.endsWith(serviceDomain))) {
-      throw createFieldError('input', value, i18n.t('oauth.unsupportedAccount'))
+    const elsewhere = WELL_KNOWN_HANDLE_DOMAINS.find((serviceDomain) =>
+      value.endsWith(serviceDomain)
+    )
+
+    if (elsewhere) {
+      const name = hosts.get(elsewhere.slice(1)) ?? elsewhere.slice(1)
+      throw createFieldError(
+        'input',
+        value,
+        i18n.t('oauth.elsewhereAccount', { handle: value, host: name }),
+        { migrate: name }
+      )
     }
 
     if (handleDomains.some((domain) => value.endsWith(domain))) {

@@ -11,6 +11,7 @@ export type ScannedRoutes = {
     'home': { paramsTuple?: []; params?: {} }
     'account.create': { paramsTuple?: []; params?: {} }
     'auth.login': { paramsTuple?: []; params?: {} }
+    'auth.forget': { paramsTuple: [ParamValue]; params: {'did': ParamValue} }
     'account.show': { paramsTuple?: []; params?: {} }
     'account.disconnect': { paramsTuple: [ParamValue]; params: {'clientId': ParamValue} }
     'account.dismiss_welcome': { paramsTuple?: []; params?: {} }
@@ -91,6 +92,7 @@ export type ScannedRoutes = {
     'oauth2.token': { paramsTuple?: []; params?: {} }
   }
   DELETE: {
+    'auth.forget': { paramsTuple: [ParamValue]; params: {'did': ParamValue} }
     'account.disconnect': { paramsTuple: [ParamValue]; params: {'clientId': ParamValue} }
     'discover.unfavorite': { paramsTuple: [ParamValue]; params: {'rkey': ParamValue} }
   }

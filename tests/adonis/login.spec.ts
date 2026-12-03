@@ -19,8 +19,8 @@ test.group('logging in and out', function (group) {
     const account = await Account.findOrFail(did)
 
     response.assertHeader('location', '/dashboard')
-    // Resolved and checked with the PDS of the tests.
     assert.equal(account.handle, handle)
+    assert.deepEqual(response.cookie('last_accounts')?.value, [did])
   })
 
   test('should start logging in with a DID at its PDS', async function ({ assert, client }) {
@@ -45,7 +45,7 @@ test.group('logging in and out', function (group) {
     })
   })
 
-  test('should not start logging in with handles of other hosts', async function ({ client }) {
+  test('should offer migrating for handles of other hosts', async function ({ client }) {
     const response = await client
       .post('/oauth/login')
       .form({ input: 'b.npmx.social' })
@@ -54,7 +54,8 @@ test.group('logging in and out', function (group) {
       .redirects(0)
 
     response.assertFlashMessage('inputErrorsBag', {
-      input: [i18n.t('oauth.unsupportedAccount')],
+      input: [i18n.t('oauth.elsewhereAccount', { handle: 'b.npmx.social', host: 'npmx' })],
+      migrate: ['npmx'],
       old_input: ['b.npmx.social'],
     })
   })

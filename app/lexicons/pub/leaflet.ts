@@ -4,7 +4,7 @@
 
 export * as audience from './leaflet/audience.ts'
 export * as blocks from './leaflet/blocks.ts'
-export * as theme from './leaflet/theme.ts'
 export * as content from './leaflet/content.ts'
 export * as pages from './leaflet/pages.ts'
 export * as richtext from './leaflet/richtext.ts'
+export * as theme from './leaflet/theme.ts'

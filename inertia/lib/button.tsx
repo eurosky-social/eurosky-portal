@@ -55,9 +55,9 @@ export const styles = {
 export type ButtonType = 'button' | 'submit' | 'reset'
 
 type ButtonProps = (
-  | { color?: keyof typeof styles.colors; icon?: never; outline?: never; link?: never }
+  | { color?: keyof typeof styles.colors; icon?: never; outline?: false; link?: never }
   | { color?: never; icon: true; outline?: never; link?: never }
-  | { color?: never; icon?: never; outline: true; link?: never }
+  | { color?: never; icon?: never; outline: boolean; link?: never }
   | { color?: never; icon?: never; outline?: never; link: true }
 ) & { className?: string; children: React.ReactNode } & (
     | ({ href?: never; route?: never; as?: never; type?: ButtonType } & Omit<
