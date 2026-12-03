@@ -99,6 +99,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth_controller').default['login']>>>
     }
   }
+  'auth.forget': {
+    methods: ["DELETE"]
+    pattern: '/login/accounts/:did'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { did: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/auth_controller').default['forget']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/auth_controller').default['forget']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/auth_controller').default['forget']>>>
+    }
+  }
   'account.show': {
     methods: ["GET","HEAD"]
     pattern: '/account'

@@ -2,6 +2,7 @@ import { useCallback, useEffect } from 'react'
 import { Head, router as inertiaRouter } from '@inertiajs/react'
 import type { ActivityRow, GetRecordsResult } from '#services/activity_service'
 import type { LauncherApp } from '#services/atstore_service'
+import type { ProfileRecord } from '#services/profile_service'
 import { ActivityList } from '~/components/ActivityList'
 import { NoActivity } from '~/components/NoActivity'
 import { UserAvatar } from '~/components/UserAvatar'
@@ -35,7 +36,7 @@ export default function Dashboard({
   appsKind: 'featured' | 'yours'
   favorites: Array<string>
   launcherApps: Array<LauncherApp>
-  profile: Data.Profile | undefined
+  profile: ProfileRecord | undefined
   showWelcomeMessage: boolean
 }>) {
   const user = useAuth()
@@ -88,7 +89,7 @@ export default function Dashboard({
         <div className="flex flex-row justify-between">
           <div className="flex flex-row gap-6">
             <div className="size-14 md:size-20 md:self-center">
-              <UserAvatar avatar={profile?.avatar} />
+              <UserAvatar avatar={profile?.avatar} className="relative inline-block size-full" />
             </div>
             <div className="flex flex-col justify-center">
               <h2 className="text-lg/8 font-semibold text-neutral-950 sm:text-2xl/8 dark:text-white">

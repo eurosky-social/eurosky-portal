@@ -7,12 +7,15 @@ import { useT } from '~/lib/i18n'
 import Layout from '~/layouts/default'
 import type { ReactElement } from 'react'
 
-export default function Home({ sections }: InertiaProps<Data.Apps>) {
+export default function Home({
+  returning,
+  sections,
+}: InertiaProps<Data.Apps & { returning: boolean }>) {
   const { t } = useT()
 
   return (
     <>
-      <Hero />
+      <Hero returning={returning} />
       <Container className="pt-8 pb-16 py-4" id="apps">
         <h2 className="text-lg text-neutral-950 dark:text-white font-bold uppercase text-center">
           {t('home.heading')}

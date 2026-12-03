@@ -19,6 +19,7 @@ export interface ApiDefinition {
   }
   auth: {
     login: typeof routes['auth.login']
+    forget: typeof routes['auth.forget']
   }
   activity: {
     show: typeof routes['activity.show']

@@ -18,6 +18,7 @@ router
     router.get('/', [controllers.Home, 'show']).as('home')
     router.get('/create-account', [controllers.Account, 'create'])
     router.get('/login', [controllers.Auth, 'login'])
+    router.delete('/login/accounts/:did', [controllers.Auth, 'forget']).as('auth.forget')
   })
   .use(middleware.guest())
 

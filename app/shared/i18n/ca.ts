@@ -125,6 +125,8 @@ const ca = {
     'Serveis que poden afegir contingut al teu compte, com ara fotos i vídeos. Desconnecta un servei per aturar-ho.',
   'connections.title': 'Serveis connectats',
   'createAccount.haveAccount': 'Ja teniu un compte {orgName}? <signIn>Inicia la sessió</signIn>',
+  'createAccount.migrate': 'Sí, traslladeu-lo a {orgName}',
+  'createAccount.new': 'No, creeu un compte nou',
   'createAccount.pageTitle': 'Creeu un compte',
   'createAccount.subtitle': 'Abans de començar, reviseu i accepteu les nostres condicions.',
   'createAccount.title': 'Creeu el compte {orgName}.',
@@ -196,7 +198,7 @@ const ca = {
   'footer.transparency': 'Transparència',
   'hero.badge.joinFuture': 'Uniu-vos al futur del web',
   'hero.badge.nowOpen': 'Ara obert',
-  'hero.createAccount': 'Creeu el vostre compte →',
+  'hero.createAccount': 'Creeu el vostre compte',
   'hero.dataPromise': 'Les vostres dades són vostres. Mai no les vendrem.',
   'hero.subtitle': 'Un sol compte. Desenes d’aplicacions. Sense lligams.',
   'hero.title': '{orgName}: El vostre portal cap a l’Atmosphere.',
@@ -204,11 +206,14 @@ const ca = {
   'home.subheading': 'Sempre s’estan creant aplicacions noves',
   'legal.loadError': 'No s’ha pogut carregar la política de privadesa ni les condicions d’ús',
   'login.continue': 'Continua →',
+  'login.forgetAccount': 'Traieu {handle} d’aquesta llista',
   'login.forgotPassword': 'Heu oblidat la contrasenya? <link>Restabliu-la</link>',
   'login.handleLabel': 'El vostre nom d’usuari de l’Atmosphere',
   'login.noAccount': 'No teniu cap compte? <signUp>Creeu-ne un</signUp>',
+  'login.otherAccount': 'Utilitzeu un altre compte',
   'login.subtitle':
     'Introduïu el vostre nom d’usuari a continuació per a iniciar la sessió al compte',
+  'login.subtitleLast': 'Continueu amb un compte que ja heu fet servir o utilitzeu-ne un altre.',
   'login.title': 'Inicieu la sessió al compte {orgName}.',
   'markdown.error': 'No s’ha pogut mostrar aquest contingut.',
   'meta.description': 'El portal cap a l’Atmosphere',
@@ -216,6 +221,7 @@ const ca = {
   'migrationAlert.text':
     'Porteu el vostre nom d’usuari, les publicacions i els seguidors a {orgName} amb l’eina de migració. Un compte nou <link>no es podrà fusionar més endavant amb un d’existent</link>.',
   'migrationAlert.title': 'Ja teniu un compte de Bluesky?',
+  'migrationAlert.titleHost': 'Traslladeu el vostre compte de {host} a {orgName}',
   'mimeType.avif': 'Imatge AVIF',
   'mimeType.gif': 'Imatge GIF',
   'mimeType.jpeg': 'Imatge JPEG',
@@ -238,11 +244,12 @@ const ca = {
   'nav.sidebar': 'Barra lateral',
   'nav.signIn': 'Inicia la sessió',
   'nav.skipToContent': 'Vés al contingut',
-  'oauth.accountNotFound': 'No s’ha trobat el compte d’Atmosphere: {handle}',
-  'oauth.accountNotFoundWithFallback':
-    'No s’ha trobat el compte d’Atmosphere: {handle}. Torneu-ho a provar més tard o intenteu iniciar la sessió amb: {url}',
+  'oauth.accountNotFound':
+    'No s’ha trobat cap compte per a {handle}. Comproveu l’identificador i torneu-ho a provar.',
   'oauth.cancelledSignup': 'Heu cancel·lat la creació del compte',
   'oauth.deniedSignIn': 'Heu denegat l’intent d’inici de sessió',
+  'oauth.elsewhereAccount':
+    '{handle} és un compte de {host}. Actualment, {productTitle} només funciona amb comptes {orgName}.',
   'oauth.invalidAccount': 'Introduïu un compte d’Atmosphere vàlid',
   'oauth.loginFailed':
     'No s’ha pogut iniciar la sessió en aquest moment. Torneu-ho a provar més tard.',

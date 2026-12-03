@@ -127,6 +127,8 @@ const fr = {
     'Les services qui peuvent ajouter du contenu à votre compte, comme des photos et des vidéos. Déconnectez un service pour arrêter.',
   'connections.title': 'Services connectés',
   'createAccount.haveAccount': 'Vous avez déjà un compte {orgName}? <signIn>Se connecter</signIn>',
+  'createAccount.migrate': 'Oui, le transférer vers {orgName}',
+  'createAccount.new': 'Non, créer un nouveau compte',
   'createAccount.pageTitle': 'Créer un compte',
   'createAccount.subtitle': 'Avant de commencer, veuillez consulter et accepter nos conditions.',
   'createAccount.title': 'Créez votre compte {orgName}.',
@@ -197,7 +199,7 @@ const fr = {
   'footer.transparency': 'Transparence',
   'hero.badge.joinFuture': 'Rejoignez l’avenir du web',
   'hero.badge.nowOpen': 'Maintenant ouvert',
-  'hero.createAccount': 'Créez votre compte →',
+  'hero.createAccount': 'Créez votre compte',
   'hero.dataPromise': 'Vos données vous appartiennent. Nous ne les vendrons jamais.',
   'hero.subtitle': 'Un seul compte. Des dizaines d’applications. Aucune dépendance.',
   'hero.title': '{orgName} : votre portail vers l’Atmosphere.',
@@ -206,10 +208,13 @@ const fr = {
   'legal.loadError':
     'Impossible de charger la politique de confidentialité ou les conditions d’utilisation',
   'login.continue': 'Continuer →',
+  'login.forgetAccount': 'Retirer {handle} de cette liste',
   'login.forgotPassword': 'Mot de passe oublié? <link>Réinitialisez-le</link>',
   'login.handleLabel': 'Votre identifiant Atmosphere',
   'login.noAccount': 'Vous n’avez pas de compte? <signUp>Inscrivez-vous</signUp>',
+  'login.otherAccount': 'Utiliser un autre compte',
   'login.subtitle': 'Saisissez votre identifiant ci-dessous pour vous connecter à votre compte',
+  'login.subtitleLast': 'Continuez avec un compte déjà utilisé ou utilisez-en un autre.',
   'login.title': 'Connectez-vous à votre compte {orgName}.',
   'markdown.error': 'Ce contenu n’a pas pu être affiché.',
   'meta.description': 'Votre portail vers l’Atmosphere',
@@ -217,6 +222,7 @@ const fr = {
   'migrationAlert.text':
     'Transférez votre identifiant, vos publications et vos abonnés vers {orgName} avec l’outil de migration. Un nouveau compte <link>ne pourra pas être fusionné plus tard avec un compte existant</link>.',
   'migrationAlert.title': 'Vous avez déjà un compte Bluesky?',
+  'migrationAlert.titleHost': 'Transférez votre compte {host} vers {orgName}',
   'mimeType.avif': 'Image AVIF',
   'mimeType.gif': 'Image GIF',
   'mimeType.jpeg': 'Image JPEG',
@@ -239,11 +245,12 @@ const fr = {
   'nav.sidebar': 'Barre latérale',
   'nav.signIn': 'Se connecter',
   'nav.skipToContent': 'Aller au contenu',
-  'oauth.accountNotFound': 'Nous n’avons pas trouvé votre compte Atmosphere: {handle}',
-  'oauth.accountNotFoundWithFallback':
-    'Nous n’avons pas trouvé votre compte Atmosphere: {handle}, veuillez réessayer plus tard, ou essayez de vous connecter avec: {url}',
+  'oauth.accountNotFound':
+    'Nous n’avons trouvé aucun compte pour {handle}. Vérifiez votre identifiant et réessayez.',
   'oauth.cancelledSignup': 'Vous avez annulé la création de votre compte',
   'oauth.deniedSignIn': 'Vous avez refusé la tentative de connexion',
+  'oauth.elsewhereAccount':
+    '{handle} est un compte {host}. {productTitle} ne fonctionne actuellement qu’avec les comptes {orgName}.',
   'oauth.invalidAccount': 'Veuillez saisir un compte Atmosphere valide',
   'oauth.loginFailed':
     'Nous n’avons pas pu vous connecter pour le moment, veuillez réessayer plus tard.',

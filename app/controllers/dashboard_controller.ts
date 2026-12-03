@@ -1,10 +1,9 @@
 import type { HttpContext } from '@adonisjs/core/http'
-import cache from '@adonisjs/cache/services/main'
 import activityService from '#services/activity_service'
 import { type App, AtStoreService } from '#services/atstore_service'
 import { FavoriteService } from '#services/favorite_service'
+import { ProfileService } from '#services/profile_service'
 import AppSummaryTransformer from '#transformers/app_summary_transformer'
-import ProfileTransformer from '#transformers/profile_transformer'
 
 export default class DashboardController {
   async apps({ auth, inertia }: HttpContext) {
@@ -35,18 +34,7 @@ export default class DashboardController {
       limit: 3,
       userAgent,
     })
-    const profile = await cache.getOrSet({
-      key: `profile:${user.did}`,
-      ttl: '10m',
-      grace: '10m',
-      factory: async (ctx) => {
-        const userProfile = await user.fetchProfile({ signal: AbortSignal.timeout(1000) })
-        if (!userProfile) {
-          return ctx.skip()
-        }
-        return userProfile
-      },
-    })
+    const profile = await new ProfileService().getProfile(user.did)
 
     // Shows favorites; history is cleared when they change.
     inertia.encryptHistory()
@@ -59,7 +47,7 @@ export default class DashboardController {
       activities: activityResult.state === 'ready' ? activityResult.activities : [],
       launcherApps: await atstore.getLauncherApps(favorites),
       activityState: activityResult.state,
-      profile: profile ? ProfileTransformer.transform(profile) : undefined,
+      profile,
       showWelcomeMessage: !account.welcomeDismissed,
     })
   }
