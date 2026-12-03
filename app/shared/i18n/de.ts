@@ -251,6 +251,8 @@ const de = {
     '{handle} ist ein {host}-Konto. {productTitle} funktioniert derzeit nur mit {orgName}-Konten.',
   'oauth.invalidAccount': 'Bitte gib ein gültiges Atmosphere-Konto ein',
   'oauth.loginFailed': 'Wir konnten dich derzeit nicht anmelden, versuche es später erneut.',
+  'oauth.otherSession':
+    'Diese Anmeldung wurde in einem anderen Tab oder Browser gestartet. Bitte melde dich hier erneut an.',
   'oauth.signupError': 'Bei der Registrierung ist ein Fehler aufgetreten',
   'oauth.signupServerError':
     'Wir konnten dein Konto derzeit nicht erstellen, versuche es später erneut.',

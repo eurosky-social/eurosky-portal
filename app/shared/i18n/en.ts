@@ -241,6 +241,8 @@ const en = {
     '{handle} is a {host} account. {productTitle} currently only works with {orgName} accounts.',
   'oauth.invalidAccount': 'Please enter a valid Atmosphere account',
   'oauth.loginFailed': 'We couldn’t log you in at this time, please try again later.',
+  'oauth.otherSession':
+    'This sign-in was started in another tab or browser. Please sign in again here.',
   'oauth.signupError': 'An error occurred during signup',
   'oauth.signupServerError':
     'We couldn’t create your account at this time, please try again later.',

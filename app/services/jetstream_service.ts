@@ -234,6 +234,12 @@ export class JetstreamService {
       return
     }
 
+    if (!(await Account.find(did))) {
+      logger.info({ did }, 'jetstream: account forgotten elsewhere, no longer watching')
+      this.removeDid(did)
+      return
+    }
+
     // Create or update.
     const { cid, record } = commit
     // turn `$link`s and `$bytes` into CIDs and bytes.

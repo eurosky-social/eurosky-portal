@@ -430,9 +430,7 @@ export default class OAuthController {
       const { state, user } = await oauth.handleCallback()
       const { did } = user
 
-      if (!oauthState || oauthState !== state) {
-        throw new Error('OAuth state does not match this session')
-      }
+      if (!oauthState || oauthState !== state) throw new StateMismatchError()
 
       session.regenerate()
       await auth.use('web').logout()
@@ -575,6 +573,8 @@ export default class OAuthController {
             handle: initiatingHandle,
           },
         })
+      } else if (err instanceof StateMismatchError) {
+        logger.warn({ source }, 'oauth: state does not match this session')
       } else {
         // Handle OAuth failing
         logger.error(err, 'Unknown error completing OAuth callback')
@@ -588,7 +588,10 @@ export default class OAuthController {
         })
       }
 
-      flashSessionValue(session, 'errorMessage', { key: 'oauth.unknownCallbackError' })
+      flashSessionValue(session, 'errorMessage', {
+        key:
+          err instanceof StateMismatchError ? 'oauth.otherSession' : 'oauth.unknownCallbackError',
+      })
 
       AuthFlowCompleted.dispatch({
         ip,
@@ -600,6 +603,17 @@ export default class OAuthController {
       })
       return response.redirect().toRoute(source === 'signup' ? 'account.create' : 'auth.login')
     }
+  }
+}
+
+/**
+ * Error for a callback whose state is not the one in this session:
+ * signing in was started in another tab or browser.
+ */
+class StateMismatchError extends Error {
+  constructor() {
+    super('OAuth state does not match this session')
+    this.name = 'StateMismatchError'
   }
 }
 

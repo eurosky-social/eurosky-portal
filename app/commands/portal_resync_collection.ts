@@ -72,7 +72,8 @@ export default class PortalResyncCollection extends BaseCommand {
         result.all().map(async (account) => {
           const { did } = account
           try {
-            await activityService.backfillCollection(did, collection)
+            const synced = await activityService.backfillCollection(did, collection)
+            if (!synced) this.logger.info(`Skipped ${did}: repo deactivated, taken down, or gone`)
           } catch (error) {
             if (error instanceof PdsNotOursError) {
               await jetstreamService.forget(did)

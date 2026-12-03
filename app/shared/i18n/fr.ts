@@ -254,6 +254,8 @@ const fr = {
   'oauth.invalidAccount': 'Veuillez saisir un compte Atmosphere valide',
   'oauth.loginFailed':
     'Nous n’avons pas pu vous connecter pour le moment, veuillez réessayer plus tard.',
+  'oauth.otherSession':
+    'Cette connexion a été lancée dans un autre onglet ou navigateur. Veuillez vous reconnecter ici.',
   'oauth.signupError': 'Une erreur s’est produite lors de l’inscription',
   'oauth.signupServerError':
     'Nous n’avons pas pu créer votre compte pour le moment, veuillez réessayer plus tard.',

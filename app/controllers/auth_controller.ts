@@ -19,8 +19,7 @@ export default class AuthController {
     })
     const lastAccounts = await Promise.all(
       known.map(async (account) => {
-        const profile = await this.#profiles.getProfile(account.did)
-        return { ...account, avatar: profile?.avatar, displayName: profile?.displayName }
+        return { ...account, ...(await this.#profiles.getProfile(account.did)) }
       })
     )
 

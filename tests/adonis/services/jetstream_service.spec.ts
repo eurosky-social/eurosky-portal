@@ -111,6 +111,18 @@ test.group('services / jetstream', function (group) {
     assert.equal(await count(did), 0)
   })
 
+  test('should stop watching accounts forgotten elsewhere', async function ({ assert }) {
+    const { did } = await signIn()
+    await watch(did)
+    service.addDid(other)
+    await jetstream.waitForDids((dids) => dids.includes(other))
+    await Account.query().where('did', did).delete()
+    jetstream.send(commit(did, { cid, operation: 'create', record: post }))
+    await jetstream.waitForDids((dids) => !dids.includes(did))
+
+    assert.equal(await count(did), 0)
+  })
+
   test('should stop watching deactivated accounts, but keep them', async function ({ assert }) {
     const { did } = await signIn()
     await watch(did)
