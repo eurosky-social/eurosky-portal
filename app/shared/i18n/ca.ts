@@ -23,9 +23,9 @@ const ca = {
   'account.username.unconfirmedText':
     'No podem confirmar el vostre nom d’usuari. <link>Més informació</link>',
   'activity.article.by': 'De {contributors}',
-  'activity.article.published': 'Publicat: {date} a les {date, time, short}',
+  'activity.article.published': 'Publicat: {date}',
   'activity.article.tags': 'Etiquetes: {tags}',
-  'activity.article.updated': 'Actualitzat: {date} a les {date, time, short}',
+  'activity.article.updated': 'Actualitzat: {date}',
   'activity.book.finished': 'Lectura acabada',
   'activity.book.started': 'Lectura començada',
   'activity.count': '{count, plural, one {# activitat} other {# activitats}}',

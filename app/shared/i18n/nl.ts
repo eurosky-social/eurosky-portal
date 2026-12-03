@@ -22,9 +22,9 @@ const nl = {
   'account.username.unconfirmedText':
     'We kunnen je gebruikersnaam niet bevestigen. <link>Meer informatie</link>',
   'activity.article.by': 'Door {contributors}',
-  'activity.article.published': 'Gepubliceerd: {date} om {date, time, short}',
+  'activity.article.published': 'Gepubliceerd: {date}',
   'activity.article.tags': 'Tags: {tags}',
-  'activity.article.updated': 'Bijgewerkt: {date} om {date, time, short}',
+  'activity.article.updated': 'Bijgewerkt: {date}',
   'activity.book.finished': 'Uitgelezen',
   'activity.book.started': 'Begonnen met lezen',
   'activity.count': '{count, plural, one {# activiteit} other {# activiteiten}}',

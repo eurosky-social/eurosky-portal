@@ -23,9 +23,9 @@ const de = {
   'account.username.unconfirmedText':
     'Wir können deinen Benutzernamen nicht bestätigen. <link>Mehr erfahren</link>',
   'activity.article.by': 'Von {contributors}',
-  'activity.article.published': 'Veröffentlicht: {date} um {date, time, short}',
+  'activity.article.published': 'Veröffentlicht: {date}',
   'activity.article.tags': 'Schlagwörter: {tags}',
-  'activity.article.updated': 'Aktualisiert: {date} um {date, time, short}',
+  'activity.article.updated': 'Aktualisiert: {date}',
   'activity.book.finished': 'Zu Ende gelesen',
   'activity.book.started': 'Angefangen zu lesen',
   'activity.count': '{count, plural, one {# Aktivität} other {# Aktivitäten}}',
