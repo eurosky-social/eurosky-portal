@@ -3,6 +3,7 @@ import { Fragment, jsx, jsxs } from 'react/jsx-runtime'
 import type { SiteStandardDocumentDetail } from '#transformers/activity_transformer'
 import { BlobImage } from '~/components/BlobImage'
 import { MarkdownContent } from '~/components/MarkdownContent'
+import { LocalDate } from '~/lib/local-date'
 import { Text } from '~/lib/text'
 import { parseDate } from '~/utils/date'
 import { formatList } from '~/utils/list'
@@ -62,9 +63,15 @@ export function SiteStandardDocument({ activity }: { activity: SiteStandardDocum
         </Text>
       ) : undefined}
       {publishedAt ? (
-        <Text>{t('activity.article.published', { date: publishedAt })}</Text>
+        <Text>
+          {t('activity.article.published', { date: <LocalDate value={activity.publishedAt} /> })}
+        </Text>
       ) : undefined}
-      {updatedAt ? <Text>{t('activity.article.updated', { date: updatedAt })}</Text> : undefined}
+      {updatedAt ? (
+        <Text>
+          {t('activity.article.updated', { date: <LocalDate value={activity.updatedAt} /> })}
+        </Text>
+      ) : undefined}
     </>
   )
 }
