@@ -1,5 +1,11 @@
 # eurosky-portal
 
+## 1.9.3
+
+### Patch Changes
+
+- [#368](https://github.com/eurosky-social/eurosky-portal/pull/368) [`ddd87c9`](https://github.com/eurosky-social/eurosky-portal/commit/ddd87c90f6e3e01f794ba4ab7582a4d814ecf479) Thanks [@wooorm](https://github.com/wooorm)! - Remove some noise
+
 ## 1.9.2
 
 ### Patch Changes
