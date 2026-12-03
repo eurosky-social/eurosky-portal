@@ -1,5 +1,39 @@
 # eurosky-portal
 
+## 1.9.2
+
+### Patch Changes
+
+- [#357](https://github.com/eurosky-social/eurosky-portal/pull/357) [`d9a8778`](https://github.com/eurosky-social/eurosky-portal/commit/d9a877869a0f43a7f62704b0019aa966ab42a802) Thanks [@wooorm](https://github.com/wooorm)! - Add check, docs for `ATPROTO_OAUTH_JWT_PRIVATE_KEY`
+
+- [#350](https://github.com/eurosky-social/eurosky-portal/pull/350) [`2ab0c8b`](https://github.com/eurosky-social/eurosky-portal/commit/2ab0c8bcd9d27bc4d10f15cd0dda019bbd281084) Thanks [@wooorm](https://github.com/wooorm)! - Remove `ATPROTO_OAUTH_CLIENT_ID`
+
+- [#366](https://github.com/eurosky-social/eurosky-portal/pull/366) [`7ccc796`](https://github.com/eurosky-social/eurosky-portal/commit/7ccc796a54775b7f0f38d99a5b0ee2acf8a1a782) Thanks [@wooorm](https://github.com/wooorm)! - Fix article dates
+
+- [#364](https://github.com/eurosky-social/eurosky-portal/pull/364) [`22d064a`](https://github.com/eurosky-social/eurosky-portal/commit/22d064abe9ee8c0815c8fd062c2a255840e8a44f) Thanks [@wooorm](https://github.com/wooorm)! - Add better styles for smaller screens
+
+- [#359](https://github.com/eurosky-social/eurosky-portal/pull/359) [`d0406bb`](https://github.com/eurosky-social/eurosky-portal/commit/d0406bbdaca7ace78ca9a8c9243e2797a159bbc5) Thanks [@wooorm](https://github.com/wooorm)! - Add Bookhive books as reviews
+
+- [#355](https://github.com/eurosky-social/eurosky-portal/pull/355) [`25481c7`](https://github.com/eurosky-social/eurosky-portal/commit/25481c756dbf741581da05100b6f6ae1815c6dbb) Thanks [@wooorm](https://github.com/wooorm)! - Add more activities per user, page
+
+- [#360](https://github.com/eurosky-social/eurosky-portal/pull/360) [`b0661ce`](https://github.com/eurosky-social/eurosky-portal/commit/b0661cec3da7911183cf4292188f52d03a15a988) Thanks [@wooorm](https://github.com/wooorm)! - Add created events as posts
+
+- [#354](https://github.com/eurosky-social/eurosky-portal/pull/354) [`6412567`](https://github.com/eurosky-social/eurosky-portal/commit/64125671c73192aa63d9af61dbecda8aef962322) Thanks [@wooorm](https://github.com/wooorm)! - Fix db locks when other process writes
+
+- [#361](https://github.com/eurosky-social/eurosky-portal/pull/361) [`23f45e1`](https://github.com/eurosky-social/eurosky-portal/commit/23f45e17856cc8a44377c538d001b4792fe054f6) Thanks [@wooorm](https://github.com/wooorm)! - Add favorite apps as likes
+
+- [#363](https://github.com/eurosky-social/eurosky-portal/pull/363) [`57e8a2a`](https://github.com/eurosky-social/eurosky-portal/commit/57e8a2ac41d576d108dedfc772ed866cd9bf8e90) Thanks [@wooorm](https://github.com/wooorm)! - Fix backlinks, loaded pages being lost when going back
+
+- [#358](https://github.com/eurosky-social/eurosky-portal/pull/358) [`70d5216`](https://github.com/eurosky-social/eurosky-portal/commit/70d5216ee7acb17f195590be71a5a50a14a837de) Thanks [@wooorm](https://github.com/wooorm)! - Add better grouping and explanation to activities
+
+- [#356](https://github.com/eurosky-social/eurosky-portal/pull/356) [`ea78b7e`](https://github.com/eurosky-social/eurosky-portal/commit/ea78b7e99c6a0cb0850fd5b3a82c0b1f3e160635) Thanks [@wooorm](https://github.com/wooorm)! - Add tabs to activities
+
+- [#367](https://github.com/eurosky-social/eurosky-portal/pull/367) [`4ad1069`](https://github.com/eurosky-social/eurosky-portal/commit/4ad1069d58155e97a87e55350aef8f3cd7051da4) Thanks [@wooorm](https://github.com/wooorm)! - Add better sign in and up flows
+
+- [#351](https://github.com/eurosky-social/eurosky-portal/pull/351) [`dc4381f`](https://github.com/eurosky-social/eurosky-portal/commit/dc4381f8d4d287c77b1d6098af76997eb388f8d4) Thanks [@wooorm](https://github.com/wooorm)! - Add forgetting of accounts that move
+
+- [#362](https://github.com/eurosky-social/eurosky-portal/pull/362) [`c415190`](https://github.com/eurosky-social/eurosky-portal/commit/c415190716fc4989598a05082f5087c9f37d861f) Thanks [@wooorm](https://github.com/wooorm)! - Change activity items to a grid
+
 ## 1.9.1
 
 ### Patch Changes
