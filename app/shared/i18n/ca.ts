@@ -82,8 +82,6 @@ const ca = {
   'activity.type.post': 'Publicació',
   'activity.type.repost': 'Republicació',
   'activity.type.review': 'Ressenya',
-  'activity.underConstruction.text':
-    'És possible que hi falti part de la vostra activitat. Aviat ho millorarem.',
   'apps.addFavoriteNamed': 'Afegiu {name} a les aplicacions preferides',
   'apps.category.bookmark': 'Afegeix a marcadors',
   'apps.category.development': 'Desenvolupament',
@@ -112,7 +110,6 @@ const ca = {
   'apps.ratingValue': '{value} de 5',
   'apps.removeFavoriteNamed': 'Elimineu {name} de les aplicacions preferides',
   'apps.subheading': 'Exploreu les aplicacions destacades que funcionen amb el compte {orgName}.',
-  'beta.giveFeedback': 'Envia comentaris',
   'beta.warning': '{productTitle} està en beta. <feedback>Envia comentaris</feedback>.',
   'common.breadcrumb': 'Camí de navegació',
   'common.opensInNewTab': '(s’obre en una pestanya nova)',
@@ -183,10 +180,8 @@ const ca = {
   'files.showingCategory':
     'Es mostren {visible, number} de {total, plural, one {# fitxer} other {# fitxers}} a {category}.',
   'files.subtitle':
-    'Vegeu quantes dades fa servir el vostre compte i navegueu pels fitxers que les aplicacions emmagatzemen per a vós.',
+    'Vegeu quantes dades fa servir el vostre compte i navegueu pels fitxers que les aplicacions emmagatzemen per a vós. Encara no es mostra d’on prové cada fitxer.',
   'files.syncing': 'S’estan sincronitzant els vostres fitxers, això pot trigar una mica…',
-  'files.underConstruction.text':
-    'Els fitxers encara no mostren d’on provenen ni per què hi són. Aviat ho millorarem.',
   'footer.about': 'Quant a {orgName}',
   'footer.copyright': '© {year} {orgName}. Tots els drets reservats.',
   'footer.foundation':
@@ -307,7 +302,6 @@ const ca = {
   'sidebar.termsOfService': 'Condicions d’ús',
   'theme.setDark': 'Estableix el tema fosc',
   'theme.setLight': 'Estableix el tema clar',
-  'underConstruction.title': 'En construcció',
   'validator.shared.messages.accepted': 'El camp {field} s’ha d’acceptar.',
   'validator.shared.messages.at-handle':
     'Introduïu un compte d’Atmosphere vàlid, com ara nomdusuari{domain}',
