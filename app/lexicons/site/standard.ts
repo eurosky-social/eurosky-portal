@@ -3,3 +3,5 @@
  */
 
 export * as document from './standard/document.ts'
+export * as publication from './standard/publication.ts'
+export * as theme from './standard/theme.ts'

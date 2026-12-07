@@ -8,6 +8,23 @@
     "app.bsky.feed.post",
     "app.bsky.feed.repost",
     "app.bsky.graph.follow",
+    "blog.pckt.block.blockquote",
+    "blog.pckt.block.bulletList",
+    "blog.pckt.block.codeBlock",
+    "blog.pckt.block.heading",
+    "blog.pckt.block.horizontalRule",
+    "blog.pckt.block.image",
+    "blog.pckt.block.listItem",
+    "blog.pckt.block.orderedList",
+    "blog.pckt.block.table",
+    "blog.pckt.block.tableCell",
+    "blog.pckt.block.tableHeader",
+    "blog.pckt.block.tableRow",
+    "blog.pckt.block.taskItem",
+    "blog.pckt.block.taskList",
+    "blog.pckt.block.text",
+    "blog.pckt.content",
+    "blog.pckt.richtext.facet",
     "buzz.bookhive.book",
     "com.atproto.repo.describeRepo",
     "com.atproto.server.createAccount",
@@ -25,7 +42,8 @@
     "org.tangled.repo.declaration",
     "org.tangled.repo.manifest",
     "pub.leaflet.content",
-    "site.standard.document"
+    "site.standard.document",
+    "site.standard.publication"
   ],
   "resolutions": {
     "app.bsky.actor.defs": {
@@ -115,6 +133,74 @@
     "app.bsky.richtext.facet": {
       "uri": "at://did:plc:4v4y5r3lwsbtmsxhile2ljac/com.atproto.lexicon.schema/app.bsky.richtext.facet",
       "cid": "bafyreidg56eo7zynf6ihz4xb627vwoqf5idnevkmwp7sxc4tijg6xngbu4"
+    },
+    "blog.pckt.block.blockquote": {
+      "uri": "at://did:plc:revjuqmkvrw6fnkxppqtszpv/com.atproto.lexicon.schema/blog.pckt.block.blockquote",
+      "cid": "bafyreidfgpacqp7fzlzs3c5q6g7vhezym2wjhvwransp433myb3v5pdv6e"
+    },
+    "blog.pckt.block.bulletList": {
+      "uri": "at://did:plc:revjuqmkvrw6fnkxppqtszpv/com.atproto.lexicon.schema/blog.pckt.block.bulletList",
+      "cid": "bafyreihszcy5v74vyfcsychq6p4bsinxciklp2xitl6j4sk36d73rcl5uq"
+    },
+    "blog.pckt.block.codeBlock": {
+      "uri": "at://did:plc:revjuqmkvrw6fnkxppqtszpv/com.atproto.lexicon.schema/blog.pckt.block.codeBlock",
+      "cid": "bafyreigx4rghnpdakkpiasd5o7tp4etbw5oc2g3ugs3u4fbofd2fmehbeu"
+    },
+    "blog.pckt.block.heading": {
+      "uri": "at://did:plc:revjuqmkvrw6fnkxppqtszpv/com.atproto.lexicon.schema/blog.pckt.block.heading",
+      "cid": "bafyreibzx4t3serrsljr4j3e54x6vqmu3saltohyjnyddipnycecyvlwcu"
+    },
+    "blog.pckt.block.horizontalRule": {
+      "uri": "at://did:plc:revjuqmkvrw6fnkxppqtszpv/com.atproto.lexicon.schema/blog.pckt.block.horizontalRule",
+      "cid": "bafyreihe7umctauu5tdrh2eczqkxotkt4eyzpvtmxi6cgv2vr5vd7plxbm"
+    },
+    "blog.pckt.block.image": {
+      "uri": "at://did:plc:revjuqmkvrw6fnkxppqtszpv/com.atproto.lexicon.schema/blog.pckt.block.image",
+      "cid": "bafyreihc4mqdxtnvdyyovjx5a4fryek3j6hi27up6o63rob72pjff6upxu"
+    },
+    "blog.pckt.block.listItem": {
+      "uri": "at://did:plc:revjuqmkvrw6fnkxppqtszpv/com.atproto.lexicon.schema/blog.pckt.block.listItem",
+      "cid": "bafyreiagobfc4svghqxmotmbtnjpvrrehrtxrn6fjefgnfru3c6vuwcl4y"
+    },
+    "blog.pckt.block.orderedList": {
+      "uri": "at://did:plc:revjuqmkvrw6fnkxppqtszpv/com.atproto.lexicon.schema/blog.pckt.block.orderedList",
+      "cid": "bafyreieig4nrq2etj7pjudqfmwy6752j3ydos4vq2icttqmvro5ld5di2q"
+    },
+    "blog.pckt.block.table": {
+      "uri": "at://did:plc:revjuqmkvrw6fnkxppqtszpv/com.atproto.lexicon.schema/blog.pckt.block.table",
+      "cid": "bafyreic3pl6y2uycriw55tcedjovbxh6k2kdjc37qep4nmex7qnuphv44i"
+    },
+    "blog.pckt.block.tableCell": {
+      "uri": "at://did:plc:revjuqmkvrw6fnkxppqtszpv/com.atproto.lexicon.schema/blog.pckt.block.tableCell",
+      "cid": "bafyreifmkjqeo3cwpo5jsrniuahvondxng4vh5hllthumcyfouddbe3gt4"
+    },
+    "blog.pckt.block.tableHeader": {
+      "uri": "at://did:plc:revjuqmkvrw6fnkxppqtszpv/com.atproto.lexicon.schema/blog.pckt.block.tableHeader",
+      "cid": "bafyreigbkqro4by5xuy2odswslchuu5rpsnmlth6io2zblibjsltd5aqmy"
+    },
+    "blog.pckt.block.tableRow": {
+      "uri": "at://did:plc:revjuqmkvrw6fnkxppqtszpv/com.atproto.lexicon.schema/blog.pckt.block.tableRow",
+      "cid": "bafyreievolchjb7344dqo2mgs3b6fcu53ilhuonmq3vh3jrl643apbw4vm"
+    },
+    "blog.pckt.block.taskItem": {
+      "uri": "at://did:plc:revjuqmkvrw6fnkxppqtszpv/com.atproto.lexicon.schema/blog.pckt.block.taskItem",
+      "cid": "bafyreiepmwjownebaykw5ey7tn4chbcxv22adzqiff3z6uvploopwrzpaa"
+    },
+    "blog.pckt.block.taskList": {
+      "uri": "at://did:plc:revjuqmkvrw6fnkxppqtszpv/com.atproto.lexicon.schema/blog.pckt.block.taskList",
+      "cid": "bafyreih6mpp2dw3i6vmlva5fad3yjh6mu2g3rhvtalcjjwe4vyphnkeszi"
+    },
+    "blog.pckt.block.text": {
+      "uri": "at://did:plc:revjuqmkvrw6fnkxppqtszpv/com.atproto.lexicon.schema/blog.pckt.block.text",
+      "cid": "bafyreiawhfv754lgjoga745nskrwm73stcnpjtp3p5ftugyrct6sbh4bg4"
+    },
+    "blog.pckt.content": {
+      "uri": "at://did:plc:revjuqmkvrw6fnkxppqtszpv/com.atproto.lexicon.schema/blog.pckt.content",
+      "cid": "bafyreigqyysbyxgeyrgmgan4sge7n3xy55aqfyzuz55aivdutidptskavm"
+    },
+    "blog.pckt.richtext.facet": {
+      "uri": "at://did:plc:revjuqmkvrw6fnkxppqtszpv/com.atproto.lexicon.schema/blog.pckt.richtext.facet",
+      "cid": "bafyreifdzhhvmn5cyx7gxvx3zwaogz6y6odugc3bnyslpnu7sotic2nrlq"
     },
     "buzz.bookhive.book": {
       "uri": "at://did:plc:enu2j5xjlqsjaylv3du4myh4/com.atproto.lexicon.schema/buzz.bookhive.book",
@@ -363,6 +449,18 @@
     "site.standard.document": {
       "uri": "at://did:plc:re3ebnp5v7ffagz6rb6xfei4/com.atproto.lexicon.schema/site.standard.document",
       "cid": "bafyreifylc5lfr4vqfzrwdtqm4pnfg7cbra7z4acbgikylqandzefwdeaq"
+    },
+    "site.standard.publication": {
+      "uri": "at://did:plc:re3ebnp5v7ffagz6rb6xfei4/com.atproto.lexicon.schema/site.standard.publication",
+      "cid": "bafyreiapvnarfn3nl2wvg27hsylli5zqvou7a74p7od5mu4detprtejapy"
+    },
+    "site.standard.theme.basic": {
+      "uri": "at://did:plc:re3ebnp5v7ffagz6rb6xfei4/com.atproto.lexicon.schema/site.standard.theme.basic",
+      "cid": "bafyreiabm6f64zosv5jcdmwd3qvekjhoi7enevg53rxj734ney4sd6lmku"
+    },
+    "site.standard.theme.color": {
+      "uri": "at://did:plc:re3ebnp5v7ffagz6rb6xfei4/com.atproto.lexicon.schema/site.standard.theme.color",
+      "cid": "bafyreicps42z5maxdqwml7t3klsrrpk332jthyfgpeb4zjn3wlvp5vyjia"
     }
   }
 }

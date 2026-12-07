@@ -238,26 +238,6 @@ export const apps: ReadonlyArray<CatalogApp> = [
   {
     atUri: 'at://did:plc:btxrwcaeyodrap5mnjw2fvmz/fyi.atstore.listing.detail/3mkijfr6sts5l',
     category: 'apps.category.readWrite',
-    launcher: {
-      fromAtUri: (parts) => {
-        if ('tag' in parts) return
-        // Leaflet has user links, but we don’t return them.
-        // `https://leaflet.pub/p/${parts.authority}`
-        if (!parts.collection) return
-        if (parts.collection === 'site.standard.document' && parts.rkey)
-          return `https://leaflet.pub/p/${parts.authority}/${parts.rkey}`
-      },
-      toAtUri: (url) => {
-        if (url.hostname !== 'leaflet.pub') return
-        const match = /^\/p\/([^/]+)(?:\/([^/]+))?\/?$/.exec(url.pathname)
-        if (!match) return
-        const [, rawAuthority, rkey] = match
-        const authority = rawAuthority ? ifAtIdentifierString(rawAuthority) : undefined
-        if (!authority) return
-        if (rkey) return { authority, collection: 'site.standard.document', rkey }
-        return { authority }
-      },
-    },
   },
   // Margin
   {
@@ -397,7 +377,7 @@ export const apps: ReadonlyArray<CatalogApp> = [
     launcher: {
       fromAtUri: (parts) => {
         if ('tag' in parts) return
-        // Leaflet has user links, but we don’t return them.
+        // Standard Reader has user links, but we don’t return them.
         // `https://standard-reader.app/u/${parts.authority}`
         if (!parts.collection) return
         if (parts.collection === 'site.standard.document' && parts.rkey)

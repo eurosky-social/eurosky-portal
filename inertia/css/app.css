@@ -296,6 +296,69 @@ details:open summary > svg {
 
 .markdown-document mark {
   background-color: var(--color-yellow-200);
+  color: var(--color-neutral-950);
+}
+
+.markdown-document code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.125em 0.25em;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-neutral-100);
+
+  @variant dark {
+    background-color: var(--color-neutral-800);
+  }
+}
+
+.markdown-document pre {
+  margin: 0 0 calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 4);
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-neutral-100);
+
+  @variant dark {
+    background-color: var(--color-neutral-800);
+  }
+}
+
+.markdown-document pre code {
+  padding: 0;
+  background-color: transparent;
+}
+
+.markdown-document table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 calc(var(--spacing) * 4);
+  border-collapse: collapse;
+}
+
+.markdown-document th,
+.markdown-document td {
+  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 3);
+  border: 1px solid var(--color-neutral-300);
+  text-align: start;
+  vertical-align: top;
+
+  @variant dark {
+    border-color: var(--color-neutral-700);
+  }
+}
+
+.markdown-document th {
+  font-weight: 600;
+}
+
+.markdown-document :is(th, td) > p {
+  margin: 0;
+}
+
+.markdown-document .contains-task-list {
+  list-style: none;
+  margin-left: 0;
 }
 
 .faq a {

@@ -6,6 +6,7 @@ import { AtStoreService } from '#services/atstore_service'
 import { type BskyAppPost, type BskyAppProfile, BskyAppService } from '#services/bsky_app_service'
 import { EventService } from '#services/event_service'
 import { FavoriteService } from '#services/favorite_service'
+import { type DocumentSite, PublicationService } from '#services/publication_service'
 import { type TangledRepo, TangledService } from '#services/tangled_service'
 import {
   type ActivityDetail,
@@ -22,6 +23,7 @@ type Related = {
   profile?: BskyAppProfile | undefined
   quotedPost?: BskyAppPost | undefined
   repo?: TangledRepo | undefined
+  site?: DocumentSite | undefined
 }
 
 export default class ActivityController {
@@ -127,6 +129,10 @@ export default class ActivityController {
       case 'org.tangled.repo.declaration': {
         const repo = activity.repo ? await new TangledService().getRepo(activity.repo) : undefined
         return { repo }
+      }
+      case 'site.standard.document': {
+        const site = await new PublicationService().getDocumentSite(activity.site, activity.path)
+        return { site }
       }
       default:
         return {}
