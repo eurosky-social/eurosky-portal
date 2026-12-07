@@ -142,6 +142,82 @@ test('ActivityTransformer', function () {
     })
   })
 
+  test('should open starred repositories', function () {
+    const star = {
+      $type: 'org.tangled.feed.star',
+      createdAt,
+      subject: { $type: 'org.tangled.feed.star#repo', identity: 'did:web:g.com' },
+    } as const
+    const result = new ActivityTransformer(star, context).toObject()
+
+    assert.deepEqual(result, {
+      $type: 'org.tangled.feed.star',
+      createdAt: iso,
+      openUri: 'at://did:web:g.com/org.tangled.repo.manifest/self',
+      repo: 'did:web:g.com',
+    })
+  })
+
+  test('should open other starred records', function () {
+    const star = {
+      $type: 'org.tangled.feed.star',
+      createdAt,
+      subject: { $type: 'org.tangled.feed.star#record', record: subject },
+    } as const
+    const result = new ActivityTransformer(star, context).toObject()
+
+    assert.deepEqual(result, {
+      $type: 'org.tangled.feed.star',
+      createdAt: iso,
+      openUri: subject.uri,
+      repo: undefined,
+    })
+  })
+
+  test('should open followed people on Tangled, from the record key', function () {
+    const follow = { $type: 'org.tangled.graph.follow', createdAt } as const
+    const result = new ActivityTransformer(follow, {
+      ...context,
+      uri: 'at://did:web:a.com/org.tangled.graph.follow/did:web:g.com',
+    }).toObject()
+
+    assert.deepEqual(result, {
+      $type: 'org.tangled.graph.follow',
+      createdAt: iso,
+      openUri: 'at://did:web:g.com/org.tangled.actor.profile/self',
+      subject: 'did:web:g.com',
+    })
+  })
+
+  test('should open Tangled follows themselves w/o DID as record key', function () {
+    const follow = { $type: 'org.tangled.graph.follow', createdAt } as const
+    const result = new ActivityTransformer(follow, context).toObject()
+
+    assert.deepEqual(result, {
+      $type: 'org.tangled.graph.follow',
+      createdAt: iso,
+      openUri: context.uri,
+      subject: undefined,
+    })
+  })
+
+  test('should open created repositories', function () {
+    const declaration = {
+      $type: 'org.tangled.repo.declaration',
+      createdAt,
+      repo: 'did:web:g.com',
+    } as const
+    const result = new ActivityTransformer(declaration, context).toObject()
+
+    assert.deepEqual(result, {
+      $type: 'org.tangled.repo.declaration',
+      createdAt: iso,
+      openUri: 'at://did:web:g.com/org.tangled.repo.manifest/self',
+      repo: 'did:web:g.com',
+      slug: 'f',
+    })
+  })
+
   test('should open posts themselves, with what they reply to', function () {
     const post = {
       $type: 'app.bsky.feed.post',

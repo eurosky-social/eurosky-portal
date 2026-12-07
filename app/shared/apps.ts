@@ -432,6 +432,23 @@ export const apps: ReadonlyArray<CatalogApp> = [
   {
     atUri: 'at://did:plc:dvy6bdnofdfc4php4s5b457d/fyi.atstore.listing.detail/3mj66idq2fp2t',
     category: 'apps.category.development',
+    launcher: {
+      // Repositories have their own DIDs, which Tangled redirects to.
+      fromAtUri: (parts) => {
+        if ('tag' in parts) return
+        if (
+          parts.collection === 'org.tangled.actor.profile' ||
+          parts.collection === 'org.tangled.repo.manifest'
+        )
+          return `https://tangled.org/${parts.authority}`
+      },
+      toAtUri: (url) => {
+        if (url.hostname !== 'tangled.org') return
+        const repo = /^\/(did:[^/]+)\/?$/.exec(url.pathname)
+        const authority = repo ? ifAtIdentifierString(repo[1]) : undefined
+        if (authority) return { authority, collection: 'org.tangled.repo.manifest', rkey: 'self' }
+      },
+    },
     madeInEurope: true,
   },
   // Wisp

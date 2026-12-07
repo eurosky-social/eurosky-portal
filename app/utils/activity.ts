@@ -14,6 +14,9 @@ export type Activity =
   | lexicon.community.lexicon.calendar.event.Main
   | lexicon.community.lexicon.calendar.rsvp.Main
   | lexicon.fyi.atstore.listing.favorite.Main
+  | lexicon.org.tangled.feed.star.Main
+  | lexicon.org.tangled.graph.follow.Main
+  | lexicon.org.tangled.repo.declaration.Main
   | lexicon.site.standard.document.Main
 
 /**
@@ -64,6 +67,9 @@ export const supportedCollections = [
   'community.lexicon.calendar.event',
   'community.lexicon.calendar.rsvp',
   'fyi.atstore.listing.favorite',
+  'org.tangled.feed.star',
+  'org.tangled.graph.follow',
+  'org.tangled.repo.declaration',
   'site.standard.document',
 ] as const satisfies ReadonlyArray<NsidString>
 
@@ -118,6 +124,12 @@ export function toPreview(value: Activity): Preview {
       return { createdAt, status: value.status, text: undefined }
     case 'fyi.atstore.listing.favorite':
       return { createdAt, text: undefined }
+    case 'org.tangled.feed.star':
+      return { createdAt, text: undefined }
+    case 'org.tangled.graph.follow':
+      return { createdAt, text: undefined }
+    case 'org.tangled.repo.declaration':
+      return { createdAt, text: undefined }
     case 'site.standard.document':
       return { createdAt, text: value.title }
     default:
@@ -165,6 +177,12 @@ export function toCreatedAt(value: Activity): DateTime<true> | undefined {
         : undefined
     case 'fyi.atstore.listing.favorite':
       return toDate(value.createdAt)
+    case 'org.tangled.feed.star':
+      return toDate(value.createdAt)
+    case 'org.tangled.graph.follow':
+      return toDate(value.createdAt)
+    case 'org.tangled.repo.declaration':
+      return toDate(value.createdAt)
     case 'site.standard.document':
       return toDate(value.publishedAt)
     default:
@@ -200,6 +218,12 @@ export function toValue(collection: NsidString, value: unknown): Activity | unde
       return lexicon.community.lexicon.calendar.rsvp.$ifMatches(value)
     case 'fyi.atstore.listing.favorite':
       return lexicon.fyi.atstore.listing.favorite.$ifMatches(value)
+    case 'org.tangled.feed.star':
+      return lexicon.org.tangled.feed.star.$ifMatches(value)
+    case 'org.tangled.graph.follow':
+      return lexicon.org.tangled.graph.follow.$ifMatches(value)
+    case 'org.tangled.repo.declaration':
+      return lexicon.org.tangled.repo.declaration.$ifMatches(value)
     case 'site.standard.document':
       return lexicon.site.standard.document.$ifMatches(value)
     default:

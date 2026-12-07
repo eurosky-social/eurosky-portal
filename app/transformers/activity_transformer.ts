@@ -1,6 +1,6 @@
 import { BaseTransformer } from '@adonisjs/core/transformers'
-import type { AtUriString } from '@atproto/lex'
-import { ifAtUriString } from '@atproto/syntax'
+import { type AtUriString, type DidString, isDidString } from '@atproto/lex'
+import { AtUri, ifAtUriString } from '@atproto/syntax'
 import type { ElementContent, Root } from 'hast'
 import { truncate } from 'hast-util-truncate'
 import * as lexicon from '#lexicons/index'
@@ -57,6 +57,12 @@ export default class ActivityTransformer extends BaseTransformer<Activity> {
         return new CommunityLexiconCalendarRsvp(resource).toObject()
       case 'fyi.atstore.listing.favorite':
         return new FyiAtstoreListingFavorite(resource).toObject()
+      case 'org.tangled.feed.star':
+        return new OrgTangledFeedStar(resource).toObject()
+      case 'org.tangled.graph.follow':
+        return new OrgTangledGraphFollow(resource, this.#context).toObject()
+      case 'org.tangled.repo.declaration':
+        return new OrgTangledRepoDeclaration(resource, this.#context).toObject()
       case 'site.standard.document':
         return new SiteStandardDocument(resource, this.#context).toObject()
       default:
@@ -179,6 +185,62 @@ class FyiAtstoreListingFavorite extends BaseTransformer<lexicon.fyi.atstore.list
   }
 }
 
+class OrgTangledFeedStar extends BaseTransformer<lexicon.org.tangled.feed.star.Main> {
+  toObject() {
+    const { subject } = this.resource
+    // Repositories have their own DIDs; other things are records.
+    const isRepo = subject.$type === 'org.tangled.feed.star#repo'
+    return {
+      ...this.pick(this.resource, ['$type']),
+      createdAt: toCreatedAt(this.resource)?.toISO(),
+      openUri: isRepo
+        ? toTangledUri(subject.identity, 'org.tangled.repo.manifest')
+        : subject.record.uri,
+      repo: isRepo ? subject.identity : undefined,
+    }
+  }
+}
+
+class OrgTangledGraphFollow extends BaseTransformer<lexicon.org.tangled.graph.follow.Main> {
+  #context: RecordContext
+
+  constructor(resource: lexicon.org.tangled.graph.follow.Main, context: RecordContext) {
+    super(resource)
+    this.#context = context
+  }
+
+  toObject() {
+    // Who is followed is the record key.
+    const { rkey } = new AtUri(this.#context.uri)
+    const subject = isDidString(rkey) ? rkey : undefined
+    return {
+      ...this.pick(this.resource, ['$type']),
+      createdAt: toCreatedAt(this.resource)?.toISO(),
+      openUri: subject ? toTangledUri(subject, 'org.tangled.actor.profile') : this.#context.uri,
+      subject,
+    }
+  }
+}
+
+class OrgTangledRepoDeclaration extends BaseTransformer<lexicon.org.tangled.repo.declaration.Main> {
+  #context: RecordContext
+
+  constructor(resource: lexicon.org.tangled.repo.declaration.Main, context: RecordContext) {
+    super(resource)
+    this.#context = context
+  }
+
+  toObject() {
+    return {
+      ...this.pick(this.resource, ['$type', 'repo']),
+      createdAt: toCreatedAt(this.resource)?.toISO(),
+      openUri: toTangledUri(this.resource.repo, 'org.tangled.repo.manifest'),
+      // The record key is the lowercase name.
+      slug: new AtUri(this.#context.uri).rkey,
+    }
+  }
+}
+
 class SiteStandardDocument extends BaseTransformer<lexicon.site.standard.document.Main> {
   #context: RecordContext
 
@@ -218,4 +280,19 @@ class SiteStandardDocument extends BaseTransformer<lexicon.site.standard.documen
       openUri: this.#context.uri,
     }
   }
+}
+
+/**
+ * @param did
+ *   DID of a Tangled account or repository.
+ * @param collection
+ *   Collection of its main record.
+ * @returns
+ *   `at://` URI of that record, which Tangled opens.
+ */
+function toTangledUri(
+  did: DidString,
+  collection: 'org.tangled.actor.profile' | 'org.tangled.repo.manifest'
+): AtUriString {
+  return `at://${did}/${collection}/self`
 }
