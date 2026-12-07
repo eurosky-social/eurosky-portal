@@ -285,7 +285,9 @@ test('ActivityTransformer', function () {
       createdAt: iso,
       description: undefined,
       openUri: context.uri,
+      path: undefined,
       publishedAt: createdAt,
+      site: 'https://g.com',
       tags: undefined,
       textContent: undefined,
       title: 'h',
@@ -314,6 +316,30 @@ test('ActivityTransformer', function () {
         {
           // `4096`, minus `30` that `hast-util-truncate` strips looking for a break, plus `…`.
           children: [{ type: 'text', value: 'a'.repeat(4066) + '…' }],
+          properties: {},
+          tagName: 'p',
+          type: 'element',
+        },
+      ],
+      type: 'root',
+    })
+  })
+
+  test('should support pckt content', function () {
+    const value = lexicon.site.standard.document.$parse({
+      ...document,
+      content: {
+        $type: 'blog.pckt.content',
+        items: [{ $type: 'blog.pckt.block.text', plaintext: 'a' }],
+      },
+    })
+    const result = new ActivityTransformer(value, context).toObject()
+    const content = 'content' in result ? result.content : undefined
+
+    assert.deepEqual(content, {
+      children: [
+        {
+          children: [{ type: 'text', value: 'a' }],
           properties: {},
           tagName: 'p',
           type: 'element',

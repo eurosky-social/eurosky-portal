@@ -5,6 +5,7 @@ import type { LauncherApp } from '#services/atstore_service'
 import { collectionKinds } from '#shared/activity'
 import { apps } from '#shared/apps'
 import type { BskyAppPost, BskyAppProfile } from '#services/bsky_app_service'
+import type { DocumentSite } from '#services/publication_service'
 import type { TangledRepo } from '#services/tangled_service'
 import type { CalendarEvent as CalendarEventData } from '#utils/calendar_event'
 import type { ActivityDetail } from '#transformers/activity_transformer'
@@ -34,6 +35,7 @@ export default function ActivityDetailPage({
   profile,
   quotedPost,
   repo,
+  site,
 }: InertiaProps<{
   activity: ActivityDetail
   app?: Data.AppSummary | undefined
@@ -43,6 +45,7 @@ export default function ActivityDetailPage({
   profile?: BskyAppProfile | undefined
   quotedPost?: BskyAppPost | undefined
   repo?: TangledRepo | undefined
+  site?: DocumentSite | undefined
 }>) {
   const { tPlain, t } = useT()
   const { app: launcher } = useLauncher(activity.openUri)
@@ -149,7 +152,7 @@ export default function ActivityDetailPage({
     case 'site.standard.document':
       actions = <OpenWith uri={activity.openUri} />
       summary = t('activity.item.article')
-      subject = <SiteStandardDocument activity={activity} />
+      subject = <SiteStandardDocument activity={activity} site={site} />
       break
     default:
       throw new Error(`Unsupported activity type: ${$type}`)

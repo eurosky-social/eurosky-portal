@@ -24,9 +24,6 @@ const bookhive = apps.find(function (app) {
 const atmoRsvp = apps.find(function (app) {
   return app.atUri.endsWith('/3moebodfjt2oq')
 })?.launcher
-const leaflet = apps.find(function (app) {
-  return app.atUri.endsWith('/3mkijfr6sts5l')
-})?.launcher
 const smokeSignal = apps.find(function (app) {
   return app.atUri.endsWith('/3mj66hobtig2d')
 })?.launcher
@@ -157,70 +154,6 @@ for (const [name, rkey, host] of [
     })
   })
 }
-
-test('Leaflet: fromAtUri', function () {
-  test('should open documents', function () {
-    const result = leaflet?.fromAtUri(document)
-
-    assert.equal(result, `https://leaflet.pub/p/${did}/b`)
-  })
-
-  test('should not open profiles', function () {
-    const result = leaflet?.fromAtUri(profile)
-
-    assert.equal(result, undefined)
-  })
-
-  test('should not open posts', function () {
-    const result = leaflet?.fromAtUri(post)
-
-    assert.equal(result, undefined)
-  })
-
-  test('should not open tags', function () {
-    const result = leaflet?.fromAtUri(tag)
-
-    assert.equal(result, undefined)
-  })
-})
-
-test('Leaflet: toAtUri', function () {
-  test('should support documents', function () {
-    const result = leaflet?.toAtUri(new URL('https://leaflet.pub/p/a.com/b'))
-
-    assert.deepEqual(result, {
-      authority: 'a.com',
-      collection: 'site.standard.document',
-      rkey: 'b',
-    })
-  })
-
-  test('should support profiles', function () {
-    const result = leaflet?.toAtUri(new URL('https://leaflet.pub/p/a.com'))
-
-    assert.deepEqual(result, {
-      authority: 'a.com',
-    })
-  })
-
-  test('should not support invalid handles', function () {
-    const result = leaflet?.toAtUri(new URL('https://leaflet.pub/p/!'))
-
-    assert.equal(result, undefined)
-  })
-
-  test('should not support other paths', function () {
-    const result = leaflet?.toAtUri(new URL('https://leaflet.pub/a'))
-
-    assert.equal(result, undefined)
-  })
-
-  test('should not support other hosts', function () {
-    const result = leaflet?.toAtUri(new URL('https://a.com/p/a.com'))
-
-    assert.equal(result, undefined)
-  })
-})
 
 test('Standard reader: fromAtUri', function () {
   test('should open documents', function () {

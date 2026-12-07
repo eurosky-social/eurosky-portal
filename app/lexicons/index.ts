@@ -3,6 +3,7 @@
  */
 
 export * as app from './app.ts'
+export * as blog from './blog.ts'
 export * as buzz from './buzz.ts'
 export * as com from './com.ts'
 export * as community from './community.ts'

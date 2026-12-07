@@ -14,6 +14,7 @@ import { toEmbed } from '#utils/embed'
 import { htmlToHast } from '#utils/html'
 import { toHast as bskyRichtextToHast } from '#utils/bsky_richtext'
 import { toHast as leafletToHast } from '#utils/leaflet'
+import { toHast as pcktToHast } from '#utils/pckt'
 
 export type ActivityDetail = ReturnType<ActivityTransformer['toObject']>
 export type AppBskyFeedLikeDetail = ReturnType<AppBskyFeedLike['toObject']>
@@ -251,11 +252,14 @@ class SiteStandardDocument extends BaseTransformer<lexicon.site.standard.documen
 
   toObject() {
     const { content: rawContent } = this.resource
-    // Only leaflet supported for now.
-    let content: Jsonify<Root> | undefined =
-      rawContent && lexicon.pub.leaflet.content.main.isTypeOf(rawContent)
-        ? leafletToHast(rawContent, this.#context)
-        : undefined
+    // Leaflet and pckt supported for now; others use `textContent`.
+    let content: Jsonify<Root> | undefined
+    if (rawContent && lexicon.pub.leaflet.content.main.isTypeOf(rawContent)) {
+      content = leafletToHast(rawContent, this.#context)
+    } else {
+      const pckt = lexicon.blog.pckt.content.$ifMatches(rawContent)
+      if (pckt) content = pcktToHast(pckt, this.#context)
+    }
     // Don’t accidentally send giant trees.
     if (content) content = truncate(content, { ellipsis: '…', size: 4096 })
 
@@ -268,7 +272,9 @@ class SiteStandardDocument extends BaseTransformer<lexicon.site.standard.documen
         '$type',
         'contributors',
         'description',
+        'path',
         'publishedAt',
+        'site',
         'tags',
         'textContent',
         'title',
