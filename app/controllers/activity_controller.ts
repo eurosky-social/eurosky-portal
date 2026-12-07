@@ -6,6 +6,7 @@ import { AtStoreService } from '#services/atstore_service'
 import { type BskyAppPost, type BskyAppProfile, BskyAppService } from '#services/bsky_app_service'
 import { EventService } from '#services/event_service'
 import { FavoriteService } from '#services/favorite_service'
+import { type TangledRepo, TangledService } from '#services/tangled_service'
 import {
   type ActivityDetail,
   default as ActivityTransformer,
@@ -20,6 +21,7 @@ type Related = {
   post?: BskyAppPost | undefined
   profile?: BskyAppProfile | undefined
   quotedPost?: BskyAppPost | undefined
+  repo?: TangledRepo | undefined
 }
 
 export default class ActivityController {
@@ -106,8 +108,11 @@ export default class ActivityController {
         ])
         return { post, quotedPost }
       }
-      case 'app.bsky.graph.follow': {
-        const profile = await this.#bskyApp.getProfile(activity.subject)
+      case 'app.bsky.graph.follow':
+      case 'org.tangled.graph.follow': {
+        const profile = activity.subject
+          ? await this.#bskyApp.getProfile(activity.subject)
+          : undefined
         return { profile }
       }
       case 'fyi.atstore.listing.favorite': {
@@ -117,6 +122,11 @@ export default class ActivityController {
       case 'community.lexicon.calendar.rsvp': {
         const event = await this.#events.getEvent(activity.openUri)
         return { event }
+      }
+      case 'org.tangled.feed.star':
+      case 'org.tangled.repo.declaration': {
+        const repo = activity.repo ? await new TangledService().getRepo(activity.repo) : undefined
+        return { repo }
       }
       default:
         return {}

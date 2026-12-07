@@ -1,0 +1,35 @@
+{
+  "id": "org.tangled.feed.star",
+  "defs": {
+    "main": {
+      "key": "tid",
+      "type": "record",
+      "record": {
+        "type": "object",
+        "required": ["subject", "createdAt"],
+        "properties": {
+          "subject": {
+            "refs": ["#repo", "#record"],
+            "type": "union",
+            "closed": true
+          },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    },
+    "repo": {
+      "type": "object",
+      "required": ["identity"],
+      "properties": { "identity": { "type": "string", "format": "did" } }
+    },
+    "record": {
+      "type": "object",
+      "required": ["record"],
+      "properties": {
+        "record": { "ref": "com.atproto.repo.strongRef", "type": "ref" }
+      }
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}

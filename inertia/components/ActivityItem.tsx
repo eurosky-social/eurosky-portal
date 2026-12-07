@@ -105,6 +105,12 @@ function Summary({ activity }: { activity: ActivityRow }): ReactNode {
       return t(`activity.rsvp.${toRsvpStatus(status) ?? 'other'}`)
     case 'fyi.atstore.listing.favorite':
       return t('activity.item.favoriteApp')
+    case 'org.tangled.feed.star':
+      return t('activity.item.star')
+    case 'org.tangled.graph.follow':
+      return t('activity.item.follow')
+    case 'org.tangled.repo.declaration':
+      return t('activity.item.repository')
     case 'site.standard.document':
       return t('activity.item.article')
   }

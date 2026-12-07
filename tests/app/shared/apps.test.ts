@@ -33,6 +33,14 @@ const smokeSignal = apps.find(function (app) {
 const standardReader = apps.find(function (app) {
   return app.atUri.endsWith('/3mpjb3fty62nt')
 })?.launcher
+const tangled = apps.find(function (app) {
+  return app.atUri.endsWith('/3mj66idq2fp2t')
+})?.launcher
+const repo: AtUriParts = {
+  authority: 'did:plc:hz632ic6fwn2ttc5uwgrrfkz',
+  collection: 'org.tangled.repo.manifest',
+  rkey: 'self',
+}
 
 test('apps', function () {
   test('should be unique', function () {
@@ -387,6 +395,56 @@ test('Bookhive: toAtUri', function () {
 
   test('should not support other hosts', function () {
     const result = bookhive?.toAtUri(new URL('https://a.com/books/bk_b'))
+
+    assert.equal(result, undefined)
+  })
+})
+
+test('Tangled: fromAtUri', function () {
+  test('should open repositories', function () {
+    const result = tangled?.fromAtUri(repo)
+
+    assert.equal(result, 'https://tangled.org/did:plc:hz632ic6fwn2ttc5uwgrrfkz')
+  })
+
+  test('should open Tangled profiles', function () {
+    const result = tangled?.fromAtUri({
+      authority: did,
+      collection: 'org.tangled.actor.profile',
+      rkey: 'self',
+    })
+
+    assert.equal(result, `https://tangled.org/${did}`)
+  })
+
+  test('should not open other profiles', function () {
+    const result = tangled?.fromAtUri(profile)
+
+    assert.equal(result, undefined)
+  })
+
+  test('should not open tags', function () {
+    const result = tangled?.fromAtUri(tag)
+
+    assert.equal(result, undefined)
+  })
+})
+
+test('Tangled: toAtUri', function () {
+  test('should support repositories by DID', function () {
+    const result = tangled?.toAtUri(new URL('https://tangled.org/did:plc:hz632ic6fwn2ttc5uwgrrfkz'))
+
+    assert.deepEqual(result, repo)
+  })
+
+  test('should not support repositories by name', function () {
+    const result = tangled?.toAtUri(new URL('https://tangled.org/a.com/b'))
+
+    assert.equal(result, undefined)
+  })
+
+  test('should not support other hosts', function () {
+    const result = tangled?.toAtUri(new URL('https://a.com/did:plc:hz632ic6fwn2ttc5uwgrrfkz'))
 
     assert.equal(result, undefined)
   })

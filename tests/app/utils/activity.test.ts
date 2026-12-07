@@ -46,6 +46,20 @@ const favorite = lexicon.fyi.atstore.listing.favorite.$parse({
   createdAt,
   subject: 'at://did:web:a.com/fyi.atstore.listing.detail/b',
 })
+const star = lexicon.org.tangled.feed.star.$parse({
+  $type: 'org.tangled.feed.star',
+  createdAt,
+  subject: { $type: 'org.tangled.feed.star#repo', identity: 'did:web:a.com' },
+})
+const tangledFollow = lexicon.org.tangled.graph.follow.$parse({
+  $type: 'org.tangled.graph.follow',
+  createdAt,
+})
+const declaration = lexicon.org.tangled.repo.declaration.$parse({
+  $type: 'org.tangled.repo.declaration',
+  createdAt,
+  repo: 'did:web:a.com',
+})
 const rsvp = lexicon.community.lexicon.calendar.rsvp.$parse({
   $type: 'community.lexicon.calendar.rsvp',
   status: 'community.lexicon.calendar.rsvp#going',
@@ -136,6 +150,24 @@ test('toPreview', function () {
 
   test('should not have text for favorites', function () {
     const result = toPreview(favorite).text
+
+    assert.equal(result, undefined)
+  })
+
+  test('should not have text for stars', function () {
+    const result = toPreview(star).text
+
+    assert.equal(result, undefined)
+  })
+
+  test('should not have text for Tangled follows', function () {
+    const result = toPreview(tangledFollow).text
+
+    assert.equal(result, undefined)
+  })
+
+  test('should not have text for created repositories', function () {
+    const result = toPreview(declaration).text
 
     assert.equal(result, undefined)
   })

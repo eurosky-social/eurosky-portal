@@ -20,6 +20,10 @@
     "community.lexicon.calendar.rsvp",
     "fyi.atstore.directory.getListing",
     "fyi.atstore.listing.favorite",
+    "org.tangled.feed.star",
+    "org.tangled.graph.follow",
+    "org.tangled.repo.declaration",
+    "org.tangled.repo.manifest",
     "pub.leaflet.content",
     "site.standard.document"
   ],
@@ -191,6 +195,30 @@
     "fyi.atstore.listing.favorite": {
       "uri": "at://did:plc:dvy6bdnofdfc4php4s5b457d/com.atproto.lexicon.schema/fyi.atstore.listing.favorite",
       "cid": "bafyreichskcnzpjkpstcfab3tplxzhzqglyvjmpy3km6noaybn42hohnle"
+    },
+    "org.tangled.actor.defs": {
+      "uri": "at://did:plc:wshs7t2adsemcrrd4snkeqli/com.atproto.lexicon.schema/org.tangled.actor.defs",
+      "cid": "bafyreiegvpwthbs7iheqvbey2irbl2vdkwxxuyrpu2nykkh6iv7urjqd2i"
+    },
+    "org.tangled.feed.star": {
+      "uri": "at://did:plc:wshs7t2adsemcrrd4snkeqli/com.atproto.lexicon.schema/org.tangled.feed.star",
+      "cid": "bafyreif6f2rc2mae4ot44ztj7yzlyt23dii4t4agy4i3kgbthresgd4eh4"
+    },
+    "org.tangled.graph.follow": {
+      "uri": "at://did:plc:wshs7t2adsemcrrd4snkeqli/com.atproto.lexicon.schema/org.tangled.graph.follow",
+      "cid": "bafyreiehdzly7xqcch2yowm43oii6bonvwufzf3djj72vlvxgiul4hi63u"
+    },
+    "org.tangled.repo.declaration": {
+      "uri": "at://did:plc:wshs7t2adsemcrrd4snkeqli/com.atproto.lexicon.schema/org.tangled.repo.declaration",
+      "cid": "bafyreidrwhpxcsjoootmk63w525d5beqmjzi7r2ryl6d3x35mdvgthvfwy"
+    },
+    "org.tangled.repo.defs": {
+      "uri": "at://did:plc:wshs7t2adsemcrrd4snkeqli/com.atproto.lexicon.schema/org.tangled.repo.defs",
+      "cid": "bafyreicrvnpl5ra62b52y747e7fs324owqou77zyxrzxr762tgzvomd4ey"
+    },
+    "org.tangled.repo.manifest": {
+      "uri": "at://did:plc:wshs7t2adsemcrrd4snkeqli/com.atproto.lexicon.schema/org.tangled.repo.manifest",
+      "cid": "bafyreiher7qsx6tgzkij5fob4wrraiii42shtip4pgw7cwnkewcmcid7hi"
     },
     "pub.leaflet.audience": {
       "uri": "at://did:plc:btxrwcaeyodrap5mnjw2fvmz/com.atproto.lexicon.schema/pub.leaflet.audience",

@@ -38,6 +38,9 @@ export const collectionKinds = {
   'community.lexicon.calendar.event': 'post',
   'community.lexicon.calendar.rsvp': 'like',
   'fyi.atstore.listing.favorite': 'like',
+  'org.tangled.feed.star': 'like',
+  'org.tangled.graph.follow': 'follow',
+  'org.tangled.repo.declaration': 'post',
   'site.standard.document': 'post',
 } as const satisfies Record<SupportedCollection, ActivityKind>
 
@@ -53,6 +56,9 @@ export const collectionTargets = {
   'community.lexicon.calendar.event': 'community.lexicon.calendar.event',
   'community.lexicon.calendar.rsvp': 'community.lexicon.calendar.event',
   'fyi.atstore.listing.favorite': 'fyi.atstore.listing.detail',
+  'org.tangled.feed.star': 'org.tangled.repo.manifest',
+  'org.tangled.graph.follow': 'org.tangled.actor.profile',
+  'org.tangled.repo.declaration': 'org.tangled.repo.manifest',
   'site.standard.document': 'site.standard.document',
 } as const satisfies Record<SupportedCollection, string>
 

@@ -35,8 +35,10 @@ const fr = {
   'activity.detail.followed': 'Vous avez suivi <user>cette personne</user>',
   'activity.detail.likedPostBy': 'Vous avez aimé une publication de <user>cette personne</user>',
   'activity.detail.repliedTo': 'Vous avez répondu à <user>cette personne</user>',
+  'activity.detail.repository': 'Vous avez créé <strong>{name}</strong>',
   'activity.detail.repostedPostBy':
     'Vous avez republié une publication de <user>cette personne</user>',
+  'activity.detail.star': 'Vous avez ajouté une étoile à <strong>{name}</strong>',
   'activity.embed.notDisplayed': 'Impossible d’afficher cet élément intégré',
   'activity.embed.quoting': 'Cite <user>cette personne</user>',
   'activity.empty':
@@ -59,7 +61,9 @@ const fr = {
   'activity.item.like': 'Vous avez aimé une publication',
   'activity.item.post': 'Vous avez publié un message',
   'activity.item.reply': 'Vous avez répondu à quelqu’un',
+  'activity.item.repository': 'Vous avez créé un dépôt',
   'activity.item.repost': 'Vous avez republié une publication',
+  'activity.item.star': 'Vous avez ajouté une étoile à un dépôt',
   'activity.loadError': 'Impossible de charger l’activité.',
   'activity.loadMore': 'Charger plus',
   'activity.rsvp.going': 'Vous participez à un événement',
