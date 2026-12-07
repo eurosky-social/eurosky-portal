@@ -81,7 +81,6 @@ const de = {
   'activity.type.post': 'Beitrag',
   'activity.type.repost': 'Repost',
   'activity.type.review': 'Rezension',
-  'activity.underConstruction.text': 'Es können Aktivitäten fehlen. Wir verbessern das bald.',
   'apps.addFavoriteNamed': 'Füge {name} zu den Lieblings-Apps hinzu',
   'apps.category.bookmark': 'Lesezeichen',
   'apps.category.development': 'Entwicklung',
@@ -111,7 +110,6 @@ const de = {
   'apps.ratingValue': '{value} von 5',
   'apps.removeFavoriteNamed': 'Entferne {name} aus den Lieblings-Apps',
   'apps.subheading': 'Entdecke ausgewählte Apps, die mit deinem {orgName}-Konto funktionieren.',
-  'beta.giveFeedback': 'Feedback geben',
   'beta.warning': '{productTitle} ist in der Beta. <feedback>Feedback geben</feedback>.',
   'common.breadcrumb': 'Brotkrümelnavigation',
   'common.opensInNewTab': '(öffnet in einem neuen Tab)',
@@ -182,10 +180,8 @@ const de = {
   'files.showingCategory':
     '{visible, number} von {total, plural, one {# Datei} other {# Dateien}} in {category} werden angezeigt.',
   'files.subtitle':
-    'Sieh dir an, wie viele Daten dein Konto nutzt, und durchsuche die Dateien, die Apps für dich speichern.',
+    'Sieh dir an, wie viele Daten dein Konto nutzt, und durchsuche die Dateien, die Apps für dich speichern. Woher eine Datei stammt, siehst du noch nicht.',
   'files.syncing': 'Deine Dateien werden synchronisiert, das kann einen Moment dauern…',
-  'files.underConstruction.text':
-    'Dateien zeigen noch nicht, woher sie stammen oder warum sie da sind. Wir verbessern das bald.',
   'footer.about': 'Über {orgName}',
   'footer.copyright': '© {year} {orgName}. Alle Rechte vorbehalten.',
   'footer.foundation':
@@ -303,7 +299,6 @@ const de = {
   'sidebar.termsOfService': 'Nutzungsbedingungen',
   'theme.setDark': 'Dunkles Design aktivieren',
   'theme.setLight': 'Helles Design aktivieren',
-  'underConstruction.title': 'Im Aufbau',
   'validator.shared.messages.accepted': 'Das Feld {field} muss akzeptiert werden.',
   'validator.shared.messages.at-handle':
     'Bitte gib ein gültiges Atmosphere-Konto ein, zum Beispiel name{domain}',

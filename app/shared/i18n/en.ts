@@ -79,7 +79,6 @@ const en = {
   'activity.type.post': 'Post',
   'activity.type.repost': 'Repost',
   'activity.type.review': 'Review',
-  'activity.underConstruction.text': 'Some of your activity may be missing. We’ll improve it soon.',
   'apps.addFavoriteNamed': 'Add {name} to favorite apps',
   'apps.category.bookmark': 'Bookmark',
   'apps.category.development': 'Development',
@@ -106,7 +105,6 @@ const en = {
   'apps.ratingValue': '{value} out of 5',
   'apps.removeFavoriteNamed': 'Remove {name} from favorite apps',
   'apps.subheading': 'Browse featured apps that work with your {orgName} account.',
-  'beta.giveFeedback': 'Give feedback',
   'beta.warning': '{productTitle} is in beta. <feedback>Give feedback</feedback>.',
   'common.breadcrumb': 'Breadcrumb',
   'common.opensInNewTab': '(opens in a new tab)',
@@ -173,10 +171,8 @@ const en = {
   'files.showingCategory':
     'Showing {visible, number} of {total, plural, one {# file} other {# files}} in {category}.',
   'files.subtitle':
-    'See how much data your account is using and browse the files that apps store for you.',
+    'See how much data your account is using and browse the files that apps store for you. Where each file came from isn’t shown yet.',
   'files.syncing': 'Syncing your files, this may take a moment…',
-  'files.underConstruction.text':
-    'Files don’t show yet where they came from or why they’re there. We’ll improve it soon.',
   'footer.about': 'About {orgName}',
   'footer.copyright': '© {year} {orgName}. All rights reserved.',
   'footer.foundation':
@@ -289,7 +285,6 @@ const en = {
   'sidebar.termsOfService': 'Terms of service',
   'theme.setDark': 'Set theme to dark',
   'theme.setLight': 'Set theme to light',
-  'underConstruction.title': 'Under construction',
   'validator.shared.messages.accepted': 'The {field} field must be accepted.',
   'validator.shared.messages.at-handle':
     'Please enter a valid Atmosphere account, such as username{domain}',

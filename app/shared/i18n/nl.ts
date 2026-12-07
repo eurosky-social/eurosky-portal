@@ -80,8 +80,6 @@ const nl = {
   'activity.type.post': 'Bericht',
   'activity.type.repost': 'Repost',
   'activity.type.review': 'Recensie',
-  'activity.underConstruction.text':
-    'Sommige activiteiten kunnen ontbreken. We verbeteren dit binnenkort.',
   'apps.addFavoriteNamed': 'Voeg {name} toe aan favoriete apps',
   'apps.category.bookmark': 'Bladwijzers',
   'apps.category.development': 'Ontwikkeling',
@@ -109,7 +107,6 @@ const nl = {
   'apps.ratingValue': '{value} van 5',
   'apps.removeFavoriteNamed': 'Verwijder {name} uit favoriete apps',
   'apps.subheading': 'Bekijk de aanbevolen apps die werken met je {orgName} account.',
-  'beta.giveFeedback': 'Feedback geven',
   'beta.warning': '{productTitle} is in bèta. <feedback>Feedback geven</feedback>.',
   'common.breadcrumb': 'Kruimelpad',
   'common.opensInNewTab': '(opent in een nieuw tabblad)',
@@ -177,10 +174,8 @@ const nl = {
   'files.showingCategory':
     'Toont {visible, number} van {total, plural, one {# bestand} other {# bestanden}} in {category}.',
   'files.subtitle':
-    'Bekijk hoeveel data je account gebruikt en blader door de bestanden die apps voor je opslaan.',
+    'Bekijk hoeveel data je account gebruikt en blader door de bestanden die apps voor je opslaan. Waar een bestand vandaan komt, zie je nog niet.',
   'files.syncing': 'Je bestanden worden gesynchroniseerd, dit kan even duren…',
-  'files.underConstruction.text':
-    'Bestanden laten nog niet zien waar ze vandaan komen of waarom ze er staan. We verbeteren dit binnenkort.',
   'footer.about': 'Over {orgName}',
   'footer.copyright': '© {year} {orgName}. Alle rechten voorbehouden.',
   'footer.foundation':
@@ -296,7 +291,6 @@ const nl = {
   'sidebar.termsOfService': 'Gebruiksvoorwaarden',
   'theme.setDark': 'Stel thema in op donker',
   'theme.setLight': 'Stel thema in op licht',
-  'underConstruction.title': 'In ontwikkeling',
   'validator.shared.messages.accepted': 'Het veld {field} moet worden geaccepteerd.',
   'validator.shared.messages.at-handle':
     'Vul een geldig Atmosphere account in, bijvoorbeeld naam{domain}',

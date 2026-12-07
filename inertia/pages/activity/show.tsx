@@ -8,7 +8,6 @@ import { ActivityList } from '~/components/ActivityList'
 import { CountTabs } from '~/components/CountTabs'
 import { NoActivity } from '~/components/NoActivity'
 import { PageHeader } from '~/components/PageHeader'
-import { UnderConstruction } from '~/components/UnderConstruction'
 import { Button } from '~/lib/button'
 import { useT } from '~/lib/i18n'
 import { Text } from '~/lib/text'
@@ -32,8 +31,6 @@ export default function Activity(result: InertiaProps<GetRecordsResult>): ReactN
     <div className="flex flex-col gap-y-6">
       <Head title={tPlain('sidebar.activity')} />
       <PageHeader description={t('activity.description')} title={t('sidebar.activity')} />
-
-      <UnderConstruction>{t('activity.underConstruction.text')}</UnderConstruction>
 
       <Text aria-live="polite" className="text-center empty:hidden" role="status">
         {result.state === 'syncing' ? t('dashboard.activity.syncing') : undefined}

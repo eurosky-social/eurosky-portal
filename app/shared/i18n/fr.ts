@@ -83,8 +83,6 @@ const fr = {
   'activity.type.post': 'Publication',
   'activity.type.repost': 'Republication',
   'activity.type.review': 'Critique',
-  'activity.underConstruction.text':
-    'Certaines activités peuvent manquer. Nous l’améliorerons bientôt.',
   'apps.addFavoriteNamed': 'Ajouter {name} aux applications favorites',
   'apps.category.bookmark': 'Signets',
   'apps.category.development': 'Développement',
@@ -114,7 +112,6 @@ const fr = {
   'apps.ratingValue': '{value} sur 5',
   'apps.removeFavoriteNamed': 'Retirer {name} des applications favorites',
   'apps.subheading': 'Parcourez les applications phares compatibles avec votre compte {orgName}.',
-  'beta.giveFeedback': 'Donner votre avis',
   'beta.warning': '{productTitle} est en bêta. <feedback>Donnez votre avis</feedback>.',
   'common.breadcrumb': 'Fil d’Ariane',
   'common.opensInNewTab': '(s’ouvre dans un nouvel onglet)',
@@ -184,10 +181,8 @@ const fr = {
   'files.showingCategory':
     'Affichage de {visible, number} sur {total, plural, one {# fichier} other {# fichiers}} dans {category}.',
   'files.subtitle':
-    'Voyez combien de données votre compte utilise et parcourez les fichiers que les applications stockent pour vous.',
+    'Voyez combien de données votre compte utilise et parcourez les fichiers que les applications stockent pour vous. La provenance de chaque fichier n’est pas encore indiquée.',
   'files.syncing': 'Synchronisation de vos fichiers, cela peut prendre un moment…',
-  'files.underConstruction.text':
-    'Les fichiers n’indiquent pas encore leur provenance ni la raison de leur présence. Nous l’améliorerons bientôt.',
   'footer.about': 'À propos d’{orgName}',
   'footer.copyright': '© {year} {orgName}. Tous droits réservés.',
   'footer.foundation':
@@ -307,7 +302,6 @@ const fr = {
   'sidebar.termsOfService': 'Conditions d’utilisation',
   'theme.setDark': 'Passer au thème sombre',
   'theme.setLight': 'Passer au thème clair',
-  'underConstruction.title': 'En construction',
   'validator.shared.messages.accepted': 'Le champ {field} doit être accepté.',
   'validator.shared.messages.at-handle':
     'Veuillez saisir un compte Atmosphere valide, par exemple nom{domain}',

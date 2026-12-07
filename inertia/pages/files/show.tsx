@@ -10,7 +10,6 @@ import { type StorageCategory, type StorageTab, storageCategories } from '#share
 import { urlFor } from '~/client'
 import { CountTabs } from '~/components/CountTabs'
 import { PageHeader } from '~/components/PageHeader'
-import { UnderConstruction } from '~/components/UnderConstruction'
 import { Button } from '~/lib/button'
 import { Subheading } from '~/lib/heading'
 import { useT } from '~/lib/i18n'
@@ -66,7 +65,6 @@ export default function FilesPage(properties: InertiaProps<FilesPageProperties>)
       <Head title={tPlain('sidebar.files')} />
       <div className="space-y-6">
         <PageHeader description={t('files.subtitle')} title={t('sidebar.files')} />
-        <UnderConstruction>{t('files.underConstruction.text')}</UnderConstruction>
 
         {/* Where the list goes; always rendered, so changes are announced. */}
         <Text aria-live="polite" className="text-center empty:hidden" role="status">
