@@ -58,6 +58,9 @@ export default await Env.create(new URL('../../', import.meta.url), {
   OAUTH2_CLIENT_REDIRECT_URIS: commaSeparated(validateUrl),
   OAUTH2_CLIENT_SECRET: Env.schema.secret.optional(),
 
+  // AppView (default: `https://api.eurosky.network`).
+  APPVIEW_URL: Env.schema.string.optional({ format: 'url', protocol: true, tld: false }),
+
   // Jetstream (default: `wss://jetstream1.eurosky.network`).
   JETSTREAM_URL: webSocketUrl,
 

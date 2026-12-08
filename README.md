@@ -33,7 +33,7 @@ flowchart LR
     oldpds[(Previous PDS<br/>e.g. bsky.social)]
     plc[(PLC directory)]
     jet[Jetstream<br/>jetstream1.eurosky.network]
-    ext[Public services<br/>Bluesky AppView, atstore]
+    ext[Public services<br/>Eurosky AppView, atstore]
 
     user -->|sign up / sign in| portal
     portal -->|OAuth: register / authorize| pds
@@ -123,6 +123,7 @@ Configuration is read from environment variables and validated at start-up in [`
 | `HOST`, `PORT`                  | yes      | Address the server listens on (`.env.example` uses `127.0.0.1` and `4075`).                                                                                          |
 | `OAUTH_SERVICE`                 | yes      | URL of the PDS / OAuth authorization server accounts are created on and signed in to.                                                                                |
 | `MIGRATION_SERVICE`             | no       | URL of an EU-HAUL instance. When set, sign-up and sign-in pages offer migration for existing accounts.                                                               |
+| `APPVIEW_URL`                   | no       | AppView for posts and profiles (default `https://api.eurosky.network`).                                                                                              |
 | `JETSTREAM_URL`                 | no       | Jetstream to watch for activity (default `wss://jetstream1.eurosky.network`).                                                                                        |
 | `ALLOW_EXTERNAL_LOGINS`         | no       | When `true`, accounts hosted on any PDS may sign in. Defaults to `false` (only `OAUTH_SERVICE` accounts).                                                            |
 | `ATPROTO_HANDLE_DOMAIN`         | no       | Handle domain(s) of accounts on the PDS, comma-separated (for example `eurosky.social`). The first completes bare usernames, so people can type just their username. |
