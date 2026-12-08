@@ -155,7 +155,11 @@ const ca = {
   'dashboard.yourApps.viewAll': 'Vegeu totes les aplicacions preferides',
   'errors.E_TOO_MANY_REQUESTS': 'Massa intents, torna-ho a provar d’aquí a un minut.',
   'errors.E_UNAUTHORIZED_ACCESS': 'Inicieu la sessió per veure aquesta pàgina.',
+  'errors.notFound.description':
+    'Aquesta pàgina no existeix o s’ha mogut. <home>Aneu a la pàgina d’inici</home>.',
   'errors.notFound.title': 'No s’ha trobat la pàgina',
+  'errors.serverError.description':
+    'Torneu-ho a provar d’aquí a una estona. <home>Aneu a la pàgina d’inici</home>.',
   'errors.serverError.heading': 'S’ha produït un error',
   'errors.serverError.title': 'Error del servidor',
   'faq.title': 'Preguntes freqüents',

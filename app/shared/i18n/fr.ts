@@ -156,7 +156,11 @@ const fr = {
   'dashboard.yourApps.viewAll': 'Voir toutes les applications favorites',
   'errors.E_TOO_MANY_REQUESTS': 'Trop de tentatives, veuillez réessayer dans une minute.',
   'errors.E_UNAUTHORIZED_ACCESS': 'Connectez-vous pour voir cette page.',
+  'errors.notFound.description':
+    'Cette page n’existe pas ou a été déplacée. <home>Retourner à l’accueil</home>.',
   'errors.notFound.title': 'Page introuvable',
+  'errors.serverError.description':
+    'Veuillez réessayer dans un instant. <home>Retourner à l’accueil</home>.',
   'errors.serverError.heading': 'Une erreur s’est produite',
   'errors.serverError.title': 'Erreur serveur',
   'faq.title': 'Foire aux questions',

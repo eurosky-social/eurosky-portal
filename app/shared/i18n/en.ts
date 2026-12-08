@@ -148,7 +148,11 @@ const en = {
   'dashboard.yourApps.viewAll': 'View all favorite apps',
   'errors.E_TOO_MANY_REQUESTS': 'Too many attempts, please try again in a minute.',
   'errors.E_UNAUTHORIZED_ACCESS': 'Sign in to see this page.',
+  'errors.notFound.description':
+    'This page doesn’t exist or has moved. <home>Go to the home page</home>.',
   'errors.notFound.title': 'Page not found',
+  'errors.serverError.description':
+    'Please try again in a moment. <home>Go to the home page</home>.',
   'errors.serverError.heading': 'Something went wrong',
   'errors.serverError.title': 'Server error',
   'faq.title': 'Frequently asked questions',
