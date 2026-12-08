@@ -1,4 +1,4 @@
-import type { HttpContext } from '@adonisjs/core/http'
+import { type HttpContext, errors } from '@adonisjs/core/http'
 import { asAtUriString } from '@atproto/syntax'
 import { AtStoreService } from '#services/atstore_service'
 import {
@@ -29,14 +29,12 @@ export default class DiscoverController {
     })
   }
 
-  async app({ auth, inertia, request, response }: HttpContext) {
+  async app({ auth, inertia, request }: HttpContext) {
     const { params } = await request.validateUsing(appValidator)
     const atstore = new AtStoreService()
     const app = await atstore.getApp(params.rkey)
 
-    if (!app) {
-      return response.notFound()
-    }
+    if (!app) throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404)
 
     const favorites = auth.user ? await new FavoriteService().getFavorites(auth.user) : undefined
 
