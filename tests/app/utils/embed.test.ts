@@ -88,7 +88,7 @@ test('toEmbed', function () {
     })
     const result = toEmbed(embed, context)
 
-    assert.equal(result.type === 'external' ? result.url : 'x', undefined)
+    assert.equal(result?.type === 'external' ? result.url : 'x', undefined)
   })
 
   test('should support videos', function () {
@@ -155,5 +155,29 @@ test('toEmbed', function () {
     const result = toEmbed({ $type: 'a.b.c' }, context)
 
     assert.deepEqual(result, { type: 'unknown' })
+  })
+
+  test('should support records without PDS', function () {
+    const embed = lexicon.app.bsky.embed.record.$build({ record })
+    const result = toEmbed(embed, undefined)
+
+    assert.deepEqual(result, { media: undefined, type: 'record', uri: record.uri })
+  })
+
+  test('should support records with media without PDS, without media', function () {
+    const embed = lexicon.app.bsky.embed.recordWithMedia.$build({
+      media: lexicon.app.bsky.embed.images.$build({ images: [{ alt: 'a', image }] }),
+      record: lexicon.app.bsky.embed.record.$build({ record }),
+    })
+    const result = toEmbed(embed, undefined)
+
+    assert.deepEqual(result, { media: undefined, type: 'record', uri: record.uri })
+  })
+
+  test('should not support media without PDS', function () {
+    const embed = lexicon.app.bsky.embed.images.$build({ images: [{ alt: 'a', image }] })
+    const result = toEmbed(embed, undefined)
+
+    assert.equal(result, undefined)
   })
 })

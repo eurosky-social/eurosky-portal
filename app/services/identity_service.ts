@@ -1,6 +1,8 @@
+import { getPdsEndpoint } from '@atcute/identity'
 import {
   CompositeDidDocumentResolver,
   CompositeHandleResolver,
+  type DidDocumentResolver,
   type HandleResolver,
   LocalActorResolver,
   PlcDidDocumentResolver,
@@ -100,19 +102,50 @@ export default class IdentityService {
    *   When the DID or its PDS cannot be resolved.
    */
   async resolveDid(did: DidString): Promise<ResolvedActor> {
-    const { fetch } = this
     const resolver = new LocalActorResolver({
-      didDocumentResolver: new CompositeDidDocumentResolver({
-        methods: {
-          plc: new PlcDidDocumentResolver({ apiUrl: this.plcUrl, fetch }),
-          web: new WebDidDocumentResolver({ fetch }),
-        },
-      }),
+      didDocumentResolver: this.#didDocumentResolver(),
       handleResolver: this.handleResolver,
     })
 
     return resolver.resolve(did, {
       signal: AbortSignal.timeout(env.get('ATPROTO_RESOLVE_TIMEOUT', 5000)),
+    })
+  }
+
+  /**
+   * Resolve a DID to its PDS;
+   * faster than {@linkcode IdentityService.resolveDid},
+   * as it does not check the handle.
+   *
+   * @param did
+   *   DID.
+   * @returns
+   *   PDS.
+   * @throws
+   *   When the DID or its PDS cannot be resolved.
+   */
+  async resolvePds(did: DidString): Promise<string> {
+    const document = await this.#didDocumentResolver().resolve(did, {
+      signal: AbortSignal.timeout(env.get('ATPROTO_RESOLVE_TIMEOUT', 5000)),
+    })
+    const pds = getPdsEndpoint(document)
+    if (!pds) throw new Error(`Cannot find PDS of \`${did}\``)
+    return new URL(pds).href
+  }
+
+  /**
+   * Resolver for DID documents (`did:plc` and `did:web`).
+   *
+   * @returns
+   *   Resolver.
+   */
+  #didDocumentResolver(): DidDocumentResolver {
+    const { fetch } = this
+    return new CompositeDidDocumentResolver({
+      methods: {
+        plc: new PlcDidDocumentResolver({ apiUrl: this.plcUrl, fetch }),
+        web: new WebDidDocumentResolver({ fetch }),
+      },
     })
   }
 }

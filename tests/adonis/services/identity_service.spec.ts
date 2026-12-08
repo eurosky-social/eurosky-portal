@@ -25,6 +25,10 @@ test.group('services / identity', function () {
     assert.match(await rejection(identity.resolveDid('did:web:localhost%3A3000')), refused)
   })
 
+  test('should not resolve PDSes of DIDs on local hosts', async function ({ assert }) {
+    assert.match(await rejection(identity.resolvePds('did:web:localhost%3A3000')), refused)
+  })
+
   test('should only read from our PDS w/o external logins', async function ({ assert }) {
     const other = 'https://pds.other.example/'
 

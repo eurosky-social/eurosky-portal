@@ -82,11 +82,12 @@ export type Video = {
  * @param value
  *   Value.
  * @param context
- *   DID + PDS.
+ *   DID + PDS, if known;
+ *   without it there is no media, as that is on the PDS.
  * @returns
- *   Normalized embed.
+ *   Normalized embed, if any.
  */
-export function toEmbed(value: LexiconEmbed, context: Context): Embed {
+export function toEmbed(value: LexiconEmbed, context: Context | undefined): Embed | undefined {
   if (lexicon.app.bsky.embed.record.main.isTypeOf(value)) {
     return recordToEmbed(value)
   }
@@ -95,7 +96,7 @@ export function toEmbed(value: LexiconEmbed, context: Context): Embed {
     return recordWithMediaToEmbed(value, context)
   }
 
-  return mediaToEmbed(value, context)
+  return context ? mediaToEmbed(value, context) : undefined
 }
 
 function externalToEmbed(value: LexiconExternal, context: Context): External {
@@ -151,8 +152,11 @@ function recordToEmbed(value: LexiconRecord): EmbedRecord {
   return { media: undefined, type: 'record', uri: value.record.uri }
 }
 
-function recordWithMediaToEmbed(value: LexiconRecordWithMedia, context: Context): EmbedRecord {
-  const media = mediaToEmbed(value.media, context)
+function recordWithMediaToEmbed(
+  value: LexiconRecordWithMedia,
+  context: Context | undefined
+): EmbedRecord {
+  const media = context ? mediaToEmbed(value.media, context) : undefined
   return { media, type: 'record', uri: value.record.record.uri }
 }
 
