@@ -39,8 +39,12 @@ const de = {
   'activity.detail.repository': 'Du hast <strong>{name}</strong> erstellt',
   'activity.detail.repostedPostBy': 'Du hast einen Beitrag von <user>dieser Person</user> repostet',
   'activity.detail.star': 'Du hast <strong>{name}</strong> einen Stern gegeben',
+  'activity.embed.image': 'Bild',
   'activity.embed.notDisplayed': 'Dieses eingebettete Element konnte nicht angezeigt werden',
+  'activity.embed.openQuote': 'Zitierten Beitrag öffnen',
+  'activity.embed.quote': 'Zitat',
   'activity.embed.quoting': 'Zitiert <user>diese Person</user>',
+  'activity.embed.video': 'Video',
   'activity.empty':
     'Hier ist noch nichts. Poste etwas auf <mu>Mu</mu> oder <apps>finde andere Apps</apps>.',
   'activity.emptyKind': 'Davon gibt es noch nichts.',

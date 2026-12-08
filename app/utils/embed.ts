@@ -1,4 +1,5 @@
 import type { AtUriString, BlobRef } from '@atproto/lex'
+import { sanitizeUri } from 'micromark-util-sanitize-uri'
 import * as lexicon from '#lexicons/index'
 import { type BlobLocator, type Context, toBlobLocator } from '#utils/blob'
 
@@ -9,6 +10,9 @@ type LexiconMedia = LexiconRecordWithMedia['media']
 type LexiconImages = lexicon.app.bsky.embed.images.Main
 type LexiconRecord = lexicon.app.bsky.embed.record.Main
 type LexiconRecordWithMedia = lexicon.app.bsky.embed.recordWithMedia.Main
+type LexiconVideo = lexicon.app.bsky.embed.video.Main
+
+const allowedProtocols = /^https?$/i
 
 export type AspectRatio = {
   height: number
@@ -22,7 +26,18 @@ export type External = {
   thumbnail: BlobLocator | undefined
   title: string
   type: 'external'
-  uri: string
+  /**
+   * URL, if `http:` or `https:`.
+   */
+  url: string | undefined
+}
+
+/**
+ * Images in a sequence, to scroll through (such as a panorama).
+ */
+export type Gallery = {
+  images: Array<Image>
+  type: 'gallery'
 }
 
 export type Images = {
@@ -36,7 +51,7 @@ export type Image = {
   blob: BlobLocator
 }
 
-export type Media = External | Images | Unknown | Video
+export type Media = External | Gallery | Images | Unknown | Video
 
 export type EmbedRecord = {
   media: Media | undefined
@@ -49,6 +64,15 @@ export type Unknown = {
 }
 
 export type Video = {
+  alt: string | undefined
+  /**
+   * Whether it is an animation (presented as a GIF):
+   * looping, muted, playing by itself.
+   */
+  animated: boolean
+  aspectRatio: AspectRatio | undefined
+  blob: BlobLocator
+  captions: Array<{ blob: BlobLocator; lang: string }>
   type: 'video'
 }
 
@@ -80,11 +104,11 @@ function externalToEmbed(value: LexiconExternal, context: Context): External {
     thumbnail: value.external.thumb ? toBlobLocator(value.external.thumb, context) : undefined,
     title: value.external.title,
     type: 'external',
-    uri: value.external.uri,
+    url: sanitizeUri(value.external.uri, allowedProtocols) || undefined,
   }
 }
 
-function galleryToEmbed(value: LexiconGallery, context: Context): Images {
+function galleryToEmbed(value: LexiconGallery, context: Context): Gallery {
   const images: Array<Image> = []
 
   for (const item of value.items) {
@@ -93,7 +117,7 @@ function galleryToEmbed(value: LexiconGallery, context: Context): Images {
     }
   }
 
-  return { images, type: 'images' }
+  return { images, type: 'gallery' }
 }
 
 function imagesToEmbed(value: LexiconImages, context: Context): Images {
@@ -113,7 +137,7 @@ function mediaToEmbed(value: LexiconMedia, context: Context): Media {
   }
 
   if (lexicon.app.bsky.embed.video.main.isTypeOf(value)) {
-    return videoToEmbed()
+    return videoToEmbed(value, context)
   }
 
   if (lexicon.app.bsky.embed.gallery.main.isTypeOf(value)) {
@@ -147,6 +171,16 @@ function unknownToEmbed(): Unknown {
   return { type: 'unknown' }
 }
 
-function videoToEmbed(): Video {
-  return { type: 'video' }
+function videoToEmbed(value: LexiconVideo, context: Context): Video {
+  return {
+    alt: value.alt || undefined,
+    animated: value.presentation === 'gif',
+    aspectRatio: value.aspectRatio,
+    blob: toBlobLocator(value.video, context),
+    captions: (value.captions ?? []).map((d) => ({
+      blob: toBlobLocator(d.file, context),
+      lang: d.lang,
+    })),
+    type: 'video',
+  }
 }

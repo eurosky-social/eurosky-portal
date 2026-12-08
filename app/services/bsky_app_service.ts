@@ -83,7 +83,7 @@ export class BskyAppService {
     return cache.getOrSet({
       factory: (ctx) => this.#getPost(uri).then((r) => r ?? ctx.skip()),
       grace: '10m',
-      key: `bsky-app-post-v2:${uri}`,
+      key: `bsky-app-post-v3:${uri}`,
       ttl: '10m',
     })
   }

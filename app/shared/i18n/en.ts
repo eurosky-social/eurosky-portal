@@ -37,8 +37,12 @@ const en = {
   'activity.detail.repository': 'You created <strong>{name}</strong>',
   'activity.detail.repostedPostBy': 'You reposted a post by <user>them</user>',
   'activity.detail.star': 'You starred <strong>{name}</strong>',
+  'activity.embed.image': 'Image',
   'activity.embed.notDisplayed': 'Could not display this embed',
+  'activity.embed.openQuote': 'Open quoted post',
+  'activity.embed.quote': 'Quote',
   'activity.embed.quoting': 'Quoting <user>them</user>',
+  'activity.embed.video': 'Video',
   'activity.empty':
     'Nothing here yet. Make a post on <mu>Mu</mu>, or <apps>find other apps</apps>.',
   'activity.emptyKind': 'Nothing of this kind yet.',
