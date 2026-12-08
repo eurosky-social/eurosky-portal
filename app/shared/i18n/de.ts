@@ -155,7 +155,11 @@ const de = {
   'dashboard.yourApps.viewAll': 'Alle Lieblings-Apps ansehen',
   'errors.E_TOO_MANY_REQUESTS': 'Zu viele Versuche, bitte versuche es in einer Minute erneut.',
   'errors.E_UNAUTHORIZED_ACCESS': 'Melde dich an, um diese Seite zu sehen.',
+  'errors.notFound.description':
+    'Diese Seite gibt es nicht oder sie wurde verschoben. <home>Zur Startseite</home>.',
   'errors.notFound.title': 'Seite nicht gefunden',
+  'errors.serverError.description':
+    'Bitte versuche es gleich noch einmal. <home>Zur Startseite</home>.',
   'errors.serverError.heading': 'Etwas ist schiefgelaufen',
   'errors.serverError.title': 'Serverfehler',
   'faq.title': 'Häufig gestellte Fragen',

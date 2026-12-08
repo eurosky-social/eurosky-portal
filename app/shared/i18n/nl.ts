@@ -150,7 +150,10 @@ const nl = {
   'dashboard.yourApps.viewAll': 'Bekijk alle favoriete apps',
   'errors.E_TOO_MANY_REQUESTS': 'Te veel pogingen, probeer het over een minuut opnieuw.',
   'errors.E_UNAUTHORIZED_ACCESS': 'Log in om deze pagina te bekijken.',
+  'errors.notFound.description':
+    'Deze pagina bestaat niet of is verplaatst. <home>Ga naar de homepagina</home>.',
   'errors.notFound.title': 'Pagina niet gevonden',
+  'errors.serverError.description': 'Probeer het zo nog eens. <home>Ga naar de homepagina</home>.',
   'errors.serverError.heading': 'Er is iets misgegaan',
   'errors.serverError.title': 'Serverfout',
   'faq.title': 'Veelgestelde vragen',

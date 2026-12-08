@@ -51,7 +51,11 @@ export default function Layout(properties: Properties) {
       <FlashError />
       <PublicNavbar />
       <main className="mb-2" id={mainId} tabIndex={-1}>
-        {bleed ? children : <div className="mx-auto max-w-7xl p-6 lg:p-10">{children}</div>}
+        {bleed ? (
+          children
+        ) : (
+          <div className="mx-auto min-h-96 max-w-7xl p-6 lg:p-10">{children}</div>
+        )}
       </main>
       <Footer />
     </div>
