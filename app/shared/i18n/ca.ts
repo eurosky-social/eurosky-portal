@@ -88,6 +88,7 @@ const ca = {
   'activity.type.post': 'Publicació',
   'activity.type.repost': 'Republicació',
   'activity.type.review': 'Ressenya',
+  'activity.warning': 'Avís de contingut',
   'apps.addFavoriteNamed': 'Afegiu {name} a les aplicacions preferides',
   'apps.category.bookmark': 'Afegeix a marcadors',
   'apps.category.development': 'Desenvolupament',

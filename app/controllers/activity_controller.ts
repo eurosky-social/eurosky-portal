@@ -1,4 +1,5 @@
 import type { HttpContext } from '@adonisjs/core/http'
+import type { DidString } from '@atproto/lex'
 import logger from '@adonisjs/core/services/logger'
 import ActivityFeedViewed from '#events/activity_feed_viewed'
 import activityService from '#services/activity_service'
@@ -19,6 +20,7 @@ import { activityDetailValidator, activityQueryValidator } from '#validators/act
 type Related = {
   app?: ReturnType<AppSummaryTransformer['toObject']> | undefined
   event?: CalendarEvent | undefined
+  parentPost?: BskyAppPost | undefined
   post?: BskyAppPost | undefined
   profile?: BskyAppProfile | undefined
   quotedPost?: BskyAppPost | undefined
@@ -88,7 +90,7 @@ export default class ActivityController {
     const { pds, uri, value } = record
     const activity = new ActivityTransformer(value, { did, pds, uri }).toObject()
     const [related, favorites] = await Promise.all([
-      this.#fetchRelated(activity),
+      this.#fetchRelated(activity, did),
       new FavoriteService().getFavorites(user),
     ])
     const launcherApps = await new AtStoreService().getLauncherApps(favorites)
@@ -96,19 +98,24 @@ export default class ActivityController {
   }
 
   // Fetch what is interacted with.
-  async #fetchRelated(activity: ActivityDetail): Promise<Related> {
+  async #fetchRelated(activity: ActivityDetail, did: DidString): Promise<Related> {
     switch (activity.$type) {
       case 'app.bsky.feed.like':
       case 'app.bsky.feed.repost': {
         const post = await this.#bskyApp.getPost(activity.openUri)
-        return { post }
+        const [parentPost, quotedPost] = await Promise.all([
+          post?.replyUri ? this.#bskyApp.getPost(post.replyUri) : undefined,
+          post?.embed?.type === 'record' ? this.#bskyApp.getPost(post.embed.uri) : undefined,
+        ])
+        return { parentPost, post, quotedPost }
       }
       case 'app.bsky.feed.post': {
-        const [post, quotedPost] = await Promise.all([
+        const [parentPost, profile, quotedPost] = await Promise.all([
           activity.replyUri ? this.#bskyApp.getPost(activity.replyUri) : undefined,
+          activity.replyUri ? this.#bskyApp.getProfile(did) : undefined,
           activity.embed?.type === 'record' ? this.#bskyApp.getPost(activity.embed.uri) : undefined,
         ])
-        return { post, quotedPost }
+        return { parentPost, profile, quotedPost }
       }
       case 'app.bsky.graph.follow':
       case 'org.tangled.graph.follow': {

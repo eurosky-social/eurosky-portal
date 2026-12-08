@@ -89,6 +89,7 @@ const fr = {
   'activity.type.post': 'Publication',
   'activity.type.repost': 'Republication',
   'activity.type.review': 'Critique',
+  'activity.warning': 'Avertissement de contenu',
   'apps.addFavoriteNamed': 'Ajouter {name} aux applications favorites',
   'apps.category.bookmark': 'Signets',
   'apps.category.development': 'Développement',

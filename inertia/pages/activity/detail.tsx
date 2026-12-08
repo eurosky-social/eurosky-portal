@@ -13,9 +13,9 @@ import type { Data } from '@generated/data'
 import { kindIcons } from '~/components/ActivityItem'
 import { BookhiveBook } from '~/components/BookhiveBook'
 import { CalendarEvent } from '~/components/CalendarEvent'
-import { Embed } from '~/components/Embed'
+import { ContentWarning } from '~/components/ContentWarning'
 import { OpenWith } from '~/components/OpenWith'
-import { RichText } from '~/components/RichText'
+import { Person, Post, PostContent } from '~/components/Post'
 import { SiteStandardDocument } from '~/components/SiteStandardDocument'
 import { UserName } from '~/components/UserName'
 import { Avatar } from '~/lib/avatar'
@@ -31,6 +31,7 @@ export default function ActivityDetailPage({
   activity,
   app,
   event,
+  parentPost,
   post,
   profile,
   quotedPost,
@@ -41,6 +42,7 @@ export default function ActivityDetailPage({
   app?: Data.AppSummary | undefined
   event?: CalendarEventData | undefined
   launcherApps: Array<LauncherApp>
+  parentPost?: BskyAppPost | undefined
   post?: BskyAppPost | undefined
   profile?: BskyAppProfile | undefined
   quotedPost?: BskyAppPost | undefined
@@ -75,14 +77,7 @@ export default function ActivityDetailPage({
         }
       )
       subject = post ? (
-        <>
-          <Person user={post.author} />
-          {post.text ? (
-            <p className="text-base whitespace-pre-wrap text-neutral-900 dark:text-white">
-              {post.text}
-            </p>
-          ) : undefined}
-        </>
+        <Post parentPost={parentPost} post={post} quotedPost={quotedPost} />
       ) : undefined
       break
     }
@@ -91,15 +86,20 @@ export default function ActivityDetailPage({
       summary = activity.replyUri
         ? t('activity.detail.repliedTo', {
             user() {
-              return <UserName user={post?.author} />
+              return <UserName user={parentPost?.author} />
             },
           })
         : t('activity.item.post')
-      subject = (
-        <>
-          <RichText className="text-base text-neutral-900 dark:text-white" text={activity.text} />
-          {activity.embed ? <Embed embed={activity.embed} quotedPost={quotedPost} /> : undefined}
-        </>
+      subject = parentPost ? (
+        <Post
+          parentPost={parentPost}
+          post={{ ...activity, author: profile }}
+          quotedPost={quotedPost}
+        />
+      ) : (
+        <ContentWarning className="space-y-4" when={activity.warning}>
+          <PostContent post={activity} quotedPost={quotedPost} />
+        </ContentWarning>
       )
       break
     case 'app.bsky.graph.follow':
@@ -209,33 +209,6 @@ export default function ActivityDetailPage({
           {subject}
         </div>
       ) : undefined}
-    </div>
-  )
-}
-
-/**
- * Render someone.
- *
- * @param properties
- *   Properties.
- * @returns
- *   Element.
- */
-function Person({ user }: { user: BskyAppPost['author'] }): ReactNode {
-  return (
-    <div className="flex items-center gap-3">
-      <Avatar
-        className="size-10 shrink-0 bg-neutral-100 text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400"
-        src={user.avatar}
-      />
-      <div className="min-w-0">
-        <p className="text-sm text-neutral-900 dark:text-white">
-          <UserName user={user} />
-        </p>
-        {user.displayName ? (
-          <p className="truncate text-sm text-neutral-500 dark:text-neutral-400">@{user.handle}</p>
-        ) : undefined}
-      </div>
     </div>
   )
 }

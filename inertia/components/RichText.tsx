@@ -15,17 +15,22 @@ interface Properties {
   className: string
 
   /**
+   * Language, if known.
+   */
+  lang?: string | undefined
+
+  /**
    * Rich text.
    */
   text: AppBskyFeedPostDetail['text']
 }
 
 export function RichText(properties: Properties) {
-  const { className, text } = properties
+  const { className, lang, text } = properties
   const root: Root = { type: 'root', children: text }
 
   return (
-    <div className={clsx('whitespace-pre-wrap', className)}>
+    <div className={clsx('whitespace-pre-wrap', className)} lang={lang}>
       {toJsxRuntime(root, { Fragment, components, jsxs, jsx, passNode: true })}
     </div>
   )

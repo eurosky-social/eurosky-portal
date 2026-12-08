@@ -231,10 +231,26 @@ test('ActivityTransformer', function () {
       $type: 'app.bsky.feed.post',
       createdAt: iso,
       embed: undefined,
+      lang: undefined,
       openUri: context.uri,
       replyUri: subject.uri,
       text: [{ type: 'text', value: 'a' }],
+      warning: false,
     })
+  })
+
+  test('should pass the language and warning of posts', function () {
+    const post = lexicon.app.bsky.feed.post.$build({
+      createdAt,
+      labels: lexicon.com.atproto.label.defs.selfLabels.$build({ values: [{ val: 'porn' }] }),
+      langs: ['nl', 'en'],
+      text: 'a',
+    })
+    const result = new ActivityTransformer(post, context).toObject()
+
+    assert.ok(result.$type === 'app.bsky.feed.post')
+    assert.equal(result.lang, 'nl')
+    assert.equal(result.warning, true)
   })
 
   test('should open the subject of follows', function () {
