@@ -9,6 +9,7 @@ import { toHast as bskyRichtextToHast } from '#utils/bsky_richtext'
 import { type Embed, toEmbed } from '#utils/embed'
 import { toWarning } from '#utils/label'
 import { pdsClient } from '#utils/pds'
+import env from '#start/env'
 import { captureException } from '#utils/telemetry'
 
 export type BskyAppProfile = Pick<
@@ -49,10 +50,21 @@ export type BskyAppPost = {
 }
 
 /**
- * Read public and unauthenticated data from the public Bluesky API.
+ * Read public and unauthenticated data (`app.bsky.*`) from an AppView;
+ * by default the Eurosky AppView, which is in the EU.
  */
 export class BskyAppService {
-  private baseUrl = 'https://public.api.bsky.app'
+  private baseUrl = env.get('APPVIEW_URL', 'https://api.eurosky.network')
+
+  /**
+   * Labelers whose labels to get
+   */
+  private labelers: ReadonlyArray<l.DidString> = [
+    // Moderation service of Bluesky
+    'did:plc:ar7c4by46qjdydhdevvrndac',
+    // Moderation service of Eurosky (`ozone.eurosky.social`);
+    'did:plc:h5cmg4t64mj4pxmqaiaoam7c',
+  ]
 
   /**
    * Get a profile (`app.bsky.actor.getProfile`) with cache.
@@ -90,12 +102,13 @@ export class BskyAppService {
 
   async #getProfile(did: l.DidString): Promise<BskyAppProfile | undefined> {
     const result = await xrpcSafe(this.baseUrl, lexicon.app.bsky.actor.getProfile.main, {
+      labelers: this.labelers,
       params: { actor: did },
       signal: AbortSignal.timeout(1000),
     })
 
     if (!result.success) {
-      logger.error(result, 'Invalid response from Bluesky App')
+      logger.error(result, 'Invalid response from AppView')
       captureException(result, {
         extra: { did },
         tags: { component: 'bsky_app_service' },
@@ -111,6 +124,7 @@ export class BskyAppService {
     const { host } = new AtUri(uri)
     const [result, pds] = await Promise.all([
       xrpcSafe(this.baseUrl, lexicon.app.bsky.feed.getPosts.main, {
+        labelers: this.labelers,
         params: { uris: [uri] },
         signal: AbortSignal.timeout(1000),
       }),
@@ -126,7 +140,7 @@ export class BskyAppService {
     ])
 
     if (!result.success) {
-      logger.error(result, 'Invalid response from Bluesky App')
+      logger.error(result, 'Invalid response from AppView')
       captureException(result, {
         extra: { uri },
         tags: { component: 'bsky_app_service' },
