@@ -86,6 +86,7 @@ const nl = {
   'activity.type.post': 'Bericht',
   'activity.type.repost': 'Repost',
   'activity.type.review': 'Recensie',
+  'activity.warning': 'Inhoudswaarschuwing',
   'apps.addFavoriteNamed': 'Voeg {name} toe aan favoriete apps',
   'apps.category.bookmark': 'Bladwijzers',
   'apps.category.development': 'Ontwikkeling',

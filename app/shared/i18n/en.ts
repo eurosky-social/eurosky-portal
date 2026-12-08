@@ -85,6 +85,7 @@ const en = {
   'activity.type.post': 'Post',
   'activity.type.repost': 'Repost',
   'activity.type.review': 'Review',
+  'activity.warning': 'Content warning',
   'apps.addFavoriteNamed': 'Add {name} to favorite apps',
   'apps.category.bookmark': 'Bookmark',
   'apps.category.development': 'Development',

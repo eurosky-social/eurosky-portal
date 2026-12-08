@@ -87,6 +87,7 @@ const de = {
   'activity.type.post': 'Beitrag',
   'activity.type.repost': 'Repost',
   'activity.type.review': 'Rezension',
+  'activity.warning': 'Inhaltswarnung',
   'apps.addFavoriteNamed': 'Füge {name} zu den Lieblings-Apps hinzu',
   'apps.category.bookmark': 'Lesezeichen',
   'apps.category.development': 'Entwicklung',

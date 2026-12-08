@@ -12,6 +12,7 @@ import { type Context, toBlobLocator } from '#utils/blob'
 import { toCalendarEvent } from '#utils/calendar_event'
 import { toEmbed } from '#utils/embed'
 import { htmlToHast } from '#utils/html'
+import { toWarning } from '#utils/label'
 import { toHast as bskyRichtextToHast } from '#utils/bsky_richtext'
 import { toHast as leafletToHast } from '#utils/leaflet'
 import { toHast as pcktToHast } from '#utils/pckt'
@@ -104,9 +105,11 @@ class AppBskyFeedPost extends BaseTransformer<lexicon.app.bsky.feed.post.Main> {
       ...this.pick(this.resource, ['$type']),
       createdAt: toCreatedAt(this.resource)?.toISO(),
       embed,
+      lang: this.resource.langs?.at(0),
       openUri,
       replyUri,
       text,
+      warning: toWarning(this.resource.labels),
     }
   }
 }
