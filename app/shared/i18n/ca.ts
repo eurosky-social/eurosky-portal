@@ -40,8 +40,12 @@ const ca = {
   'activity.detail.repository': 'Heu creat <strong>{name}</strong>',
   'activity.detail.repostedPostBy': 'Heu republicat una publicació d’<user>aquest compte</user>',
   'activity.detail.star': 'Heu afegit una estrella a <strong>{name}</strong>',
+  'activity.embed.image': 'Imatge',
   'activity.embed.notDisplayed': 'No s’ha pogut mostrar aquest contingut inserit',
+  'activity.embed.openQuote': 'Obre la publicació citada',
+  'activity.embed.quote': 'Cita',
   'activity.embed.quoting': 'Citant <user>aquest compte</user>',
+  'activity.embed.video': 'Vídeo',
   'activity.empty':
     'Encara no hi ha res. Feu una publicació a <mu>Mu</mu> o <apps>trobeu altres aplicacions</apps>.',
   'activity.emptyKind': 'Encara no hi ha res d’aquest tipus.',

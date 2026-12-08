@@ -22,3 +22,16 @@ export function toBlobPdsUrl(blob: BlobLocator): string {
   url.searchParams.set('did', blob.did)
   return url.toString()
 }
+
+/**
+ * URL to the still of a video on the Bluesky video CDN;
+ * only there for videos that Bluesky processed.
+ *
+ * @param blob
+ *   Video.
+ * @returns
+ *   URL to image.
+ */
+export function toVideoThumbnailUrl(blob: BlobLocator): string {
+  return `https://video.bsky.app/watch/${encodeURIComponent(blob.did)}/${blob.cid}/thumbnail.jpg`
+}

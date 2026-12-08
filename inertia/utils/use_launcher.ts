@@ -2,7 +2,7 @@ import type { AtUriString } from '@atproto/syntax'
 import { usePage } from '@inertiajs/react'
 import { useSyncExternalStore } from 'react'
 import type { LauncherApp } from '#services/atstore_service'
-import { find, preferred, serverSnapshot, snapshot, subscribe } from '~/utils/apps'
+import { find, preferred, serverSnapshot, snapshot, subscribe, toUri } from '~/utils/apps'
 
 /**
  * Get the apps that open things, with their icons and whether they are a
@@ -33,4 +33,22 @@ export function useLauncher(uri: AtUriString) {
   const choice = preferred(choices, value, favorites)
   const app = launcherApps.find((d) => d.atUri === choice?.[0])
   return { app, choice, choices, value }
+}
+
+/**
+ * Get the URL to open a web URL in the preferred app,
+ * for URLs that apps open (such as `https://bsky.app/profile/…`).
+ *
+ * @param href
+ *   URL.
+ * @returns
+ *   URL in the preferred app, if any.
+ */
+export function useLaunchUrl(href: string | undefined): string | undefined {
+  const value = useSyncExternalStore(subscribe, snapshot, serverSnapshot)
+  const favorites = useLauncherApps()
+    .filter((app) => app.favorite)
+    .map((app) => app.atUri)
+  const atUri = href ? toUri(href) : undefined
+  return atUri ? preferred(find(atUri), value, favorites)?.[1] : undefined
 }

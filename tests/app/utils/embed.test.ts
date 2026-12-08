@@ -48,7 +48,7 @@ test('toEmbed', function () {
 
     assert.deepEqual(result, {
       images: [{ alt: 'a', aspectRatio: { height: 1, width: 2 }, blob: { cid, ...context } }],
-      type: 'images',
+      type: 'gallery',
     })
   })
 
@@ -63,7 +63,7 @@ test('toEmbed', function () {
       thumbnail: { cid, ...context },
       title: 'b',
       type: 'external',
-      uri: 'https://c.com',
+      url: 'https://c.com',
     })
   })
 
@@ -78,15 +78,52 @@ test('toEmbed', function () {
       thumbnail: undefined,
       title: 'b',
       type: 'external',
-      uri: 'https://c.com',
+      url: 'https://c.com',
     })
+  })
+
+  test('should not link externals that are not `http:` or `https:`', function () {
+    const embed = lexicon.app.bsky.embed.external.$build({
+      external: { description: 'a', title: 'b', uri: 'javascript:alert(1)' },
+    })
+    const result = toEmbed(embed, context)
+
+    assert.equal(result.type === 'external' ? result.url : 'x', undefined)
   })
 
   test('should support videos', function () {
     const embed = lexicon.app.bsky.embed.video.$build({ video })
     const result = toEmbed(embed, context)
 
-    assert.deepEqual(result, { type: 'video' })
+    assert.deepEqual(result, {
+      alt: undefined,
+      animated: false,
+      aspectRatio: undefined,
+      blob: { cid, ...context },
+      captions: [],
+      type: 'video',
+    })
+  })
+
+  test('should support videos with alt, aspect ratio, captions, as animation', function () {
+    const captions: BlobRef = { $type: 'blob', mimeType: 'text/vtt', ref: parseCid(cid), size: 1 }
+    const embed = lexicon.app.bsky.embed.video.$build({
+      alt: 'a',
+      aspectRatio: { height: 1, width: 2 },
+      captions: [{ file: captions, lang: 'nl' }],
+      presentation: 'gif',
+      video,
+    })
+    const result = toEmbed(embed, context)
+
+    assert.deepEqual(result, {
+      alt: 'a',
+      animated: true,
+      aspectRatio: { height: 1, width: 2 },
+      blob: { cid, ...context },
+      captions: [{ blob: { cid, ...context }, lang: 'nl' }],
+      type: 'video',
+    })
   })
 
   test('should support records', function () {

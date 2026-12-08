@@ -12,7 +12,7 @@ interface BlobImageProperties extends Omit<
   blob: BlobLocator
 }
 
-export function BlobImage({ alt, blob, className, ...rest }: BlobImageProperties) {
+export function BlobImage({ alt, blob, className, style, ...rest }: BlobImageProperties) {
   const cdnUrl = toBlobCdnUrl(blob)
   const [src, setSrc] = useState(cdnUrl)
   const { imageLoadState, onLoad, onError } = useImageLoadState(src)
@@ -27,6 +27,7 @@ export function BlobImage({ alt, blob, className, ...rest }: BlobImageProperties
           'flex items-center justify-center bg-neutral-100 dark:bg-neutral-800'
         )}
         role={alt ? 'img' : undefined}
+        style={style}
       >
         <PhotoIcon className="size-1/4 text-neutral-400 dark:text-neutral-600" />
       </div>
@@ -53,6 +54,7 @@ export function BlobImage({ alt, blob, className, ...rest }: BlobImageProperties
       }}
       onLoad={onLoad}
       src={src}
+      style={style}
     />
   )
 }

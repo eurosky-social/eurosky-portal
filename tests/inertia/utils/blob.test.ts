@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { toBlobCdnUrl, toBlobPdsUrl } from '../../../inertia/utils/blob.ts'
+import { toBlobCdnUrl, toBlobPdsUrl, toVideoThumbnailUrl } from '../../../inertia/utils/blob.ts'
 
 const blob = { cid: 'a', did: 'did:web:b.com', pds: 'https://c.com' } as const
 
@@ -17,5 +17,13 @@ test('toBlobPdsUrl', function () {
     const result = toBlobPdsUrl(blob)
 
     assert.equal(result, 'https://c.com/xrpc/com.atproto.sync.getBlob?cid=a&did=did%3Aweb%3Ab.com')
+  })
+})
+
+test('toVideoThumbnailUrl', function () {
+  test('should use the Bluesky video CDN', function () {
+    const result = toVideoThumbnailUrl(blob)
+
+    assert.equal(result, 'https://video.bsky.app/watch/did%3Aweb%3Ab.com/a/thumbnail.jpg')
   })
 })

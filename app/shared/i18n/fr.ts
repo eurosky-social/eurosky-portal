@@ -41,8 +41,12 @@ const fr = {
   'activity.detail.repostedPostBy':
     'Vous avez republié une publication de <user>cette personne</user>',
   'activity.detail.star': 'Vous avez ajouté une étoile à <strong>{name}</strong>',
+  'activity.embed.image': 'Image',
   'activity.embed.notDisplayed': 'Impossible d’afficher cet élément intégré',
+  'activity.embed.openQuote': 'Ouvrir la publication citée',
+  'activity.embed.quote': 'Citation',
   'activity.embed.quoting': 'Cite <user>cette personne</user>',
+  'activity.embed.video': 'Vidéo',
   'activity.empty':
     'Rien ici pour l’instant. Publiez sur <mu>Mu</mu>, ou <apps>trouvez d’autres applications</apps>.',
   'activity.emptyKind': 'Rien de ce type pour l’instant.',

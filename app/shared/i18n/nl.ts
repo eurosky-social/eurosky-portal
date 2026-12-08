@@ -38,8 +38,12 @@ const nl = {
   'activity.detail.repository': 'Je hebt <strong>{name}</strong> gemaakt',
   'activity.detail.repostedPostBy': 'Je hebt een bericht van <user>hen</user> gerepost',
   'activity.detail.star': 'Je gaf <strong>{name}</strong> een ster',
+  'activity.embed.image': 'Afbeelding',
   'activity.embed.notDisplayed': 'Kon deze embed niet weergeven',
+  'activity.embed.openQuote': 'Geciteerd bericht openen',
+  'activity.embed.quote': 'Citaat',
   'activity.embed.quoting': 'Citeert <user>hen</user>',
+  'activity.embed.video': 'Video',
   'activity.empty':
     'Nog niets hier. Plaats een bericht op <mu>Mu</mu>, of <apps>vind andere apps</apps>.',
   'activity.emptyKind': 'Hier is nog niets van.',
