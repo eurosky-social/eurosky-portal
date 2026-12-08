@@ -1,4 +1,4 @@
-import type { HttpContext } from '@adonisjs/core/http'
+import { type HttpContext, errors } from '@adonisjs/core/http'
 import type { DidString } from '@atproto/lex'
 import logger from '@adonisjs/core/services/logger'
 import ActivityFeedViewed from '#events/activity_feed_viewed'
@@ -77,16 +77,16 @@ export default class ActivityController {
     return inertia.render('activity/show', props)
   }
 
-  async detail({ auth, inertia, request, response }: HttpContext) {
+  async detail({ auth, inertia, request }: HttpContext) {
     const user = auth.getUserOrFail()
     const { did } = user
 
     const validated = await request.validateUsing(activityDetailValidator).catch(() => undefined)
-    if (!validated) return response.notFound()
+    if (!validated) throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404)
     const { collection, rkey } = validated.params
 
     const record = await activityService.getRecord(did, collection, rkey)
-    if (!record) return response.notFound()
+    if (!record) throw errors.E_HTTP_EXCEPTION.invoke('Not found', 404)
     const { pds, uri, value } = record
     const activity = new ActivityTransformer(value, { did, pds, uri }).toObject()
     const [related, favorites] = await Promise.all([
