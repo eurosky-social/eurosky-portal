@@ -60,11 +60,11 @@ export async function pdsClient(
   options?: Options | undefined
 ): Promise<{ client: Client; pds: string }> {
   const identity = await app.container.make(IdentityService)
-  if (options?.fresh) await cache.delete({ key: `pds-resolve:${did}` })
-  const { pds } = await cache.getOrSet({
-    factory: () => identity.resolveDid(did),
-    grace: '10m',
-    key: `pds-resolve:${did}`,
+  if (options?.fresh) await cache.delete({ key: `pds:${did}` })
+  const pds = await cache.getOrSet({
+    factory: () => identity.resolvePds(did),
+    grace: '1d',
+    key: `pds:${did}`,
     ttl: '10m',
   })
   if (options?.allowUnknownPds) {

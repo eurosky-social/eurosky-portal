@@ -93,9 +93,14 @@ export class BskyAppService {
    */
   async getPost(uri: AtUriString) {
     return cache.getOrSet({
-      factory: (ctx) => this.#getPost(uri).then((r) => r ?? ctx.skip()),
+      factory: async (ctx) => {
+        const result = await this.#getPost(uri)
+        if (!result) return ctx.skip()
+        if (!result.pds) ctx.setOptions({ ttl: '10s' })
+        return result.post
+      },
       grace: '10m',
-      key: `bsky-app-post-v3:${uri}`,
+      key: `bsky-app-post-v4:${uri}`,
       ttl: '10m',
     })
   }
@@ -120,7 +125,9 @@ export class BskyAppService {
     return { avatar, displayName, handle }
   }
 
-  async #getPost(uri: AtUriString): Promise<BskyAppPost | undefined> {
+  async #getPost(
+    uri: AtUriString
+  ): Promise<{ pds: string | undefined; post: BskyAppPost } | undefined> {
     const { host } = new AtUri(uri)
     const [result, pds] = await Promise.all([
       xrpcSafe(this.baseUrl, lexicon.app.bsky.feed.getPosts.main, {
@@ -158,12 +165,15 @@ export class BskyAppService {
     const record = lexicon.app.bsky.feed.post.$ifMatches(post.record)
 
     return {
-      author: { avatar, displayName, handle },
-      embed: record?.embed && pds ? toEmbed(record.embed, { did, pds }) : undefined,
-      lang: record?.langs?.at(0),
-      replyUri: record?.reply?.parent.uri,
-      text: record ? bskyRichtextToHast(record.text, record.facets) : [],
-      warning: toWarning(record?.labels, post.labels),
+      pds,
+      post: {
+        author: { avatar, displayName, handle },
+        embed: record?.embed ? toEmbed(record.embed, pds ? { did, pds } : undefined) : undefined,
+        lang: record?.langs?.at(0),
+        replyUri: record?.reply?.parent.uri,
+        text: record ? bskyRichtextToHast(record.text, record.facets) : [],
+        warning: toWarning(record?.labels, post.labels),
+      },
     }
   }
 }
