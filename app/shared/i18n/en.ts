@@ -300,8 +300,10 @@ const en = {
   'sidebar.privacyPolicy': 'Privacy policy',
   'sidebar.support': 'Support',
   'sidebar.termsOfService': 'Terms of service',
-  'theme.setDark': 'Set theme to dark',
-  'theme.setLight': 'Set theme to light',
+  'theme.automatic': 'Automatic',
+  'theme.choose': 'Choose theme',
+  'theme.dark': 'Dark',
+  'theme.light': 'Light',
   'validator.shared.messages.accepted': 'The {field} field must be accepted.',
   'validator.shared.messages.at-handle':
     'Please enter a valid Atmosphere account, such as username{domain}',

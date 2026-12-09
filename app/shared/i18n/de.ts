@@ -314,8 +314,10 @@ const de = {
   'sidebar.privacyPolicy': 'Datenschutzerklärung',
   'sidebar.support': 'Support',
   'sidebar.termsOfService': 'Nutzungsbedingungen',
-  'theme.setDark': 'Dunkles Design aktivieren',
-  'theme.setLight': 'Helles Design aktivieren',
+  'theme.automatic': 'Automatisch',
+  'theme.choose': 'Design wählen',
+  'theme.dark': 'Dunkel',
+  'theme.light': 'Hell',
   'validator.shared.messages.accepted': 'Das Feld {field} muss akzeptiert werden.',
   'validator.shared.messages.at-handle':
     'Bitte gib ein gültiges Atmosphere-Konto ein, zum Beispiel name{domain}',
