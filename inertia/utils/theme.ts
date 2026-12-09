@@ -3,23 +3,20 @@
  *
  * A chosen theme (`dark`, `light`) is stored in a cookie; the server renders
  * it as `.dark` or `.light` on `html`.
- * With `system` (no cookie), CSS follows the system theme (see the `dark`
+ * With `automatic` (no cookie), CSS follows the system theme (see the `dark`
  * variant in `app.css`).
  */
 
 import { defaultTheme, isTheme, type Theme, themeColors, themeCookieName } from '#shared/theme'
-import { mediaQuery } from '~/utils/media_query'
 
 type Listener = () => undefined | void
 
 /**
- * Theme that is shown (`system` resolved).
+ * Theme that is shown (`automatic` resolved).
  */
-export type ShownTheme = Exclude<Theme, 'system'>
+type ShownTheme = Exclude<Theme, 'automatic'>
 
 const listeners = new Set<Listener>()
-
-const query = '(prefers-color-scheme: dark)'
 
 /**
  * Save a theme and apply it.
@@ -32,14 +29,14 @@ const query = '(prefers-color-scheme: dark)'
 export function setTheme(theme: Theme): undefined {
   try {
     document.cookie =
-      theme === 'system'
+      theme === 'automatic'
         ? `${themeCookieName}=; path=/; max-age=0; samesite=lax`
         : `${themeCookieName}=${theme}; path=/; max-age=31536000; samesite=lax`
   } catch {}
 
   const { classList } = document.documentElement
   classList.remove('dark', 'light')
-  if (theme !== 'system') classList.add(theme)
+  if (theme !== 'automatic') classList.add(theme)
 
   setThemeColor(theme)
 
@@ -58,28 +55,26 @@ export function setTheme(theme: Theme): undefined {
 function setThemeColor(theme: Theme): undefined {
   for (const meta of document.head.querySelectorAll('meta[name="theme-color"]')) meta.remove()
 
-  const shown: ReadonlyArray<ShownTheme> = theme === 'system' ? ['light', 'dark'] : [theme]
+  const shown: ReadonlyArray<ShownTheme> = theme === 'automatic' ? ['dark', 'light'] : [theme]
 
   for (const name of shown) {
     const meta = document.createElement('meta')
     meta.name = 'theme-color'
     meta.content = themeColors[name]
-    if (theme === 'system') meta.media = `(prefers-color-scheme: ${name})`
+    if (theme === 'automatic') meta.media = `(prefers-color-scheme: ${name})`
     document.head.append(meta)
   }
 }
 
 /**
  * Get a client snapshot for `useSyncExternalStore`:
- * the shown theme.
+ * the chosen theme.
  *
  * @returns
  *   Snapshot.
  */
-export function snapshot(): ShownTheme {
-  const theme = stored()
-  if (theme !== 'system') return theme
-  return mediaQuery(query).snapshot() ? 'dark' : 'light'
+export function snapshot(): Theme {
+  return stored()
 }
 
 /**
@@ -90,14 +85,11 @@ export function snapshot(): ShownTheme {
  * @returns
  *   Unsubscribe.
  */
-export function subscribe(listener: Listener) {
+export function subscribe(listener: Listener): () => undefined {
   listeners.add(listener)
-  // CSS follows the system by itself; listeners need to know too.
-  const unsubscribe = mediaQuery(query).subscribe(listener)
 
   return function (): undefined {
     listeners.delete(listener)
-    unsubscribe()
   }
 }
 

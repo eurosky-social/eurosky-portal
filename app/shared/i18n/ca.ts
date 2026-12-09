@@ -315,8 +315,10 @@ const ca = {
   'sidebar.privacyPolicy': 'Política de privadesa',
   'sidebar.support': 'Suport',
   'sidebar.termsOfService': 'Condicions d’ús',
-  'theme.setDark': 'Estableix el tema fosc',
-  'theme.setLight': 'Estableix el tema clar',
+  'theme.automatic': 'Automàtic',
+  'theme.choose': 'Tria el tema',
+  'theme.dark': 'Fosc',
+  'theme.light': 'Clar',
   'validator.shared.messages.accepted': 'El camp {field} s’ha d’acceptar.',
   'validator.shared.messages.at-handle':
     'Introduïu un compte d’Atmosphere vàlid, com ara nomdusuari{domain}',

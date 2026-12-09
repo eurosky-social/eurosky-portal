@@ -317,8 +317,10 @@ const fr = {
   'sidebar.privacyPolicy': 'Politique de confidentialité',
   'sidebar.support': 'Assistance',
   'sidebar.termsOfService': 'Conditions d’utilisation',
-  'theme.setDark': 'Passer au thème sombre',
-  'theme.setLight': 'Passer au thème clair',
+  'theme.automatic': 'Automatique',
+  'theme.choose': 'Choisir le thème',
+  'theme.dark': 'Sombre',
+  'theme.light': 'Clair',
   'validator.shared.messages.accepted': 'Le champ {field} doit être accepté.',
   'validator.shared.messages.at-handle':
     'Veuillez saisir un compte Atmosphere valide, par exemple nom{domain}',

@@ -2,7 +2,7 @@
 @let(description = metaDescription ?? "Your Portal to the Atmosphere")
 
 <!DOCTYPE html>
-<html lang="{{ locale ?? 'en' }}" class="{{ theme === 'system' ? '' : theme }}">
+<html lang="{{ locale ?? 'en' }}" class="{{ theme === 'automatic' ? '' : theme }}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,9 +14,9 @@
     <link rel="manifest" href="/icons/icons_manifest.json" />
     <meta name="msapplication-TileColor" content="#ffffff" />
     <meta name="msapplication-TileImage" content="/icons/ms-icon-144x144.png" />
-    @if(theme === 'system')
-      <meta name="theme-color" content="{{ themeColors.light }}" media="(prefers-color-scheme: light)" />
+    @if(theme === 'automatic')
       <meta name="theme-color" content="{{ themeColors.dark }}" media="(prefers-color-scheme: dark)" />
+      <meta name="theme-color" content="{{ themeColors.light }}" media="(prefers-color-scheme: light)" />
     @else
       <meta name="theme-color" content="{{ themeColors[theme] }}" />
     @end

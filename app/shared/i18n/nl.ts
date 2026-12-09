@@ -305,8 +305,10 @@ const nl = {
   'sidebar.privacyPolicy': 'Privacybeleid',
   'sidebar.support': 'Ondersteuning',
   'sidebar.termsOfService': 'Gebruiksvoorwaarden',
-  'theme.setDark': 'Stel thema in op donker',
-  'theme.setLight': 'Stel thema in op licht',
+  'theme.automatic': 'Automatisch',
+  'theme.choose': 'Kies thema',
+  'theme.dark': 'Donker',
+  'theme.light': 'Licht',
   'validator.shared.messages.accepted': 'Het veld {field} moet worden geaccepteerd.',
   'validator.shared.messages.at-handle':
     'Vul een geldig Atmosphere account in, bijvoorbeeld naam{domain}',

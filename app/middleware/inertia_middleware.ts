@@ -53,7 +53,7 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
     }
 
     /**
-     * Theme chosen with the toggle (a cookie) or `system`.
+     * Theme chosen with the toggle (a cookie) or `automatic`.
      */
     const themeCookie = ctx.request.plainCookie(themeCookieName, { encoded: false })
     const theme = isTheme(themeCookie) ? themeCookie : defaultTheme

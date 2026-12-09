@@ -1,12 +1,12 @@
 /**
- * Theme: a chosen one or `system` to follow the system theme.
+ * Theme: a chosen one or `automatic` to follow the system theme.
  */
 export type Theme = (typeof themes)[number]
 
 /**
  * Default theme.
  */
-export const defaultTheme: Theme = 'system'
+export const defaultTheme: Theme = 'automatic'
 
 /**
  * Backgrounds per theme for browser UI.
@@ -14,14 +14,14 @@ export const defaultTheme: Theme = 'system'
 export const themeColors = { dark: '#0f172b', light: '#ffffff' }
 
 /**
- * Name of the cookie storing a chosen theme (absent for `system`).
+ * Name of the cookie storing a chosen theme (absent for `automatic`).
  */
 export const themeCookieName = 'theme'
 
 /**
  * Supported themes.
  */
-export const themes = ['dark', 'light', 'system'] as const
+export const themes = ['automatic', 'dark', 'light'] as const
 
 /**
  * Check if something is a known theme.
