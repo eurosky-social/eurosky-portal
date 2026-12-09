@@ -6,8 +6,7 @@ import env from '#start/env'
 
 /**
  * Runs migrations in `start`, which runs before preloads and before the
- * `start` of the providers that come after this one (such as the Jetstream
- * and queue worker providers, which need migrated tables).
+ * `start` of the providers that come after this one.
  */
 export default class AutomigrateProvider {
   #app: ApplicationService

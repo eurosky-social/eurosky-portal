@@ -1,6 +1,6 @@
-import { useCallback, useEffect } from 'react'
-import { Head, router as inertiaRouter } from '@inertiajs/react'
-import type { ActivityRow, GetRecordsResult } from '#services/activity_service'
+import { useCallback } from 'react'
+import { Head } from '@inertiajs/react'
+import type { ActivityRow } from '#services/activity_service'
 import type { LauncherApp } from '#services/atstore_service'
 import type { ProfileRecord } from '#services/profile_service'
 import { ActivityList } from '~/components/ActivityList'
@@ -23,7 +23,6 @@ import { useT } from '~/lib/i18n'
 
 export default function Dashboard({
   activities,
-  activityState,
   apps,
   appsKind,
   favorites,
@@ -31,7 +30,6 @@ export default function Dashboard({
   showWelcomeMessage,
 }: InertiaProps<{
   activities: ActivityRow[]
-  activityState: GetRecordsResult['state']
   apps: Data.AppSummary[]
   appsKind: 'featured' | 'yours'
   favorites: Array<string>
@@ -48,14 +46,6 @@ export default function Dashboard({
     await client.api.account.dismissWelcome({})
     router.visit({ route: 'dashboard.show' }, { only: ['showWelcomeMessage'] })
   }, [])
-
-  useEffect(() => {
-    if (activityState !== 'syncing') return
-    const timeout = setTimeout(() => {
-      inertiaRouter.reload({ only: ['activities', 'activityState'] })
-    }, 5_000)
-    return () => clearTimeout(timeout)
-  }, [activityState])
 
   return (
     <div className="flex flex-col gap-y-6">
@@ -116,15 +106,7 @@ export default function Dashboard({
           {t('dashboard.activity.subheading')}
         </p>
 
-        {activityState === 'syncing' ? (
-          <Text aria-live="polite" className="text-center" role="status">
-            {t('dashboard.activity.syncing')}
-          </Text>
-        ) : activities.length === 0 ? (
-          <NoActivity />
-        ) : (
-          <ActivityList activities={activities} />
-        )}
+        {activities.length === 0 ? <NoActivity /> : <ActivityList activities={activities} />}
 
         <div className="mt-6 flex justify-center">
           <Button route="activity.show" className="w-full sm:w-auto">

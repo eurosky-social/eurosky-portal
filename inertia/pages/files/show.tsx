@@ -1,23 +1,13 @@
 import { Head, router } from '@inertiajs/react'
 import { useState } from 'react'
-import type {
-  GetStorageResult,
-  StorageBlobRow,
-  StorageBreakdownRow,
-} from '#services/storage_service'
+import type { GetStorageResult, StorageBlobRow } from '#services/storage_service'
 import type { Jsonify } from '#shared/json'
-import { type StorageCategory, type StorageTab, storageCategories } from '#shared/storage'
 import { urlFor } from '~/client'
-import { CountTabs } from '~/components/CountTabs'
 import { PageHeader } from '~/components/PageHeader'
 import { Button } from '~/lib/button'
-import { Subheading } from '~/lib/heading'
 import { useT } from '~/lib/i18n'
 import { Text } from '~/lib/text'
 import type { InertiaProps } from '~/types'
-import { formatByteSize } from '~/utils/bytes'
-import { formatList } from '~/utils/list'
-import { usePoll } from '~/utils/use_poll'
 import BlobItem from './BlobItem'
 
 /**
@@ -36,11 +26,6 @@ interface FilesPageExtraProperties {
 type FilesPageProperties = Jsonify<FilesPageExtraProperties & GetStorageResult>
 
 /**
- * Tabs in display order.
- */
-const storageTabs: ReadonlyArray<StorageTab> = ['all', ...storageCategories]
-
-/**
  * Render the files page.
  *
  * @param properties
@@ -57,9 +42,6 @@ export default function FilesPage(properties: InertiaProps<FilesPageProperties>)
     throw new Error('Missing required properties')
   }
 
-  // Keep polling after a failure too: the job retries.
-  usePoll(state !== 'ready')
-
   return (
     <>
       <Head title={tPlain('sidebar.files')} />
@@ -68,22 +50,14 @@ export default function FilesPage(properties: InertiaProps<FilesPageProperties>)
 
         {/* Where the list goes; always rendered, so changes are announced. */}
         <Text aria-live="polite" className="text-center empty:hidden" role="status">
-          {state === 'syncing'
-            ? t('files.syncing')
-            : state === 'failed'
-              ? t('files.failed')
-              : undefined}
+          {state === 'failed' ? t('files.failed') : undefined}
         </Text>
         {state === 'ready' ? (
-          <BlobsSection
+          <FilesBrowser
             blobs={properties.blobs}
-            breakdown={properties.breakdown}
-            category={properties.category}
             did={did}
             next={properties.next}
             pds={properties.pds}
-            snapshot={properties.snapshot}
-            total={properties.total}
           />
         ) : undefined}
       </div>
@@ -92,53 +66,7 @@ export default function FilesPage(properties: InertiaProps<FilesPageProperties>)
 }
 
 /**
- * Render the blobs section.
- *
- * @param properties
- *   Properties.
- * @returns
- *   Element.
- */
-function BlobsSection(properties: {
-  blobs: ReadonlyArray<StorageBlobRow>
-  breakdown: ReadonlyArray<StorageBreakdownRow>
-  category: StorageTab
-  did: string
-  next: string | null
-  pds: string
-  snapshot: string | null
-  total: number
-}): React.ReactNode {
-  const { blobs, breakdown, category, did, next, pds, snapshot, total } = properties
-  const { t } = useT()
-
-  let totalFiles = 0
-  for (const row of breakdown) totalFiles += row.files
-
-  return (
-    <>
-      <FilesBreakdown breakdown={breakdown} />
-      {breakdown.length === 0 ? (
-        <Text className="text-center">{t('files.empty')}</Text>
-      ) : (
-        <FilesBrowser
-          blobs={blobs}
-          breakdown={breakdown}
-          category={category}
-          did={did}
-          next={next}
-          pds={pds}
-          snapshot={snapshot}
-          total={total}
-          totalFiles={totalFiles}
-        />
-      )}
-    </>
-  )
-}
-
-/**
- * Render the tabbed file browser.
+ * Render the file browser.
  *
  * @param properties
  *   Properties.
@@ -147,64 +75,34 @@ function BlobsSection(properties: {
  */
 function FilesBrowser(properties: {
   blobs: ReadonlyArray<StorageBlobRow>
-  breakdown: ReadonlyArray<StorageBreakdownRow>
-  category: StorageTab
   did: string
   next: string | null
   pds: string
-  snapshot: string | null
-  total: number
-  totalFiles: number
 }): React.ReactNode {
-  const { blobs, breakdown, category, did, next, pds, snapshot, total, totalFiles } = properties
+  const { blobs, did, next, pds } = properties
   const { t, tPlain } = useT()
   const [error, setError] = useState<string | undefined>()
   const [loading, setLoading] = useState<boolean>(false)
 
+  if (blobs.length === 0) {
+    return <Text className="text-center">{t('files.empty')}</Text>
+  }
+
   return (
     <>
-      <CountTabs
-        onChange={switchTab}
-        selected={category}
-        tabs={storageTabs.map(function (tab) {
-          const count =
-            tab === 'all' ? totalFiles : (breakdown.find((row) => row.category === tab)?.files ?? 0)
-          return {
-            count,
-            countLabel: tPlain('files.count', { count }),
-            label: t(`files.category.${tab}`),
-            labelPlain: tPlain(`files.category.${tab}`),
-            tab,
-          }
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 xl:grid-cols-4">
+        {blobs.map(function (blob) {
+          return <BlobItem blob={blob} did={did} key={blob.cid} pds={pds} />
         })}
-      >
-        {blobs.length === 0 ? (
-          <Text className="mt-6 text-center">{t('files.emptyCategory')}</Text>
-        ) : (
-          <ul className="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 xl:grid-cols-4">
-            {blobs.map(function (blob) {
-              return <BlobItem blob={blob} did={did} key={blob.cid} pds={pds} />
-            })}
-          </ul>
-        )}
-      </CountTabs>
+      </ul>
 
-      {blobs.length === 0 ? undefined : (
+      {next ? (
         <div className="flex flex-col items-center gap-3">
-          <Text aria-live="polite">
-            {category === 'all'
-              ? t('files.showing', { total, visible: blobs.length })
-              : t('files.showingCategory', {
-                  category: t(`files.category.${category}`),
-                  total,
-                  visible: blobs.length,
-                })}
-          </Text>
-          <Button disabled={loading || !next} onClick={loadMore} outline>
+          <Button disabled={loading} onClick={loadMore} outline>
             {t('files.loadMore')}
           </Button>
         </div>
-      )}
+      ) : undefined}
       <div role="alert">
         {error ? (
           <p className="text-base/6 text-red-600 sm:text-sm/6 dark:text-red-400">{error}</p>
@@ -217,9 +115,11 @@ function FilesBrowser(properties: {
     if (!next) return
     router.get(
       urlFor('files.show'),
-      { after: next, category, snapshot: snapshot ?? undefined },
+      { after: next },
       {
-        onError: onPaginationError,
+        onError() {
+          setError(tPlain('files.loadError'))
+        },
         onFinish() {
           setLoading(false)
           router.replace({ preserveScroll: true, preserveState: true })
@@ -227,7 +127,9 @@ function FilesBrowser(properties: {
         onStart() {
           setLoading(true)
         },
-        onSuccess: onPaginationSuccess,
+        onSuccess() {
+          setError(undefined)
+        },
         only: ['blobs', 'next'],
         preserveScroll: true,
         preserveState: true,
@@ -235,125 +137,4 @@ function FilesBrowser(properties: {
       }
     )
   }
-
-  function switchTab(tab: StorageTab): undefined {
-    if (tab === category) return
-    router.get(
-      urlFor('files.show'),
-      { category: tab },
-      {
-        onError: onPaginationError,
-        onSuccess: onPaginationSuccess,
-        only: ['blobs', 'breakdown', 'category', 'next', 'snapshot', 'total'],
-        preserveScroll: true,
-        preserveState: true,
-        reset: ['blobs'],
-      }
-    )
-  }
-
-  function onPaginationError(): undefined {
-    setError(tPlain('files.loadError'))
-  }
-
-  function onPaginationSuccess(): undefined {
-    setError(undefined)
-  }
-}
-
-/**
- * Render a storage usage breakdown bar.
- *
- * @param properties
- *   Properties.
- * @returns
- *   Element.
- */
-function FilesBreakdown(properties: {
-  breakdown: ReadonlyArray<StorageBreakdownRow>
-}): React.ReactNode {
-  const { breakdown } = properties
-  const { locale, t, tPlain } = useT()
-  let totalSize = 0
-
-  for (const { bytes } of breakdown) {
-    totalSize += bytes
-  }
-
-  return (
-    <div>
-      <div className="mb-4 flex items-baseline justify-between gap-2">
-        <Subheading level={2}>{t('files.breakdown.title')}</Subheading>
-        <span className="text-sm tabular-nums text-neutral-500 dark:text-neutral-400">
-          {t('files.breakdown.total', { size: formatByteSize(totalSize, locale) })}
-        </span>
-      </div>
-
-      <div
-        aria-label={formatList(
-          breakdown.map(({ bytes, category }) =>
-            tPlain('files.breakdown.item', {
-              category: tPlain(`files.category.${category}`),
-              size: formatByteSize(bytes, locale),
-            })
-          ),
-          locale
-        )}
-        className="flex h-2.5 w-full overflow-hidden rounded-full bg-neutral-950/5 dark:bg-white/10"
-        role="img"
-      >
-        {breakdown.map(function ({ bytes, category }) {
-          const percentage = (bytes / totalSize) * 100
-          if (Number.isNaN(percentage) || percentage === 0) return
-          return (
-            <div
-              className={`${categoryColor(category)} transition-all duration-500`}
-              key={category}
-              style={{ width: `${percentage}%` }}
-            />
-          )
-        })}
-      </div>
-
-      <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1.5">
-        {breakdown.map(function ({ bytes, category }) {
-          return (
-            <div className="flex items-center gap-2" key={category}>
-              <span className={`size-2 shrink-0 rounded-full ${categoryColor(category)}`} />
-              <span className="text-sm text-neutral-500 dark:text-neutral-400">
-                {t('files.breakdown.item', {
-                  category: (
-                    <span className="font-medium text-neutral-950 dark:text-white">
-                      {tPlain(`files.category.${category}`)}
-                    </span>
-                  ),
-                  size: <span className="tabular-nums">{formatByteSize(bytes, locale)}</span>,
-                })}
-              </span>
-            </div>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
-
-/**
- * Get a color for a category.
- *
- * @param category
- *   Category.
- * @returns
- *   Color.
- */
-function categoryColor(category: StorageCategory): string {
-  if (category === 'image') {
-    return 'bg-brand'
-  }
-
-  if (category === 'video') {
-    return 'bg-charcoal dark:bg-neutral-400'
-  }
-
-  return 'bg-stone-mid dark:bg-neutral-700'
 }

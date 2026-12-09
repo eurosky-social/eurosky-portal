@@ -61,9 +61,3 @@ export const collectionTargets = {
   'org.tangled.repo.declaration': 'org.tangled.repo.manifest',
   'site.standard.document': 'site.standard.document',
 } as const satisfies Record<SupportedCollection, string>
-
-/**
- * Max activities per person, across all collections;
- * older ones are pruned (see `ActivityService#prune`).
- */
-export const maxActivitiesPerUser = 5000

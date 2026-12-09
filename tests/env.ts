@@ -34,7 +34,6 @@ export const testEnv = {
   DATABASE_PATH: './tmp/test.sqlite3',
 
   // AT Protocol OAuth
-  ALLOW_EXTERNAL_LOGINS: 'false',
   ATPROTO_HANDLE_DOMAIN: 'pds.example.com',
   MIGRATION_SERVICE: 'https://move.example.com/',
   OAUTH_SERVICE: 'https://pds.example.com/',

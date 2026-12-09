@@ -10,7 +10,7 @@
 */
 
 import { Env } from '@adonisjs/core/env'
-import { commaSeparated, oauthPrivateKey, webSocketUrl } from '#utils/env'
+import { commaSeparated, oauthPrivateKey } from '#utils/env'
 
 const validateDomain = Env.schema.string({ format: 'url', protocol: false, tld: true })
 const validateUrl = Env.schema.string({ format: 'url', protocol: true, tld: false })
@@ -40,10 +40,13 @@ export default await Env.create(new URL('../../', import.meta.url), {
   // AT Protocol OAuth:
   // Comma-separated list of domains, the first one is the default:
   ATPROTO_HANDLE_DOMAIN: commaSeparated(validateDomain),
-  ALLOW_EXTERNAL_LOGINS: Env.schema.boolean.optional(),
   // Milliseconds to resolve an identity (handle > DID > PDS > authorization server):
   ATPROTO_RESOLVE_TIMEOUT: Env.schema.number.optional(),
+  // Public URL of the PDS this portal is colocated with (same host).
   OAUTH_SERVICE: Env.schema.string({ format: 'url', tld: true, protocol: true }),
+  // URL to reach that PDS directly, such as `http://localhost:2583`
+  // (default: `OAUTH_SERVICE`).
+  PDS_INTERNAL_URL: Env.schema.string.optional({ format: 'url', tld: false, protocol: true }),
   MIGRATION_SERVICE: Env.schema.string.optional({ format: 'url', tld: true, protocol: true }),
   ATPROTO_OAUTH_JWT_PRIVATE_KEY: oauthPrivateKey,
 
@@ -60,9 +63,6 @@ export default await Env.create(new URL('../../', import.meta.url), {
 
   // AppView (default: `https://api.eurosky.network`).
   APPVIEW_URL: Env.schema.string.optional({ format: 'url', protocol: true, tld: false }),
-
-  // Jetstream (default: `wss://jetstream1.eurosky.network`).
-  JETSTREAM_URL: webSocketUrl,
 
   // OpenTelemetry for observability
   OTEL_ENABLED: Env.schema.boolean.optional(),

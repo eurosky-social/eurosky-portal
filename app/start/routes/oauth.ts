@@ -5,12 +5,13 @@ import { throttleAuth } from '#start/limiter'
 
 // This is necessary for handling the controllers not yet being updated
 try {
-  router.post('/oauth/logout', [controllers.Oauth, 'logout']).use(middleware.auth())
+  // Not `/oauth/*`: that is the PDS, on the same host.
+  router.post('/auth/logout', [controllers.Oauth, 'logout']).use(middleware.auth())
 
   router.group(() => {
-    router.post('/oauth/login', [controllers.Oauth, 'login']).use(throttleAuth)
-    router.post('/oauth/signup', [controllers.Oauth, 'signup']).use(throttleAuth)
-    router.get('/oauth/callback', [controllers.Oauth, 'callback'])
+    router.post('/auth/login', [controllers.Oauth, 'login']).use(throttleAuth)
+    router.post('/auth/signup', [controllers.Oauth, 'signup']).use(throttleAuth)
+    router.get('/auth/callback', [controllers.Oauth, 'callback'])
   })
 } catch (err) {
   if (

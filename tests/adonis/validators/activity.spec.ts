@@ -30,8 +30,8 @@ test.group('validators / activity / activityDetailValidator', function () {
 })
 
 test.group('validators / activity / activityQueryValidator', function () {
-  test('should accept a tab, cursor, and snapshot', async function ({ assert }) {
-    const value = { after: 'a', kind: 'like', snapshot: 'b' }
+  test('should accept a tab and cursor', async function ({ assert }) {
+    const value = { after: 'a', kind: 'like' }
     const result = await activityQueryValidator.validate(value)
 
     assert.deepEqual(result, value)
@@ -44,7 +44,7 @@ test.group('validators / activity / activityQueryValidator', function () {
   })
 
   test('should reject long cursors', async function ({ assert }) {
-    const [error] = await activityQueryValidator.tryValidate({ after: 'a'.repeat(513) })
+    const [error] = await activityQueryValidator.tryValidate({ after: 'a'.repeat(2049) })
 
     assert.notEqual(error, null)
   })

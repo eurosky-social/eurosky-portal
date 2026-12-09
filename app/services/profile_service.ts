@@ -3,7 +3,7 @@ import logger from '@adonisjs/core/services/logger'
 import { type DidString, XrpcResponseError } from '@atproto/lex'
 import * as lexicon from '#lexicons/index'
 import { type BlobLocator, toBlobLocator } from '#utils/blob'
-import { pdsClient } from '#utils/pds'
+import { localPdsClient } from '#utils/pds'
 
 /**
  * Profile of someone, from their own record.
@@ -57,7 +57,7 @@ export class ProfileService {
    *   Profile.
    */
   async #getProfile(did: DidString): Promise<ProfileRecord> {
-    const { client, pds } = await pdsClient(did)
+    const { client, pds } = localPdsClient()
     const value = await client
       .getRecord('app.bsky.actor.profile', 'self', { repo: did, signal: AbortSignal.timeout(1000) })
       .then(

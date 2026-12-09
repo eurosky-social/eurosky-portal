@@ -30,7 +30,6 @@ const de = {
   'activity.article.updated': 'Aktualisiert am {date}',
   'activity.book.finished': 'Zu Ende gelesen',
   'activity.book.started': 'Angefangen zu lesen',
-  'activity.count': '{count, plural, one {# Aktivität} other {# Aktivitäten}}',
   'activity.description': 'Deine Beiträge, Likes und mehr, aus Apps wie Mu, Bluesky und anderen.',
   'activity.detail.favoriteApp': 'Du hast <strong>{name}</strong> zu deinen Favoriten hinzugefügt',
   'activity.detail.followed': 'Du bist <user>dieser Person</user> gefolgt',
@@ -78,8 +77,6 @@ const de = {
   'activity.rsvp.notgoingNamed': 'Du nimmst an <strong>{name}</strong> nicht teil',
   'activity.rsvp.other': 'Du hast auf eine Veranstaltung geantwortet',
   'activity.rsvp.otherNamed': 'Du hast auf <strong>{name}</strong> geantwortet',
-  'activity.showing':
-    '{count, number} von {total, plural, one {# Aktivität} other {# Aktivitäten}} angezeigt.',
   'activity.tab.all': 'Alle',
   'activity.tab.follow': 'Folgen',
   'activity.tab.like': 'Likes',
@@ -141,8 +138,6 @@ const de = {
   'createAccount.title': 'Erstelle dein {orgName}-Konto.',
   'dashboard.activity.heading': 'Neueste Aktivität',
   'dashboard.activity.subheading': 'Deine neuesten Beiträge, Likes und mehr.',
-  'dashboard.activity.syncing':
-    'Deine Aktivität wird synchronisiert, das kann einen Moment dauern…',
   'dashboard.activity.viewAll': 'Alle Aktivitäten ansehen',
   'dashboard.featuredApps.browseMore': 'Weitere Apps entdecken',
   'dashboard.featuredApps.heading': 'Ausgewählte Apps',
@@ -168,21 +163,11 @@ const de = {
   'errors.serverError.heading': 'Etwas ist schiefgelaufen',
   'errors.serverError.title': 'Serverfehler',
   'faq.title': 'Häufig gestellte Fragen',
-  'files.breakdown.item': '{category} — {size}',
-  'files.breakdown.title': 'Aufschlüsselung',
-  'files.breakdown.total': '{size} insgesamt',
-  'files.category.all': 'Alle',
-  'files.category.image': 'Fotos',
-  'files.category.other': 'Sonstige',
-  'files.category.video': 'Videos',
-  'files.count': '{count, plural, one {# Datei} other {# Dateien}}',
   'files.download.action': 'Herunterladen',
   'files.download.actionBusy': 'Wird heruntergeladen…',
   'files.download.error': 'Datei kann nicht heruntergeladen werden.',
   'files.empty': 'Für dieses Konto wurden keine gespeicherten Dateien gefunden.',
-  'files.emptyCategory': 'Keine Dateien in dieser Kategorie.',
-  'files.failed':
-    'Deine Dateien können gerade nicht synchronisiert werden. Wir versuchen es weiter.',
+  'files.failed': 'Deine Dateien können gerade nicht geladen werden. Versuche es später erneut.',
   'files.loadError': 'Dateien können nicht geladen werden.',
   'files.loadMore': 'Mehr laden',
   'files.open.action': 'Öffnen',
@@ -190,13 +175,8 @@ const de = {
   'files.open.error': 'Datei kann nicht geöffnet werden.',
   'files.preview.load': 'Vorschau laden',
   'files.preview.notAvailable': 'Vorschau nicht verfügbar.',
-  'files.showing':
-    '{visible, number} von {total, plural, one {# Datei} other {# Dateien}} werden angezeigt.',
-  'files.showingCategory':
-    '{visible, number} von {total, plural, one {# Datei} other {# Dateien}} in {category} werden angezeigt.',
   'files.subtitle':
-    'Sieh dir an, wie viele Daten dein Konto nutzt, und durchsuche die Dateien, die Apps für dich speichern. Woher eine Datei stammt, siehst du noch nicht.',
-  'files.syncing': 'Deine Dateien werden synchronisiert, das kann einen Moment dauern…',
+    'Durchsuche die Dateien, die Apps für dich speichern. Woher eine Datei stammt, siehst du noch nicht.',
   'footer.about': 'Über {orgName}',
   'footer.copyright': '© {year} {orgName}. Alle Rechte vorbehalten.',
   'footer.foundation':
@@ -215,13 +195,16 @@ const de = {
   'home.heading': 'Eine App für alles',
   'home.subheading': 'Es entstehen ständig neue Apps!',
   'legal.loadError': 'Datenschutzerklärung oder Nutzungsbedingungen konnten nicht geladen werden',
+  'login.codeLabel': 'Code aus deiner E-Mail',
   'login.continue': 'Weiter →',
   'login.forgetAccount': '{handle} aus dieser Liste entfernen',
   'login.forgotPassword': 'Passwort vergessen? <link>Zurücksetzen</link>',
-  'login.handleLabel': 'Dein Atmosphere-Handle',
+  'login.identifierLabel': 'Dein Handle oder deine E-Mail-Adresse',
   'login.noAccount': 'Du hast noch kein Konto? <signUp>Registrieren</signUp>',
   'login.otherAccount': 'Anderes Konto verwenden',
-  'login.subtitle': 'Gib unten deinen Handle ein, um dich bei deinem Konto anzumelden',
+  'login.passwordLabel': 'Passwort',
+  'login.subtitle':
+    'Gib dein Handle oder deine E-Mail-Adresse und dein Passwort ein, um dich anzumelden',
   'login.subtitleLast':
     'Mach mit einem Konto weiter, das du schon verwendet hast, oder verwende ein anderes.',
   'login.title': 'Melde dich bei deinem {orgName}-Konto an.',
@@ -254,13 +237,13 @@ const de = {
   'nav.sidebar': 'Seitenleiste',
   'nav.signIn': 'Anmelden',
   'nav.skipToContent': 'Zum Inhalt springen',
-  'oauth.accountNotFound':
-    'Wir konnten kein Konto für {handle} finden. Prüfe deinen Handle und versuche es erneut.',
   'oauth.cancelledSignup': 'Du hast die Erstellung deines Kontos abgebrochen',
+  'oauth.codeRequired': 'Wir haben einen Anmeldecode an {hint} gesendet; gib ihn unten ein',
   'oauth.deniedSignIn': 'Du hast den Anmeldeversuch abgelehnt',
   'oauth.elsewhereAccount':
     '{handle} ist ein {host}-Konto. {productTitle} funktioniert derzeit nur mit {orgName}-Konten.',
-  'oauth.invalidAccount': 'Bitte gib ein gültiges Atmosphere-Konto ein',
+  'oauth.invalidCode': 'Dieser Code oder das Passwort ist ungültig',
+  'oauth.invalidCredentials': 'Falsches Handle, falsche E-Mail-Adresse oder falsches Passwort',
   'oauth.loginFailed': 'Wir konnten dich derzeit nicht anmelden, versuche es später erneut.',
   'oauth.otherSession':
     'Diese Anmeldung wurde in einem anderen Tab oder Browser gestartet. Bitte melde dich hier erneut an.',
@@ -270,7 +253,6 @@ const de = {
   'oauth.unknownCallbackError':
     'Ein unbekannter Fehler ist aufgetreten, versuche es später erneut.',
   'oauth.unknownError': 'Unbekannter Fehler aufgetreten',
-  'oauth.unsupportedAccount': '{productTitle} ist derzeit nur für {orgName}-Konten verfügbar.',
   'oauth2.account': 'Du verbindest {handle}.',
   'oauth2.allow': 'Erlauben',
   'oauth2.deny': 'Ablehnen',
@@ -317,8 +299,6 @@ const de = {
   'theme.setDark': 'Dunkles Design aktivieren',
   'theme.setLight': 'Helles Design aktivieren',
   'validator.shared.messages.accepted': 'Das Feld {field} muss akzeptiert werden.',
-  'validator.shared.messages.at-handle':
-    'Bitte gib ein gültiges Atmosphere-Konto ein, zum Beispiel name{domain}',
   'validator.shared.messages.enum': 'Das ausgewählte Feld {field} ist ungültig.',
   'validator.shared.messages.max': 'Das Feld {field} darf nicht größer als {max} sein.',
   'validator.shared.messages.min': 'Das Feld {field} muss mindestens {min} sein.',

@@ -5,9 +5,8 @@ import type { ApiClient, ApiResponse } from '@japa/api-client'
 import { AtprotoUser } from '@thisismissem/adonisjs-atproto-oauth'
 import { DateTime } from 'luxon'
 import Account from '#models/account'
-import jetstreamService from '#services/jetstream_service'
 import env from '#start/env'
-import { authorize, createAccount, oauthClient, pdsUrl } from '../pds.ts'
+import { authorize, createAccount, getAccount, oauthClient, pdsUrl } from '../pds.ts'
 
 /**
  * Signed in person.
@@ -145,7 +144,7 @@ export async function answerOnPds(
   const location = response.header('x-inertia-location') ?? response.header('location') ?? ''
   const parameters = await authorize(new URL(location), options.as ?? did, options)
   const callback = client
-    .get('/oauth/callback')
+    .get('/auth/callback')
     .qs(Object.fromEntries(parameters))
     .withSession({ ...response.session(), ...options.session })
     .redirects(0)
@@ -154,55 +153,30 @@ export async function answerOnPds(
 }
 
 /**
- * Start logging in to an account on the PDS of the tests at the login form.
- *
- * @param client
- *   Client of the test.
- * @param did
- *   DID of the account.
- * @returns
- *   Response, which sends the person to the PDS.
- */
-export function startLogIn(client: ApiClient, did: DidString): Promise<ApiResponse> {
-  return client.post('/oauth/login').form({ input: did }).withCsrfToken().withInertia().redirects(0)
-}
-
-/**
- * Prepare logging in: mark the account as synced, so that no backfill is
- * queued, and do not watch it, as that connects to Jetstream.
- *
- * @param did
- *   DID of the account.
- * @param cleanup
- *   Cleanup function of the test.
- * @returns
- *   Nothing.
- */
-export async function prepareLogIn(
-  did: DidString,
-  cleanup: (handler: () => void) => void
-): Promise<undefined> {
-  const account = await Account.findOrFail(did)
-  await account.merge({ lastActivitySyncAt: DateTime.now() }).save()
-  jetstreamService.addDid = function () {}
-  cleanup(function () {
-    Reflect.deleteProperty(jetstreamService, 'addDid')
-  })
-}
-
-/**
  * Log in to an account on the PDS of the tests through the app, as a person
- * would: start at the login form, allow on the PDS, and come back.
+ * would: with its handle and password at the login form.
  *
  * @param client
  *   Client of the test.
  * @param did
  *   DID of the account.
+ * @param form
+ *   Fields to send instead (optional).
  * @returns
- *   Response of the callback.
+ *   Response.
  */
-export async function logIn(client: ApiClient, did: DidString): Promise<ApiResponse> {
-  return answerOnPds(client, await startLogIn(client, did), did)
+export function logIn(
+  client: ApiClient,
+  did: DidString,
+  form?: Record<string, string>
+): Promise<ApiResponse> {
+  const { handle, password } = getAccount(did)
+  return client
+    .post('/auth/login')
+    .form(form ?? { identifier: handle, password })
+    .withCsrfToken()
+    .withInertia()
+    .redirects(0)
 }
 
 /**

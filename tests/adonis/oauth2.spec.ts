@@ -8,8 +8,8 @@ import Oauth2Grant from '#models/oauth2_grant'
 import oauth2Service from '#services/oauth2_service'
 import { favoriteScope, importScopes, parseScopes, serializeScopes } from '#utils/oauth'
 import { testEnv } from '../env.ts'
-import { createAccount, oauthClient } from '../pds.ts'
-import { answerOnPds, logIn, prepareLogIn, setEnv, signIn, startLogIn } from './helpers.ts'
+import { createAccount, getAccount, oauthClient } from '../pds.ts'
+import { answerOnPds, logIn, setEnv, signIn } from './helpers.ts'
 
 // See `tests/env.ts`.
 const clientId = testEnv.OAUTH2_CLIENT_ID
@@ -234,7 +234,7 @@ test.group('oauth2 / POST /oauth2/authorize', function (group) {
   })
 })
 
-test.group('oauth2 / GET /oauth/callback', function (group) {
+test.group('oauth2 / GET /auth/callback', function (group) {
   group.each.setup(function () {
     return testUtils.db().wrapInGlobalTransaction()
   })
@@ -517,7 +517,7 @@ test.group('oauth2 / connections', function (group) {
   test('should list connections on the account page', async function ({ client }) {
     const { did, user } = await signIn()
     await connect(did)
-    const response = await client.get('/account').loginAs(user).withInertia()
+    const response = await client.get('/settings').loginAs(user).withInertia()
 
     response.assertInertiaComponent('account/show')
     response.assertInertiaPropsContains({ connections: [{ clientId, name: clientName }] })
@@ -525,7 +525,7 @@ test.group('oauth2 / connections', function (group) {
 
   test('should link to the client to connect', async function ({ client }) {
     const { user } = await signIn()
-    const response = await client.get('/account').loginAs(user).withInertia()
+    const response = await client.get('/settings').loginAs(user).withInertia()
 
     response.assertInertiaPropsContains({
       connect: { name: clientName, url: testEnv.OAUTH2_CLIENT_CONNECT_URL },
@@ -535,7 +535,7 @@ test.group('oauth2 / connections', function (group) {
   test('should not link to the client when connected', async function ({ assert, client }) {
     const { did, user } = await signIn()
     await connect(did)
-    const response = await client.get('/account').loginAs(user).withInertia()
+    const response = await client.get('/settings').loginAs(user).withInertia()
 
     assert.notProperty(response.body().props, 'connect')
   })
@@ -547,7 +547,7 @@ test.group('oauth2 / connections', function (group) {
   }) {
     const { user } = await signIn()
     cleanup(setEnv('OAUTH2_CLIENT_CONNECT_URL', undefined))
-    const response = await client.get('/account').loginAs(user).withInertia()
+    const response = await client.get('/settings').loginAs(user).withInertia()
 
     assert.notProperty(response.body().props, 'connect')
   })
@@ -555,7 +555,7 @@ test.group('oauth2 / connections', function (group) {
   test('should not show connections to others', async function ({ assert, cleanup, client }) {
     cleanup(setEnv('OAUTH2_ALLOWED_DIDS', [otherDid]))
     const { user } = await signIn()
-    const response = await client.get('/account').loginAs(user).withInertia()
+    const response = await client.get('/settings').loginAs(user).withInertia()
 
     assert.notProperty(response.body().props, 'connections')
   })
@@ -564,12 +564,12 @@ test.group('oauth2 / connections', function (group) {
     const { did, user } = await signIn()
     await connect(did)
     const response = await client
-      .delete('/account/connections/' + clientId)
+      .delete('/settings/connections/' + clientId)
       .withCsrfToken()
       .loginAs(user)
       .redirects(0)
 
-    response.assertHeader('location', '/account')
+    response.assertHeader('location', '/settings')
     assert.deepEqual(await oauth2Service.listConnections(did), [])
   })
 
@@ -577,7 +577,7 @@ test.group('oauth2 / connections', function (group) {
     cleanup(setEnv('OAUTH2_ALLOWED_DIDS', [otherDid]))
     const { user } = await signIn()
     const response = await client
-      .delete('/account/connections/' + clientId)
+      .delete('/settings/connections/' + clientId)
       .withCsrfToken()
       .loginAs(user)
 
@@ -590,80 +590,43 @@ test.group('oauth2 / logging in and out', function (group) {
     return testUtils.db().wrapInGlobalTransaction()
   })
 
-  test('should ask for import scopes after logging in, when connected', async function ({
+  test('should ask for import scopes when logging in, when connected', async function ({
     assert,
-    cleanup,
     client,
   }) {
-    const { did, login } = await logInConnected(client, cleanup)
-    const response = await answerOnPds(client, login, did)
+    const { did, login } = await logInConnected(client)
     const scopes = await grantedScopes(did)
 
-    login.assertSession('import_scopes_intent', true)
-    response.assertHeader('location', '/dashboard')
-    response.assertFlashMissing('errorMessage')
+    login.assertHeader('location', '/dashboard')
+    login.assertFlashMissing('errorMessage')
+    login.assertSessionMissing('import_scopes_intent')
     assert.isTrue(scopes.isSupersetOf(importScopes))
   })
 
-  test('should log in if asking for import scopes fails', async function ({ cleanup, client }) {
-    const { did } = await signIn()
-    await connect(did)
-    await prepareLogIn(did, cleanup)
-    const started = await startLogIn(client, did)
-    // No real way for only this to fail.
-    const oauth = oauthClient()
-    oauth.authorize = async function () {
-      throw new Error('a')
-    }
-    cleanup(function () {
-      Reflect.deleteProperty(oauth, 'authorize')
-    })
-    const response = await answerOnPds(client, started, did)
+  test('should not ask for import scopes when logging in, when not connected', async function ({
+    assert,
+    client,
+  }) {
+    const { did } = await createAccount()
+    const login = await logIn(client, did)
+    const scopes = await grantedScopes(did)
 
-    response.assertHeader('location', '/dashboard')
-    response.assertFlashMessage('errorMessage', { key: 'oauth2.importScopesMissing' })
-    response.assertSessionMissing('import_scopes_intent')
-  })
-
-  test('should say when import scopes are not granted', async function ({ cleanup, client }) {
-    const { did, login } = await logInConnected(client, cleanup)
-    const response = await answerOnPds(client, login, did, { scope: 'atproto' })
-
-    response.assertFlashMessage('errorMessage', { key: 'oauth2.importScopesMissing' })
-  })
-
-  test('should say when import scopes are denied', async function ({ cleanup, client }) {
-    const { did, login } = await logInConnected(client, cleanup)
-    const response = await answerOnPds(client, login, did, { deny: true })
-
-    response.assertFlashMessage('errorMessage', { key: 'oauth2.importScopesMissing' })
-  })
-
-  test('should say when asking for import scopes fails', async function ({ cleanup, client }) {
-    const { did, login } = await logInConnected(client, cleanup)
-    const response = await answerOnPds(client, login, did, { session: { oauth_state: 'e' } })
-
-    response.assertFlashMessage('errorMessage', { key: 'oauth2.importScopesMissing' })
+    login.assertHeader('location', '/dashboard')
+    assert.isFalse(scopes.isSupersetOf(importScopes))
   })
 
   test('should keep imports working after logging out and in again', async function ({
     assert,
-    cleanup,
     client,
   }) {
     const { did, user } = await signIn({ scope: importGranted })
     const tokens = await connect(did)
     if ('error' in tokens) throw new Error('Expected tokens')
-    await prepareLogIn(did, cleanup)
-    await client.post('/oauth/logout').withCsrfToken().loginAs(user).redirects(0)
-    // Logging in only asks for the login scopes, so the app asks for the
-    // import scopes again.
-    const login = await logIn(client, did)
-    await answerOnPds(client, login, did)
+    await client.post('/auth/logout').withCsrfToken().loginAs(user).redirects(0)
+    await logIn(client, did)
     const grant = await oauth2Service.verifyAccessToken(tokens.access_token)
     const scopes = await grantedScopes(did)
 
-    login.assertSession('import_scopes_intent', true)
     assert.equal('error' in grant ? grant.error : grant.did, did)
     assert.isTrue(scopes.isSupersetOf(importScopes))
   })
@@ -674,7 +637,7 @@ test.group('oauth2 / logging in and out', function (group) {
   }) {
     const { did, user } = await signIn()
     await connect(did)
-    await client.post('/oauth/logout').withCsrfToken().loginAs(user).redirects(0)
+    await client.post('/auth/logout').withCsrfToken().loginAs(user).redirects(0)
 
     await assert.doesNotReject(function () {
       return oauthClient().restore(did)
@@ -682,10 +645,11 @@ test.group('oauth2 / logging in and out', function (group) {
   })
 
   test('should drop a stale connect flow when logging in', async function ({ client }) {
-    const { handle } = await signIn()
+    const { did } = await createAccount()
+    const { handle, password } = getAccount(did)
     const response = await client
-      .post('/oauth/login')
-      .form({ input: handle })
+      .post('/auth/login')
+      .form({ identifier: handle, password })
       .withSession({ oauth2_intent: oauth2Request })
       .withCsrfToken()
       .withInertia()
@@ -697,7 +661,7 @@ test.group('oauth2 / logging in and out', function (group) {
   test('should drop a stale connect flow when signing up', async function ({ client }) {
     await signIn()
     const response = await client
-      .post('/oauth/signup')
+      .post('/auth/signup')
       .form({ terms: 'true' })
       .withSession({ oauth2_intent: oauth2Request })
       .withCsrfToken()
@@ -744,12 +708,8 @@ async function grantedScopes(did: DidString): Promise<Set<string>> {
  * Log in with a connected service, which makes the app ask for the import
  * scopes.
  */
-async function logInConnected(
-  client: ApiClient,
-  cleanup: (handler: () => void) => void
-): Promise<{ did: DidString; login: ApiResponse }> {
+async function logInConnected(client: ApiClient): Promise<{ did: DidString; login: ApiResponse }> {
   const { did } = await signIn()
   await connect(did)
-  await prepareLogIn(did, cleanup)
   return { did, login: await logIn(client, did) }
 }

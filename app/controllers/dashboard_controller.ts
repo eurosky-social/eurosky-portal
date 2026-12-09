@@ -19,21 +19,14 @@ export default class DashboardController {
     })
   }
 
-  async show({ auth, inertia, request }: HttpContext) {
+  async show({ auth, inertia }: HttpContext) {
     const atstore = new AtStoreService()
     const user = auth.getUserOrFail()
     const favorites = await new FavoriteService().getFavorites(user)
     const favoriteApps = await getFavoriteApps(favorites)
     const apps = favoriteApps.length > 0 ? favoriteApps : await atstore.getFeaturedApps()
     const account = await user.getAccount()
-    const ip = request.ip()
-    const userAgent = request.header('user-agent')
-    const activityResult = await activityService.getRecords({
-      did: user.did,
-      ip,
-      limit: 3,
-      userAgent,
-    })
+    const activityResult = await activityService.getRecords({ did: user.did, limit: 3 })
     const profile = await new ProfileService().getProfile(user.did)
 
     // Shows favorites; history is cleared when they change.
@@ -44,9 +37,8 @@ export default class DashboardController {
       apps: AppSummaryTransformer.transform(apps.slice(0, 3)),
       appsKind: favoriteApps.length > 0 ? ('yours' as const) : ('featured' as const),
       favorites,
-      activities: activityResult.state === 'ready' ? activityResult.activities : [],
+      activities: activityResult.activities,
       launcherApps: await atstore.getLauncherApps(favorites),
-      activityState: activityResult.state,
       profile,
       showWelcomeMessage: !account.welcomeDismissed,
     })

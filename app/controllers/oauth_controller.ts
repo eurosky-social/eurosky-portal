@@ -1,26 +1,20 @@
+import string from '@adonisjs/core/helpers/string'
 import type { HttpContext } from '@adonisjs/core/http'
 import app from '@adonisjs/core/services/app'
 import type { I18n } from '@adonisjs/i18n'
 import { ActorResolutionError } from '@atcute/identity-resolver'
-import { OAuthCallbackError, OAuthResolverError } from '@atproto/oauth-client-node'
-import {
-  isUriString,
-  asAtIdentifierString,
-  type AtIdentifierString,
-  type UriString,
-  isHandleString,
-} from '@atproto/lex'
-import type { AtprotoUser } from '@thisismissem/adonisjs-atproto-oauth'
+import type { DidString } from '@atproto/lex'
+import { OAuthCallbackError } from '@atproto/oauth-client-node'
+import { AtprotoUser } from '@thisismissem/adonisjs-atproto-oauth'
 import { DateTime } from 'luxon'
 import env from '#start/env'
 import Account from '#models/account'
 import AuthFlowCompleted from '#events/auth_flow_completed'
 import AuthFlowStarted from '#events/auth_flow_started'
 import AuthLoggedOut from '#events/auth_logged_out'
-import activityService from '#services/activity_service'
 import { type FavoriteIntent, FavoriteService } from '#services/favorite_service'
 import IdentityService from '#services/identity_service'
-import jetstreamService from '#services/jetstream_service'
+import { PdsApiError, PdsBrowser } from '#services/pds_browser'
 import { loginRequestValidator, signupRequestValidator } from '#validators/oauth'
 import { createFieldError } from '#utils/errors'
 import { hostName, hosts } from '#shared/hosts'
@@ -45,15 +39,7 @@ import { captureException, captureMessage } from '#utils/telemetry'
 import { upsert } from '#utils/database'
 
 const oauthServerUrl = env.get('OAUTH_SERVICE')
-const allowExternalLogins = env.get('ALLOW_EXTERNAL_LOGINS', false)
 const handleDomains = getHandleDomains()
-const handleDomain = handleDomains.at(0)
-
-/**
- * Time allowed to resolve an identity (handle > DID > PDS > authorization
- * server); takes several network requests, especially for custom handles.
- */
-const resolveIdentityTimeout = env.get('ATPROTO_RESOLVE_TIMEOUT', 5000)
 
 const KNOWN_OAUTH_ERRORS = [
   'login_required',
@@ -72,106 +58,96 @@ const WELL_KNOWN_HANDLE_DOMAINS = [...hosts]
   .filter(([domain, name]) => name !== self && !handleDomains.includes('.' + domain))
   .map(([domain]) => '.' + domain)
 
-function isIdentifier(input: string): input is AtIdentifierString {
-  try {
-    asAtIdentifierString(input)
-    return true
-  } catch (error) {
-    return false
-  }
-}
-
 export default class OAuthController {
-  async login({ i18n, inertia, logger, oauth, session, request }: HttpContext) {
-    const data = await request.validateUsing(loginRequestValidator, {
-      meta: {
-        handleDomain,
-      },
-      messagesProvider: {
-        getMessage(defaultMessage, rule, field, meta) {
-          if (rule === 'at-handle' || rule === 'at-handle-username') {
-            return i18n.t('validator.shared.messages.at-handle', {
-              domain: handleDomain ?? '.bsky.social',
-            })
-          }
+  /**
+   * Log in with a password:
+   * sign the browser in to the colocated PDS,
+   * then get a session of the portal on the PDS for that account,
+   * all without leaving the portal.
+   */
+  async login(ctx: HttpContext) {
+    const { i18n, logger, oauth, request, response, session } = ctx
+    const { code, identifier, password } = await request.validateUsing(loginRequestValidator)
+    const ip = request.ip()
+    const userAgent = request.header('user-agent')
 
-          return i18n.createMessagesProvider().getMessage(defaultMessage, rule, field, meta)
-        },
-      },
-    })
-
-    const input = normalizeInput(data.input)
-    const result = checkAuthInput(input, i18n)
-    let resolvedValue: AtIdentifierString | UriString
-
-    if (result.type === 'unresolved') {
-      const resolved = await oauth
-        .resolveIdentity(result.value, AbortSignal.timeout(resolveIdentityTimeout))
-        .catch((err: unknown): undefined => {
-          logger.error(err, 'Failed to resolveIdentity for handle: %s', result.value)
-        })
-
-      if (!resolved) {
-        throw createFieldError(
-          'input',
-          result.value,
-          i18n.t('oauth.accountNotFound', { handle: result.value })
-        )
-      }
-
-      if (resolved.authorizationServer.toString() !== oauthServerUrl) {
-        const host = resolved.authorizationServer.toString()
-        const name = hostName(host) ?? new URL(host).hostname
-        throw createFieldError(
-          'input',
-          result.value,
-          i18n.t('oauth.elsewhereAccount', { handle: result.value, host: name }),
-          { migrate: name }
-        )
-      }
-
-      resolvedValue = resolved.did
-    } else {
-      resolvedValue = result.value
-    }
+    checkElsewhere(identifier, i18n)
 
     // Drop stale flows.
     forgetSessionValue(session, 'favorite_intent')
     forgetSessionValue(session, 'import_scopes_intent')
     forgetSessionValue(session, 'oauth2_intent')
-    putSessionValue(session, 'source', 'login')
-    putSessionValue(session, 'handle', input)
+
+    AuthFlowStarted.dispatch({ ip, source: 'login', userAgent }).catch((err: unknown) => {
+      logger.warn({ err }, 'plausible: cannot track auth flow login started')
+    })
+
+    const browser = PdsBrowser.from(ctx)
+    let did: DidString
 
     try {
-      const authorizationUrl = await oauth.authorize(resolvedValue, {
-        scope: loginScopes.join(' '),
-        state: createState(session),
-        ui_locales: i18n.locale,
+      did = await browser.signIn({
+        emailOtp: code || undefined,
+        identifier,
+        locale: i18n.locale,
+        password,
       })
-
-      AuthFlowStarted.dispatch({
-        ip: request.ip(),
-        source: 'login',
-        userAgent: request.header('user-agent'),
-      }).catch((err: unknown) => {
-        logger.warn({ err }, 'plausible: cannot track auth flow login started')
-      })
-
-      inertia.location(authorizationUrl)
     } catch (err) {
-      // We expect this error, which is when the handle doesn't exist:
-      if (err instanceof OAuthResolverError) {
-        logger.error(err, 'Failed to resolve handle')
-        throw createFieldError('input', input, i18n.t('oauth.accountNotFound', { handle: input }))
+      // Signing in may have changed cookies (such as rotated ones).
+      browser.relay(response)
+
+      if (err instanceof PdsApiError && err.error === 'second_authentication_factor_required') {
+        throw createFieldError('code', '', i18n.t('oauth.codeRequired', { hint: err.hint ?? '' }), {
+          old_identifier: identifier,
+        })
       }
 
-      captureException(err, {
-        tags: { component: 'oauth' },
-        extra: { source: 'login', input },
-      })
+      if (err instanceof PdsApiError && err.status < 500) {
+        logger.info({ err }, 'oauth: cannot sign in to pds')
+        throw code
+          ? createFieldError('code', '', i18n.t('oauth.invalidCode'), {
+              old_identifier: identifier,
+            })
+          : createFieldError('identifier', identifier, i18n.t('oauth.invalidCredentials'))
+      }
 
-      logger.error(err, 'Error starting AT Protocol OAuth flow')
-      throw createFieldError('input', input, i18n.t('oauth.unknownError'))
+      logger.error({ err }, 'oauth: cannot sign in to pds')
+      captureException(err, { tags: { component: 'oauth' }, extra: { source: 'login' } })
+      throw createFieldError('identifier', identifier, i18n.t('oauth.unknownError'))
+    }
+
+    try {
+      // Ask for the scopes of connected services too, as they import with
+      // this session.
+      const scopes = new Set(loginScopes)
+      if (await oauth2Service.hasConnections(did)) {
+        for (const scope of importScopes) scopes.add(scope)
+      }
+
+      const state = string.random(32)
+      const authorizationUrl = await oauth.authorize(did, {
+        scope: serializeScopes(scopes),
+        state,
+        ui_locales: i18n.locale,
+      })
+      const client = await app.container.make('atproto.oauth.client')
+      const result = await client.client.callback(await browser.authorize(authorizationUrl, did))
+      if (result.state !== state) throw new StateMismatchError()
+
+      browser.relay(response)
+      return await this.#completeLogin(ctx, new AtprotoUser(result.session), 'login')
+    } catch (err) {
+      browser.relay(response)
+      logger.error({ err }, 'oauth: cannot get a session on the pds after signing in')
+      captureException(err, { tags: { component: 'oauth' }, extra: { source: 'login' } })
+
+      AuthFlowCompleted.dispatch({ ip, outcome: 'error', source: 'login', userAgent }).catch(
+        (cause: unknown) => {
+          logger.warn({ err: cause }, 'plausible: cannot track auth flow error')
+        }
+      )
+
+      throw createFieldError('identifier', identifier, i18n.t('oauth.loginFailed'))
     }
   }
 
@@ -222,7 +198,11 @@ export default class OAuthController {
     }
   }
 
-  async logout({ auth, oauth, session, request, response, logger }: HttpContext) {
+  /**
+   * Log out of the portal and sign the browser out of the PDS.
+   */
+  async logout(ctx: HttpContext) {
+    const { auth, oauth, session, request, response, logger } = ctx
     const { did } = auth.getUserOrFail()
     const connected = await oauth2Service.hasConnections(did)
 
@@ -230,6 +210,12 @@ export default class OAuthController {
     if (!connected) {
       await oauth.logout(did)
     }
+
+    const browser = PdsBrowser.from(ctx)
+    await browser.signOut(did).catch((err: unknown) => {
+      logger.warn({ did, err }, 'oauth: cannot sign out of pds')
+    })
+    browser.relay(response)
 
     await auth.use('web').logout()
 
@@ -392,6 +378,108 @@ export default class OAuthController {
   }
 
   /**
+   * Log in to the portal as someone who has a session on the PDS.
+   *
+   * @param context
+   *   Context.
+   * @param user
+   *   User, with their session on the PDS.
+   * @param source
+   *   How they got here.
+   * @param termsAcceptedOn
+   *   When they accepted the terms, when signing up.
+   * @returns
+   *   Response.
+   */
+  async #completeLogin(
+    {
+      auth,
+      i18n,
+      logger,
+      oauth,
+      request,
+      response,
+      session,
+    }: Pick<HttpContext, 'auth' | 'i18n' | 'logger' | 'oauth' | 'request' | 'response' | 'session'>,
+    user: AtprotoUser,
+    source: 'login' | 'signup',
+    termsAcceptedOn?: DateTime | undefined
+  ) {
+    const { did } = user
+    const ip = request.ip()
+    const userAgent = request.header('user-agent')
+
+    session.regenerate()
+    await auth.use('web').logout()
+
+    const identity = await app.container.make(IdentityService)
+    const resolved = await identity.resolveDid(did).catch((error: unknown) => {
+      if (error instanceof ActorResolutionError) {
+        logger.error(error, 'Failed to resolve DID: %s', did)
+        return
+      }
+
+      throw error
+    })
+
+    const existingAccount = await Account.findBy({ did })
+
+    // If we don't have an existing account and weren't able to resolve, abort:
+    if (!existingAccount && !resolved) {
+      await oauth.logout(did)
+
+      flashSessionValue(session, 'errorMessage', { key: 'oauth.loginFailed' })
+
+      AuthFlowCompleted.dispatch({
+        ip,
+        outcome: 'error',
+        source,
+        userAgent,
+      }).catch((err: unknown) => {
+        logger.warn({ err }, 'plausible: cannot track auth flow failed')
+      })
+      return response.redirect().toRoute('auth.login')
+    }
+
+    // If we're coming from signup and haven't already logged in, then store
+    // that they accepted terms:
+    if (termsAcceptedOn && !existingAccount && resolved) {
+      await Account.create({
+        did,
+        handle: resolved.handle,
+        lastActiveAt: DateTime.now(),
+        termsAcceptedAt: termsAcceptedOn,
+      })
+    } else if (resolved) {
+      await upsert(
+        Account,
+        ['did'],
+        [{ did, handle: resolved.handle, lastActiveAt: DateTime.now() }]
+      )
+    } else if (existingAccount) {
+      await existingAccount.merge({ lastActiveAt: DateTime.now() }).save()
+    }
+
+    await auth.use('web').login(user)
+
+    rememberAccount({ request, response }, did)
+
+    AuthFlowCompleted.dispatch({
+      ip,
+      outcome: 'success',
+      source,
+      userAgent,
+    }).catch((err: unknown) => {
+      logger.warn({ err }, 'plausible: cannot track auth flow succeeded')
+    })
+
+    const importScopesUrl = await this.#importScopesUrl({ i18n, logger, oauth, session }, user)
+    if (importScopesUrl) return response.redirect(importScopesUrl)
+
+    return response.redirect().toIntendedRoute('dashboard.show')
+  }
+
+  /**
    * Finish logging in or signing up.
    */
   async #loginCallback(
@@ -428,88 +516,15 @@ export default class OAuthController {
 
     try {
       const { state, user } = await oauth.handleCallback()
-      const { did } = user
 
       if (!oauthState || oauthState !== state) throw new StateMismatchError()
 
-      session.regenerate()
-      await auth.use('web').logout()
-
-      const identity = await app.container.make(IdentityService)
-      const resolved = await identity.resolveDid(did).catch((error: unknown) => {
-        if (error instanceof ActorResolutionError) {
-          logger.error(error, 'Failed to resolve DID: %s', did)
-          return
-        }
-
-        throw error
-      })
-
-      const existingAccount = await Account.findBy({ did })
-
-      // If we don't have an existing account and weren't able to resolve, abort:
-      if (!existingAccount && !resolved) {
-        await oauth.logout(did)
-
-        flashSessionValue(session, 'errorMessage', { key: 'oauth.loginFailed' })
-
-        AuthFlowCompleted.dispatch({
-          ip,
-          outcome: 'error',
-          source,
-          userAgent,
-        }).catch((err: unknown) => {
-          logger.warn({ err }, 'plausible: cannot track auth flow failed')
-        })
-        return response.redirect().toRoute('auth.login')
-      }
-
-      // If we're coming from signup and haven't already logged in, then store
-      // that they accepted terms:
-      if (source === 'signup' && !existingAccount && resolved) {
-        await Account.create({
-          did,
-          handle: resolved.handle,
-          lastActiveAt: DateTime.now(),
-          termsAcceptedAt: termsAcceptedOn,
-        })
-        activityService.dispatchBackfill(did, ip, userAgent)
-      } else if (resolved) {
-        await upsert(
-          Account,
-          ['did'],
-          [{ did, handle: resolved.handle, lastActiveAt: DateTime.now() }]
-        )
-        const account = await Account.findOrFail(did)
-        if (!account.lastActivitySyncAt) {
-          activityService.dispatchBackfill(did, ip, userAgent)
-        }
-      } else if (existingAccount) {
-        await existingAccount.merge({ lastActiveAt: DateTime.now() }).save()
-      } else {
-        await Account.create({ did, lastActiveAt: DateTime.now() })
-      }
-
-      // Every account must be watched (this is a no-op if already watched):
-      jetstreamService.addDid(did)
-
-      await auth.use('web').login(user)
-
-      rememberAccount({ request, response }, did)
-
-      AuthFlowCompleted.dispatch({
-        ip,
-        outcome: 'success',
+      return await this.#completeLogin(
+        { auth, i18n, logger, oauth, request, response, session },
+        user,
         source,
-        userAgent,
-      }).catch((err: unknown) => {
-        logger.warn({ err }, 'plausible: cannot track auth flow succeeded')
-      })
-
-      const importScopesUrl = await this.#importScopesUrl({ i18n, logger, oauth, session }, user)
-      if (importScopesUrl) return response.redirect(importScopesUrl)
-
-      return response.redirect().toIntendedRoute('dashboard.show')
+        source === 'signup' ? termsAcceptedOn : undefined
+      )
     } catch (err) {
       if (err instanceof OAuthCallbackError) {
         // The error parameter indicates either access_denied (user denied the
@@ -618,136 +633,32 @@ class StateMismatchError extends Error {
 }
 
 /**
- * Something valid that does not have to be resolved.
+ * Error early for handles on services we know are not us,
+ * pointing people to migrate.
  *
- * Such as when external logins are allowed (example: `"did:plc:1234..."`,
- * `"alice.bsky.social"`),
- * or a handle that uses our handle domain (`alice.eurosky.social`).
- */
-interface AllowedIdInput {
-  type: 'allowed-id'
-  value: AtIdentifierString
-}
-
-/**
- * OAuth server (example: `https://eurosky.social`).
- */
-interface ServiceUrlInput {
-  type: 'service-url'
-  value: UriString
-}
-
-/**
- * Something that looks valid but has to be resolved
- * (example: `alice.example.com`, `did:plc:z72i7hdynmk6r22z27h6tvur`).
- */
-interface UnresolvedInput {
-  type: 'unresolved'
-  value: AtIdentifierString
-}
-
-/**
- * Checks the type of input (URI, handle, or DID);
- * classifies as allowed ID (does not need to be resolved), a service URL, or
- * an unresolved value.
- *
- * > **Note**: input value is *not* touched, only classified in types.
- *
- * @param value
- *   Normalized input.
+ * @param identifier
+ *   Handle or email address (normalized).
+ * @param i18n
+ *   Translations.
  * @returns
- *   Classified input.
+ *   Nothing.
  * @throws
- *   When known invalid input is used.
+ *   Validation error for handles elsewhere.
  */
-function checkAuthInput(
-  value: string,
-  i18n: I18n
-): AllowedIdInput | ServiceUrlInput | UnresolvedInput {
-  // OAuth server (example: `https://eurosky.social`) but not a DID.
-  if (isUriString(value) && !isIdentifier(value)) {
-    // Reject early if external logins are not allowed (example:
-    // `https://bsky.social`).
-    if (
-      allowExternalLogins !== true &&
-      // We need to remove any trailing slashes to normalize:
-      value.toLowerCase().replace(/\/$/, '') !== oauthServerUrl.toLowerCase().replace(/\/$/, '')
-    ) {
-      throw createFieldError('input', value, i18n.t('oauth.unsupportedAccount'))
-    }
-
-    return { type: 'service-url', value }
+function checkElsewhere(identifier: string, i18n: I18n): undefined {
+  if (identifier.includes('@') || handleDomains.some((domain) => identifier.endsWith(domain))) {
+    return
   }
 
-  // Error early for non-did and non-handle.
-  if (!isIdentifier(value)) {
-    throw createFieldError('input', value, i18n.t('oauth.invalidAccount'))
-  }
+  // Note that `handleDomains` are already filtered out.
+  const elsewhere = WELL_KNOWN_HANDLE_DOMAINS.find((domain) => identifier.endsWith(domain))
+  if (!elsewhere) return
 
-  // Externals allowed, so any identifier goes (example: `"did:plc:1234..."`, `"alice.bsky.social"`).
-  if (allowExternalLogins === true) {
-    return { type: 'allowed-id', value }
-  }
-
-  // Handle configured, we can check it early (example: `alice.eurosky.social`).
-  if (handleDomain && isHandleString(value)) {
-    // We know these are not us.
-    // Note that `handleDomains` are already filtered out.
-    const elsewhere = WELL_KNOWN_HANDLE_DOMAINS.find((serviceDomain) =>
-      value.endsWith(serviceDomain)
-    )
-
-    if (elsewhere) {
-      const name = hosts.get(elsewhere.slice(1)) ?? elsewhere.slice(1)
-      throw createFieldError(
-        'input',
-        value,
-        i18n.t('oauth.elsewhereAccount', { handle: value, host: name }),
-        { migrate: name }
-      )
-    }
-
-    if (handleDomains.some((domain) => value.endsWith(domain))) {
-      return { type: 'allowed-id', value }
-    }
-
-    // Another handle, like `example.com`.
-  }
-
-  // A DID, or a handle on a domain we don't recognize: only the network can
-  // tell us its authorization server.
-  return { type: 'unresolved', value }
-}
-
-/**
- * Normalizes input values.
- *
- * @param input
- *   Input value to normalize.
- * @returns
- *   Normalized value.
- */
-function normalizeInput(input: string): string {
-  let result = input
-
-  // Convert a bare username into a full handle.
-  // `alice` > `alice.eurosky.social`.
-  if (handleDomain && !isIdentifier(result) && !isUriString(result)) {
-    result += handleDomain
-  }
-
-  // Handles are case-insensitive but canonically lowercase;
-  // unlike DIDs and URIs.
-  // `Alice.Eurosky.Social` > `alice.eurosky.social`.
-  if (isHandleString(result)) {
-    result = result.toLowerCase()
-  }
-
-  // Common typo.
-  // `alice.bluesky.social` > `alice.bsky.social`.
-  if (result.endsWith('.bluesky.social')) {
-    result = result.replace('.bluesky.social', '.bsky.social')
-  }
-
-  return result
+  const name = hosts.get(elsewhere.slice(1)) ?? elsewhere.slice(1)
+  throw createFieldError(
+    'identifier',
+    identifier,
+    i18n.t('oauth.elsewhereAccount', { handle: identifier, host: name }),
+    { migrate: name }
+  )
 }

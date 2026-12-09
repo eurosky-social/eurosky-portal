@@ -87,15 +87,6 @@ function toDate(value: string): DateTime<true> | undefined {
 /**
  * Normalize fields.
  *
- * Note: when you update this function (and push the changes),
- * it is important to run the `portal:resync-collection` commands
- * so that already-indexed rows pick up the changes.
- * Something like:
- *
- * ```sh
- * node ace portal:resync-collection app.bsky.feed.post
- * ```
- *
  * @param value
  *   Value.
  * @returns
@@ -104,7 +95,6 @@ function toDate(value: string): DateTime<true> | undefined {
  *   For unknown collections.
  */
 export function toPreview(value: Activity): Preview {
-  // Again, when changing these, run `node ace portal:resync-collection`!
   const $type = value.$type
   const createdAt = toCreatedAt(value)
   switch ($type) {
@@ -148,7 +138,6 @@ export function toPreview(value: Activity): Preview {
  *   Valid date time.
  */
 export function toCreatedAt(value: Activity): DateTime<true> | undefined {
-  // Again, when changing these, run `node ace portal:resync-collection`!
   const $type = value.$type
   switch ($type) {
     case 'app.bsky.feed.like':

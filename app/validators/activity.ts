@@ -6,17 +6,12 @@ export const activityQueryValidator = vine.create({
   /**
    * Cursor of the previous page.
    */
-  after: vine.string().maxLength(512).optional(),
+  after: vine.string().maxLength(2048).optional(),
 
   /**
    * Tab.
    */
   kind: vine.enum(activityTabs).optional(),
-
-  /**
-   * Snapshot anchor to pin the top of the list.
-   */
-  snapshot: vine.string().maxLength(512).optional(),
 })
 
 export const activityDetailValidator = vine.create({

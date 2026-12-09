@@ -16,6 +16,8 @@ export default defineConfig({
     // logo_uri: 'https://my-app.com/logo.png',
     tos_uri: new URL('/legal/terms', env.get('APP_URL')).toString(),
     policy_uri: new URL('/legal/privacy', env.get('APP_URL')).toString(),
+    // Not `/oauth/callback`: `/oauth/*` is the PDS, on the same host.
+    redirect_uris: ['/auth/callback'],
   },
 
   // For a confidential client, set this environment variable:

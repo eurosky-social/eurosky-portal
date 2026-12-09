@@ -55,7 +55,7 @@ export class TangledService {
    *   Repository.
    */
   async #getRepo(did: DidString): Promise<TangledRepo> {
-    const { client } = await pdsClient(did, { allowUnknownPds: true })
+    const { client } = await pdsClient(did)
     const response = await client.getRecord('org.tangled.repo.manifest', 'self', {
       repo: did,
       signal: AbortSignal.timeout(2000),

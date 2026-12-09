@@ -37,7 +37,7 @@ export class EventService {
     }
 
     try {
-      const { client, pds } = await pdsClient(authority, { allowUnknownPds: true })
+      const { client, pds } = await pdsClient(authority)
       const response = await client.getRecord(collection, rkey, {
         repo: authority,
         signal: AbortSignal.timeout(2000),

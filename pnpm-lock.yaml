@@ -220,9 +220,6 @@ importers:
       '@atcute/identity-resolver-node':
         specifier: ^2.0.1
         version: 2.0.1(@atcute/identity-resolver@2.0.3(@atcute/identity@2.0.2(@atcute/lexicons@2.1.1)(typescript@6.0.3))(@atcute/lexicons@2.1.1)(typescript@6.0.3))(@atcute/identity@2.0.2(@atcute/lexicons@2.1.1)(typescript@6.0.3))(@atcute/lexicons@2.1.1)
-      '@atcute/jetstream':
-        specifier: ^2.2.1
-        version: 2.2.1(@atcute/cid@2.5.0)(@atcute/lexicons@2.1.1)(react@19.3.1)(typescript@6.0.3)
       '@atcute/tid':
         specifier: ^1.1.4
         version: 1.1.4
@@ -398,9 +395,6 @@ importers:
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
-      '@types/ws':
-        specifier: ^8.18.2
-        version: 8.18.2
       '@vitejs/plugin-react':
         specifier: ^6.3.0
         version: 6.3.0(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
@@ -425,9 +419,6 @@ importers:
       vite:
         specifier: ^8.4.0
         version: 8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)
-      ws:
-        specifier: ^8.23.1
-        version: 8.23.1
       youch:
         specifier: ^4.1.1
         version: 4.1.1
@@ -934,24 +925,6 @@ packages:
     resolution: {integrity: sha512-C+AWyTwnOGXnZ1UnRbnLgsdcmKLTUSi2qATC8dUYQ43E0x4QGLevfpw9bwrmSUM31K3PK5bB/nII0AHj772pZA==}
     engines: {node: '>= 20.0.0'}
 
-  '@atcute/atproto@4.0.5':
-    resolution: {integrity: sha512-Xs+lez1RxkX0PHwm49z5lxbeC2qg24be3OkK//eE/vYdTSk/i6wUVw69yA3q9m4FpypEaBbqy5GabAV09480Qg==}
-    peerDependencies:
-      '@atcute/lexicons': ^2.0.0
-
-  '@atcute/cbor@2.3.8':
-    resolution: {integrity: sha512-gazXBcNTr2U3cRaCjfRbq2GKHJnWapUUA3mgehL+0tbVXEty2wf/LIwF9z46gjqjX2DYGGwkybF8lTI3dzHaNQ==}
-    peerDependencies:
-      '@atcute/cid': ^2.5.0
-
-  '@atcute/cid@2.5.0':
-    resolution: {integrity: sha512-CAZyzUdaQhuC+S7tGjoC7vgyDI2X4JU+CPO/7WjEU7HlNsAGXjSkD++5TlfnSWGDqUeqpjMZjUfFBZYHKzPHew==}
-
-  '@atcute/firehose@1.2.0':
-    resolution: {integrity: sha512-u6Oh137haGOzWNFbJzakUjjDOHvVNORY5r5H4v9OfHqVzFOYwSDptMYsD2TlRf4BbdtmHfjCb7pL1/D0eMfh6Q==}
-    peerDependencies:
-      '@atcute/lexicons': ^2.1.0
-
   '@atcute/identity-resolver-node@2.0.1':
     resolution: {integrity: sha512-UtcmhY4Oxk9tk1elTHmilcIXA1EFtGQae7mp3l8Xqs6EZsZyH3cUDf/2jS1CoRT1GE/i3WfnLaxYmdMIVau1kg==}
     peerDependencies:
@@ -970,16 +943,8 @@ packages:
     peerDependencies:
       '@atcute/lexicons': ^2.0.0
 
-  '@atcute/jetstream@2.2.1':
-    resolution: {integrity: sha512-QjgJSsqt0fVCuHxC0lAD/2mRYuw9Lb4HXKq9Y7FmseAkUBniZe/YJVCKKrUx4RDrLVoBdiyLfeoqneiY/OKERA==}
-    peerDependencies:
-      '@atcute/lexicons': ^2.0.0
-
   '@atcute/lexicons@2.1.1':
     resolution: {integrity: sha512-kHyqUW8g/Fq9LTctGh0TVBx0AmtecV6VSrRprrSbqKqHe9q8C6y+YPL3EMNq2l93XA1iDHkkvYwLdTcKL/lNbA==}
-
-  '@atcute/multibase@1.2.5':
-    resolution: {integrity: sha512-cReTONgYpQo/VHD3ZmzPNoyBKJgSk1J4h//cvvdVVJBMar+SjlQ/sUXeTjQfuyfmDKv+TLKhmutLcvbMcQ9Rvw==}
 
   '@atcute/tid@1.1.4':
     resolution: {integrity: sha512-RVjGAxu+WgcQjs7AkicZKOqLOncnuXh7a0xUHTfXTYZjXSszB7jBLgrcLWjpU0mBTko9dT+GajsXAcBGYmzYKQ==}
@@ -2099,15 +2064,6 @@ packages:
     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
     engines: {node: '>=20.0.0'}
 
-  '@mary-ext/ds-queue@0.1.0':
-    resolution: {integrity: sha512-7CIK/NZrACIzPq2x8SyRFMe7glujx4v1foQfJV6/WOvfosMcn/XOX+ZzrGo3+vjIGE5aEmQpFjWO3lktnOu+xQ==}
-
-  '@mary-ext/event-iterator@1.1.1':
-    resolution: {integrity: sha512-G+moITMlbSWPoB/ZGY52g2+8EjVIVcXnsnB9TMj6cF9kS9ZND+pcxzMkcIC0jM9ULYenNecf1ctZ7F6IxDcI9A==}
-
-  '@mary-ext/simple-event-emitter@1.1.0':
-    resolution: {integrity: sha512-Tx5raGtZ0n3f42+04rDt0G6n008g5FwxPQIkZcsMSkKB2dNTQnRkvk/iaa59khud71Ckiz1pH9HPetGO7w/Xaw==}
-
   '@noble/curves@1.9.7':
     resolution: {integrity: sha512-gbKGcRUYIjA3/zCCNaWDciTMFI0dCkvou3TL8Zmy5Nc7sJ47a0jtOeZoTaMxkuqRo9cRhjOdZJXegxYE5FN/xw==}
     engines: {node: ^14.21.3 || >=16}
@@ -3207,9 +3163,6 @@ packages:
   '@types/validator@13.15.10':
     resolution: {integrity: sha512-T8L6i7wCuyoK8A/ZeLYt1+q0ty3Zb9+qbSSvrIVitzT3YjZqkTZ40IbRsPanlB4h1QB3JVL1SYCdR6ngtFYcuA==}
 
-  '@types/ws@8.18.2':
-    resolution: {integrity: sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w==}
-
   '@typescript-eslint/eslint-plugin@8.74.0':
     resolution: {integrity: sha512-z3KXk1+Vm+d82ZRplOoC89ho4Rf1da5ju6sx8//92GnN532U62DGPjECXkkVqtYzIv0zoJlpO39SX2Z9tk6LVw==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
@@ -4228,9 +4181,6 @@ packages:
   etcd3@1.1.2:
     resolution: {integrity: sha512-YIampCz1/OmrVo/tR3QltAVUtYCQQOSFoqmHKKeoHbalm+WdXe3l4rhLIylklu8EzR/I3PBiOF4dC847dDskKg==}
     engines: {node: '>=16'}
-
-  event-target-polyfill@0.0.4:
-    resolution: {integrity: sha512-Gs6RLjzlLRdT8X9ZipJdIZI/Y6/HhRLyq9RdDlCsnpxr/+Nn6bU2EFGuC94GjxqhM+Nmij2Vcq98yoHrU8uNFQ==}
 
   event-target-shim@5.0.1:
     resolution: {integrity: sha512-i/2XbnSz/uxRCU6+NdVJgKWDTM427+MqYbkQzD321DuCQJUqOuJKIA0IM2+W2xtYHdKOmZ4dR6fExsd4SXL+WQ==}
@@ -5450,14 +5400,6 @@ packages:
   parseurl@1.3.3:
     resolution: {integrity: sha512-CiyeOxFT/JZyN5m0z9PfXw4SCBJ6Sygz1Dpl0wqjlhDEGGBP1GnsUVEL0p63hoG1fcj3fHynXi9NYO4nWOL+qQ==}
     engines: {node: '>= 0.8'}
-
-  partysocket@1.3.0:
-    resolution: {integrity: sha512-1zToNyolZFK/7nuAw/K2bZrNzFqaZyRoCEkS+9vG6WSC5ikrN6qWRe96q6ImU51uptz2r+dAwSkwhJVdQi4LiA==}
-    peerDependencies:
-      react: '>=17'
-    peerDependenciesMeta:
-      react:
-        optional: true
 
   path-browserify@1.0.1:
     resolution: {integrity: sha512-b7uo2UCUOYZcnF/3ID0lulOJi/bafxa1xPe7ZPsammBSpjSWQkjNxlt635YGS2MiR9GjvuXCtz2emr3jbsz98g==}
@@ -7051,33 +6993,6 @@ snapshots:
       '@ast-grep/napi-win32-ia32-msvc': 0.51.3
       '@ast-grep/napi-win32-x64-msvc': 0.51.3
 
-  '@atcute/atproto@4.0.5(@atcute/lexicons@2.1.1)':
-    dependencies:
-      '@atcute/lexicons': 2.1.1
-
-  '@atcute/cbor@2.3.8(@atcute/cid@2.5.0)':
-    dependencies:
-      '@atcute/cid': 2.5.0
-      '@atcute/multibase': 1.2.5
-      '@atcute/uint8array': 1.2.1
-
-  '@atcute/cid@2.5.0':
-    dependencies:
-      '@atcute/multibase': 1.2.5
-      '@atcute/uint8array': 1.2.1
-
-  '@atcute/firehose@1.2.0(@atcute/cid@2.5.0)(@atcute/lexicons@2.1.1)(react@19.3.1)':
-    dependencies:
-      '@atcute/cbor': 2.3.8(@atcute/cid@2.5.0)
-      '@atcute/lexicons': 2.1.1
-      '@atcute/uint8array': 1.2.1
-      '@mary-ext/event-iterator': 1.1.1
-      '@mary-ext/simple-event-emitter': 1.1.0
-      partysocket: 1.3.0(react@19.3.1)
-    transitivePeerDependencies:
-      - '@atcute/cid'
-      - react
-
   '@atcute/identity-resolver-node@2.0.1(@atcute/identity-resolver@2.0.3(@atcute/identity@2.0.2(@atcute/lexicons@2.1.1)(typescript@6.0.3))(@atcute/lexicons@2.1.1)(typescript@6.0.3))(@atcute/identity@2.0.2(@atcute/lexicons@2.1.1)(typescript@6.0.3))(@atcute/lexicons@2.1.1)':
     dependencies:
       '@atcute/identity': 2.0.2(@atcute/lexicons@2.1.1)(typescript@6.0.3)
@@ -7100,20 +7015,6 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@atcute/jetstream@2.2.1(@atcute/cid@2.5.0)(@atcute/lexicons@2.1.1)(react@19.3.1)(typescript@6.0.3)':
-    dependencies:
-      '@atcute/atproto': 4.0.5(@atcute/lexicons@2.1.1)
-      '@atcute/firehose': 1.2.0(@atcute/cid@2.5.0)(@atcute/lexicons@2.1.1)(react@19.3.1)
-      '@atcute/lexicons': 2.1.1
-      '@mary-ext/event-iterator': 1.1.1
-      '@mary-ext/simple-event-emitter': 1.1.0
-      partysocket: 1.3.0(react@19.3.1)
-      valibot: 1.5.0(typescript@6.0.3)
-    transitivePeerDependencies:
-      - '@atcute/cid'
-      - react
-      - typescript
-
   '@atcute/lexicons@2.1.1':
     dependencies:
       '@atcute/uint8array': 1.2.1
@@ -7121,10 +7022,6 @@ snapshots:
       '@oomfware/eval': 0.1.0
       '@standard-schema/spec': 1.1.0
       esm-env: 1.2.2
-
-  '@atcute/multibase@1.2.5':
-    dependencies:
-      '@atcute/uint8array': 1.2.1
 
   '@atcute/tid@1.1.4':
     dependencies:
@@ -8817,14 +8714,6 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.1
 
-  '@mary-ext/ds-queue@0.1.0': {}
-
-  '@mary-ext/event-iterator@1.1.1':
-    dependencies:
-      '@mary-ext/ds-queue': 0.1.0
-
-  '@mary-ext/simple-event-emitter@1.1.0': {}
-
   '@noble/curves@1.9.7':
     dependencies:
       '@noble/hashes': 1.8.0
@@ -10056,10 +9945,6 @@ snapshots:
 
   '@types/validator@13.15.10': {}
 
-  '@types/ws@8.18.2':
-    dependencies:
-      '@types/node': 26.6.11
-
   '@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@eslint-community/regexpp': 4.12.3
@@ -10986,8 +10871,6 @@ snapshots:
       '@grpc/proto-loader': 0.7.15
       bignumber.js: 9.3.1
       cockatiel: 3.2.1
-
-  event-target-polyfill@0.0.4: {}
 
   event-target-shim@5.0.1: {}
 
@@ -12289,12 +12172,6 @@ snapshots:
       entities: 9.0.0
 
   parseurl@1.3.3: {}
-
-  partysocket@1.3.0(react@19.3.1):
-    dependencies:
-      event-target-polyfill: 0.0.4
-    optionalDependencies:
-      react: 19.3.1
 
   path-browserify@1.0.1: {}
 

@@ -4,7 +4,6 @@ import type { NextFn } from '@adonisjs/core/types/http'
 import { setUser } from '@adonisjs/otel/helpers'
 import logger from '@adonisjs/core/services/logger'
 import Account from '#models/account'
-import jetstreamService from '#services/jetstream_service'
 
 /**
  * Silent auth middleware can be used as a global middleware to silent check
@@ -21,8 +20,6 @@ export default class SilentAuthMiddleware {
 
       setUser({ did, id: did })
 
-      // Any request is proof this account is not dormant.
-      jetstreamService.addDid(did)
       Account.query()
         .where('did', did)
         .update({ lastActiveAt: DateTime.now().toSQL() })

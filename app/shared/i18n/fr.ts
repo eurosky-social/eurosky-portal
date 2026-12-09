@@ -30,7 +30,6 @@ const fr = {
   'activity.article.updated': 'Mis à jour le {date}',
   'activity.book.finished': 'Lecture terminée',
   'activity.book.started': 'Lecture commencée',
-  'activity.count': '{count, plural, one {# activité} other {# activités}}',
   'activity.description':
     'Vos publications, j’aime et plus encore, depuis des applications comme Mu, Bluesky et d’autres.',
   'activity.detail.favoriteApp': 'Vous avez ajouté <strong>{name}</strong> à vos favoris',
@@ -80,8 +79,6 @@ const fr = {
   'activity.rsvp.notgoingNamed': 'Vous ne participez pas à <strong>{name}</strong>',
   'activity.rsvp.other': 'Vous avez répondu à un événement',
   'activity.rsvp.otherNamed': 'Vous avez répondu à <strong>{name}</strong>',
-  'activity.showing':
-    '{count, number} sur {total, plural, one {# activité} other {# activités}} affichée(s).',
   'activity.tab.all': 'Tout',
   'activity.tab.follow': 'Abonnements',
   'activity.tab.like': 'J’aime',
@@ -142,8 +139,6 @@ const fr = {
   'createAccount.title': 'Créez votre compte {orgName}.',
   'dashboard.activity.heading': 'Activité récente',
   'dashboard.activity.subheading': 'Vos dernières publications, j’aime et plus encore.',
-  'dashboard.activity.syncing':
-    'Synchronisation de votre activité en cours, cela peut prendre un instant…',
   'dashboard.activity.viewAll': 'Voir toute l’activité',
   'dashboard.featuredApps.browseMore': 'Voir plus d’applications',
   'dashboard.featuredApps.heading': 'Applications phares',
@@ -169,21 +164,11 @@ const fr = {
   'errors.serverError.heading': 'Une erreur s’est produite',
   'errors.serverError.title': 'Erreur serveur',
   'faq.title': 'Foire aux questions',
-  'files.breakdown.item': '{category} — {size}',
-  'files.breakdown.title': 'Répartition',
-  'files.breakdown.total': '{size} au total',
-  'files.category.all': 'Tout',
-  'files.category.image': 'Photos',
-  'files.category.other': 'Autres',
-  'files.category.video': 'Vidéos',
-  'files.count': '{count, plural, one {# fichier} other {# fichiers}}',
   'files.download.action': 'Télécharger',
   'files.download.actionBusy': 'Téléchargement…',
   'files.download.error': 'Impossible de télécharger le fichier.',
   'files.empty': 'Aucun fichier stocké n’a été trouvé pour ce compte.',
-  'files.emptyCategory': 'Aucun fichier dans cette catégorie.',
-  'files.failed':
-    'Impossible de synchroniser vos fichiers pour le moment. Nous continuons d’essayer.',
+  'files.failed': 'Impossible de charger vos fichiers pour le moment. Réessayez plus tard.',
   'files.loadError': 'Impossible de charger les fichiers.',
   'files.loadMore': 'Charger plus',
   'files.open.action': 'Ouvrir',
@@ -191,13 +176,8 @@ const fr = {
   'files.open.error': 'Impossible d’ouvrir le fichier.',
   'files.preview.load': 'Charger l’aperçu',
   'files.preview.notAvailable': 'Aperçu non disponible.',
-  'files.showing':
-    'Affichage de {visible, number} sur {total, plural, one {# fichier} other {# fichiers}}.',
-  'files.showingCategory':
-    'Affichage de {visible, number} sur {total, plural, one {# fichier} other {# fichiers}} dans {category}.',
   'files.subtitle':
-    'Voyez combien de données votre compte utilise et parcourez les fichiers que les applications stockent pour vous. La provenance de chaque fichier n’est pas encore indiquée.',
-  'files.syncing': 'Synchronisation de vos fichiers, cela peut prendre un moment…',
+    'Parcourez les fichiers que les applications stockent pour vous. La provenance de chaque fichier n’est pas encore indiquée.',
   'footer.about': 'À propos d’{orgName}',
   'footer.copyright': '© {year} {orgName}. Tous droits réservés.',
   'footer.foundation':
@@ -217,13 +197,16 @@ const fr = {
   'home.subheading': 'De nouvelles applications sont créées en permanence !',
   'legal.loadError':
     'Impossible de charger la politique de confidentialité ou les conditions d’utilisation',
+  'login.codeLabel': 'Code reçu par e-mail',
   'login.continue': 'Continuer →',
   'login.forgetAccount': 'Retirer {handle} de cette liste',
   'login.forgotPassword': 'Mot de passe oublié? <link>Réinitialisez-le</link>',
-  'login.handleLabel': 'Votre identifiant Atmosphere',
+  'login.identifierLabel': 'Votre identifiant ou adresse e-mail',
   'login.noAccount': 'Vous n’avez pas de compte? <signUp>Inscrivez-vous</signUp>',
   'login.otherAccount': 'Utiliser un autre compte',
-  'login.subtitle': 'Saisissez votre identifiant ci-dessous pour vous connecter à votre compte',
+  'login.passwordLabel': 'Mot de passe',
+  'login.subtitle':
+    'Saisissez votre identifiant ou adresse e-mail et votre mot de passe pour vous connecter',
   'login.subtitleLast': 'Continuez avec un compte déjà utilisé ou utilisez-en un autre.',
   'login.title': 'Connectez-vous à votre compte {orgName}.',
   'markdown.error': 'Ce contenu n’a pas pu être affiché.',
@@ -255,13 +238,13 @@ const fr = {
   'nav.sidebar': 'Barre latérale',
   'nav.signIn': 'Se connecter',
   'nav.skipToContent': 'Aller au contenu',
-  'oauth.accountNotFound':
-    'Nous n’avons trouvé aucun compte pour {handle}. Vérifiez votre identifiant et réessayez.',
   'oauth.cancelledSignup': 'Vous avez annulé la création de votre compte',
+  'oauth.codeRequired': 'Nous avons envoyé un code de connexion à {hint} ; saisissez-le ci-dessous',
   'oauth.deniedSignIn': 'Vous avez refusé la tentative de connexion',
   'oauth.elsewhereAccount':
     '{handle} est un compte {host}. {productTitle} ne fonctionne actuellement qu’avec les comptes {orgName}.',
-  'oauth.invalidAccount': 'Veuillez saisir un compte Atmosphere valide',
+  'oauth.invalidCode': 'Ce code ou le mot de passe n’est pas valide',
+  'oauth.invalidCredentials': 'Identifiant, adresse e-mail ou mot de passe incorrect',
   'oauth.loginFailed':
     'Nous n’avons pas pu vous connecter pour le moment, veuillez réessayer plus tard.',
   'oauth.otherSession':
@@ -271,8 +254,6 @@ const fr = {
     'Nous n’avons pas pu créer votre compte pour le moment, veuillez réessayer plus tard.',
   'oauth.unknownCallbackError': 'Une erreur inconnue s’est produite, veuillez réessayer plus tard.',
   'oauth.unknownError': 'Une erreur inconnue s’est produite',
-  'oauth.unsupportedAccount':
-    '{productTitle} n’est actuellement disponible que pour les comptes {orgName}.',
   'oauth2.account': 'Vous connectez {handle}.',
   'oauth2.allow': 'Autoriser',
   'oauth2.deny': 'Refuser',
@@ -320,8 +301,6 @@ const fr = {
   'theme.setDark': 'Passer au thème sombre',
   'theme.setLight': 'Passer au thème clair',
   'validator.shared.messages.accepted': 'Le champ {field} doit être accepté.',
-  'validator.shared.messages.at-handle':
-    'Veuillez saisir un compte Atmosphere valide, par exemple nom{domain}',
   'validator.shared.messages.enum': 'Le champ {field} sélectionné n’est pas valide.',
   'validator.shared.messages.max': 'Le champ {field} ne doit pas dépasser {max}.',
   'validator.shared.messages.min': 'Le champ {field} doit contenir au moins {min}.',
