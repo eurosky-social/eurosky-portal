@@ -140,8 +140,32 @@ const listingLinkRow = /*#__PURE__*/ l.typedObject<ListingLinkRow>(
 
 export { listingLinkRow }
 
+type ListingTeamMemberRow = {
+  $type?: 'fyi.atstore.directory.getListing#listingTeamMemberRow'
+  did: l.DidString
+  role?: string
+}
+
+export type { ListingTeamMemberRow }
+
+const listingTeamMemberRow = /*#__PURE__*/ l.typedObject<ListingTeamMemberRow>(
+  $nsid,
+  'listingTeamMemberRow',
+  /*#__PURE__*/ l.object({
+    did: /*#__PURE__*/ l.string({ format: 'did' }),
+    role: /*#__PURE__*/ l.optional(/*#__PURE__*/ l.string({ maxLength: 640 })),
+  }),
+)
+
+export { listingTeamMemberRow }
+
 type ListingDetailResponse = {
   $type?: 'fyi.atstore.directory.getListing#listingDetailResponse'
+
+  /**
+   * People behind the listing, in display order.
+   */
+  team?: ListingTeamMemberRow[]
   links?: ListingLinkRow[]
   listing: ListingCardGet
   repoDid: string | null
@@ -163,6 +187,13 @@ const listingDetailResponse =
     $nsid,
     'listingDetailResponse',
     /*#__PURE__*/ l.object({
+      team: /*#__PURE__*/ l.optional(
+        /*#__PURE__*/ l.array(
+          /*#__PURE__*/ l.ref<ListingTeamMemberRow>(
+            (() => listingTeamMemberRow) as any,
+          ),
+        ),
+      ),
       links: /*#__PURE__*/ l.optional(
         /*#__PURE__*/ l.array(
           /*#__PURE__*/ l.ref<ListingLinkRow>((() => listingLinkRow) as any),

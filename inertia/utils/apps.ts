@@ -1,4 +1,4 @@
-import { type AtUriParts, type AtUriString, AtUri, parseAtUriString } from '@atproto/syntax'
+import { type PublicAtUriParts, type AtUriString, AtUri, parseAtUriString } from '@atproto/syntax'
 import { type AtTagUriParts, apps } from '#shared/apps'
 
 /**
@@ -36,7 +36,7 @@ const localStorageKey = 'preferred-apps'
  */
 export function find(atUri: AtTagUriString | AtUriString): Array<Choice> {
   const result: Array<Choice> = []
-  let parts: AtUriParts | AtTagUriParts | undefined
+  let parts: PublicAtUriParts | AtTagUriParts | undefined
 
   if (atUri.startsWith(atTag)) {
     const tag = atUri.slice(atTag.length)
@@ -46,7 +46,7 @@ export function find(atUri: AtTagUriString | AtUriString): Array<Choice> {
       } catch {}
     }
   } else {
-    const parsed = parseAtUriString(atUri, { strict: false })
+    const parsed = parseAtUriString(atUri, { strict: false, type: 'public' })
     if (parsed.success) parts = parsed.value
   }
 

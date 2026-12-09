@@ -3,8 +3,8 @@
  */
 
 import { l } from '@atproto/lex'
-import * as LabelDefs from '../../../com/atproto/label/defs.defs.ts'
 import * as EmbedExternal from '../embed/external.defs.ts'
+import * as LabelDefs from '../../../com/atproto/label/defs.defs.ts'
 import * as GraphDefs from '../graph/defs.defs.ts'
 import * as NotificationDefs from '../notification/defs.defs.ts'
 import * as RepoStrongRef from '../../../com/atproto/repo/strongRef.defs.ts'
@@ -772,6 +772,11 @@ type BskyAppStatePref = {
    * An array of tokens which identify nudges (modals, popups, tours, highlight dots) that should be shown to the user.
    */
   queuedNudges?: string[]
+
+  /**
+   * Hide post view counts in the app. Defaults to false.
+   */
+  hidePostViewCounts?: boolean
   activeProgressGuide?: BskyAppProgressGuide
 }
 
@@ -793,6 +798,7 @@ const bskyAppStatePref = /*#__PURE__*/ l.typedObject<BskyAppStatePref>(
         maxLength: 1000,
       }),
     ),
+    hidePostViewCounts: /*#__PURE__*/ l.optional(/*#__PURE__*/ l.boolean()),
     activeProgressGuide: /*#__PURE__*/ l.optional(
       /*#__PURE__*/ l.ref<BskyAppProgressGuide>(
         (() => bskyAppProgressGuide) as any,

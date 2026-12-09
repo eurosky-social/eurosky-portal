@@ -48,7 +48,7 @@
   "resolutions": {
     "app.bsky.actor.defs": {
       "uri": "at://did:plc:4v4y5r3lwsbtmsxhile2ljac/com.atproto.lexicon.schema/app.bsky.actor.defs",
-      "cid": "bafyreidyjvyaakb5qtem5ibd7zv4djynlgihcd3qpchr65pilvlx6oo2yu"
+      "cid": "bafyreiajtitdz26r676yenpzbwfw4jfx4azbpi3uqqmngrusu6dd6jszra"
     },
     "app.bsky.actor.getProfile": {
       "uri": "at://did:plc:4v4y5r3lwsbtmsxhile2ljac/com.atproto.lexicon.schema/app.bsky.actor.getProfile",
@@ -276,7 +276,7 @@
     },
     "fyi.atstore.directory.getListing": {
       "uri": "at://did:plc:dvy6bdnofdfc4php4s5b457d/com.atproto.lexicon.schema/fyi.atstore.directory.getListing",
-      "cid": "bafyreiehu24hcz62w2yyy63e4trx5at7hef4rs2owincq7ud4vcmyz2c6y"
+      "cid": "bafyreidupbm2bhdfwkpk6f7tarsiwwuol4kr2ttsgd3k3qnxj4p4dguzrm"
     },
     "fyi.atstore.listing.favorite": {
       "uri": "at://did:plc:dvy6bdnofdfc4php4s5b457d/com.atproto.lexicon.schema/fyi.atstore.listing.favorite",
