@@ -113,7 +113,7 @@
     "mdast-util-from-markdown": "^2.1.0",
     "mdast-util-to-hast": "^13.2.2",
     "micromark-util-sanitize-uri": "^2.0.1",
-    "motion": "^14.14.0",
+    "motion": "^15.0.2",
     "proxy-addr": "^2.0.8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
