@@ -1,4 +1,4 @@
-import { type AtUriParts, type AtUriString, ifAtIdentifierString } from '@atproto/syntax'
+import { type PublicAtUriParts, type AtUriString, ifAtIdentifierString } from '@atproto/syntax'
 import type { MessageKey } from '#shared/i18n'
 
 /**
@@ -55,7 +55,7 @@ export interface CatalogApp {
 /**
  * Turn `at://` URI parts into a web URL for an app, if it supports them.
  */
-export type FromAtUri = (parts: AtUriParts | AtTagUriParts) => string | undefined
+export type FromAtUri = (parts: PublicAtUriParts | AtTagUriParts) => string | undefined
 
 /**
  * How the “open with” launcher opens things in an app.
@@ -75,7 +75,7 @@ interface Launcher {
 /**
  * Turn a web URL of an app into `at://` URI parts, if it is one.
  */
-export type ToAtUri = (url: URL) => AtUriParts | AtTagUriParts | undefined
+export type ToAtUri = (url: URL) => PublicAtUriParts | AtTagUriParts | undefined
 
 /**
  * Mu.
@@ -101,7 +101,12 @@ export const apps: ReadonlyArray<CatalogApp> = [
         const event = /^\/p\/([^/]+)\/e\/([^/]+)\/?$/.exec(url.pathname)
         const authority = event ? ifAtIdentifierString(event[1]) : undefined
         if (event && authority) {
-          return { authority, collection: 'community.lexicon.calendar.event', rkey: event[2] }
+          return {
+            isSpace: false,
+            authority,
+            collection: 'community.lexicon.calendar.event',
+            rkey: event[2],
+          }
         }
       },
     },
@@ -149,8 +154,8 @@ export const apps: ReadonlyArray<CatalogApp> = [
         const [, rawAuthority, rkey] = profileMatch
         const authority = rawAuthority ? ifAtIdentifierString(rawAuthority) : undefined
         if (!authority) return
-        if (rkey) return { authority, collection: 'app.bsky.feed.post', rkey }
-        return { authority }
+        if (rkey) return { isSpace: false, authority, collection: 'app.bsky.feed.post', rkey }
+        return { isSpace: false, authority }
       },
     },
   },
@@ -169,6 +174,7 @@ export const apps: ReadonlyArray<CatalogApp> = [
         const book = /^\/books\/([^/]+)\/?$/.exec(url.pathname)
         if (book?.[1]) {
           return {
+            isSpace: false,
             authority: 'did:plc:enu2j5xjlqsjaylv3du4myh4',
             collection: 'buzz.bookhive.catalogBook',
             rkey: book[1],
@@ -279,8 +285,8 @@ export const apps: ReadonlyArray<CatalogApp> = [
         const [, rawAuthority, rkey] = profileMatch
         const authority = rawAuthority ? ifAtIdentifierString(rawAuthority) : undefined
         if (!authority) return
-        if (rkey) return { authority, collection: 'app.bsky.feed.post', rkey }
-        return { authority }
+        if (rkey) return { isSpace: false, authority, collection: 'app.bsky.feed.post', rkey }
+        return { isSpace: false, authority }
       },
     },
     madeInEurope: true,
@@ -360,7 +366,12 @@ export const apps: ReadonlyArray<CatalogApp> = [
         const event = /^\/([^/]+)\/([^/]+)\/?$/.exec(url.pathname)
         const authority = event ? ifAtIdentifierString(event[1]) : undefined
         if (event && authority) {
-          return { authority, collection: 'community.lexicon.calendar.event', rkey: event[2] }
+          return {
+            isSpace: false,
+            authority,
+            collection: 'community.lexicon.calendar.event',
+            rkey: event[2],
+          }
         }
       },
     },
@@ -388,12 +399,13 @@ export const apps: ReadonlyArray<CatalogApp> = [
 
         const profile = /^\/u\/([^/]+)\/?$/.exec(url.pathname)
         const profileAuthority = profile?.[1] ? ifAtIdentifierString(profile[1]) : undefined
-        if (profileAuthority) return { authority: profileAuthority }
+        if (profileAuthority) return { isSpace: false, authority: profileAuthority }
 
         const article = /^\/a\/([^/]+)\/([^/]+)\/?$/.exec(url.pathname)
         const articleAuthority = article ? ifAtIdentifierString(article[1]) : undefined
         if (article && articleAuthority) {
           return {
+            isSpace: false,
             authority: articleAuthority,
             collection: 'site.standard.document',
             rkey: article[2],
@@ -426,7 +438,13 @@ export const apps: ReadonlyArray<CatalogApp> = [
         if (url.hostname !== 'tangled.org') return
         const repo = /^\/(did:[^/]+)\/?$/.exec(url.pathname)
         const authority = repo ? ifAtIdentifierString(repo[1]) : undefined
-        if (authority) return { authority, collection: 'org.tangled.repo.manifest', rkey: 'self' }
+        if (authority)
+          return {
+            isSpace: false,
+            authority,
+            collection: 'org.tangled.repo.manifest',
+            rkey: 'self',
+          }
       },
     },
     madeInEurope: true,

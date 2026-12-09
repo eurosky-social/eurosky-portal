@@ -1,19 +1,31 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import type { AtUriParts } from '@atproto/syntax'
+import type { PublicAtUriParts } from '@atproto/syntax'
 import { type AtTagUriParts, apps } from '#shared/apps'
 
 const did = 'did:web:a.com'
-const post: AtUriParts = { authority: did, collection: 'app.bsky.feed.post', rkey: 'b' }
-const document: AtUriParts = { authority: did, collection: 'site.standard.document', rkey: 'b' }
-const event: AtUriParts = {
+const post: PublicAtUriParts = {
+  isSpace: false,
+  authority: did,
+  collection: 'app.bsky.feed.post',
+  rkey: 'b',
+}
+const document: PublicAtUriParts = {
+  isSpace: false,
+  authority: did,
+  collection: 'site.standard.document',
+  rkey: 'b',
+}
+const event: PublicAtUriParts = {
+  isSpace: false,
   authority: did,
   collection: 'community.lexicon.calendar.event',
   rkey: 'b',
 }
-const profile: AtUriParts = { authority: did }
+const profile: PublicAtUriParts = { isSpace: false, authority: did }
 const tag: AtTagUriParts = { tag: 'b c' }
-const book: AtUriParts = {
+const book: PublicAtUriParts = {
+  isSpace: false,
   authority: 'did:plc:enu2j5xjlqsjaylv3du4myh4',
   collection: 'buzz.bookhive.catalogBook',
   rkey: 'bk_b',
@@ -33,7 +45,8 @@ const standardReader = apps.find(function (app) {
 const tangled = apps.find(function (app) {
   return app.atUri.endsWith('/3mj66idq2fp2t')
 })?.launcher
-const repo: AtUriParts = {
+const repo: PublicAtUriParts = {
+  isSpace: false,
   authority: 'did:plc:hz632ic6fwn2ttc5uwgrrfkz',
   collection: 'org.tangled.repo.manifest',
   rkey: 'self',
@@ -77,6 +90,7 @@ for (const [name, rkey, host] of [
 
     test('should open profile records', function () {
       const result = launcher?.fromAtUri({
+        isSpace: false,
         authority: did,
         collection: 'app.bsky.actor.profile',
         rkey: 'self',
@@ -109,6 +123,7 @@ for (const [name, rkey, host] of [
       const result = launcher?.toAtUri(new URL(`https://${host}/profile/a.com`))
 
       assert.deepEqual(result, {
+        isSpace: false,
         authority: 'a.com',
       })
     })
@@ -117,6 +132,7 @@ for (const [name, rkey, host] of [
       const result = launcher?.toAtUri(new URL(`https://${host}/profile/a.com/post/b`))
 
       assert.deepEqual(result, {
+        isSpace: false,
         authority: 'a.com',
         collection: 'app.bsky.feed.post',
         rkey: 'b',
@@ -186,6 +202,7 @@ test('Standard reader: toAtUri', function () {
     const result = standardReader?.toAtUri(new URL('https://standard-reader.app/a/a.com/b'))
 
     assert.deepEqual(result, {
+      isSpace: false,
       authority: 'a.com',
       collection: 'site.standard.document',
       rkey: 'b',
@@ -196,6 +213,7 @@ test('Standard reader: toAtUri', function () {
     const result = standardReader?.toAtUri(new URL('https://standard-reader.app/u/a.com'))
 
     assert.deepEqual(result, {
+      isSpace: false,
       authority: 'a.com',
     })
   })
@@ -342,6 +360,7 @@ test('Tangled: fromAtUri', function () {
 
   test('should open Tangled profiles', function () {
     const result = tangled?.fromAtUri({
+      isSpace: false,
       authority: did,
       collection: 'org.tangled.actor.profile',
       rkey: 'self',
