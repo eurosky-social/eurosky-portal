@@ -1,6 +1,8 @@
+import app from '@adonisjs/core/services/app'
 import { test } from '@japa/runner'
 import IdentityService from '#services/identity_service'
 import env from '#start/env'
+import { createAccount } from '../../pds.ts'
 import { setEnv } from '../helpers.ts'
 
 // Not the one tests swap in (see `tests/pds.ts`).
@@ -41,6 +43,14 @@ test.group('services / identity', function () {
     cleanup(setEnv('ALLOW_EXTERNAL_LOGINS', true))
 
     assert.isUndefined(new IdentityService().pdsOrigins)
+  })
+
+  test('should verify handles on our PDS by asking it', async function ({ assert }) {
+    const account = await createAccount()
+    const identity = await app.container.make(IdentityService)
+    const { handle } = await identity.resolveDid(account.did)
+
+    assert.equal(handle, account.handle)
   })
 })
 

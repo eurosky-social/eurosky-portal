@@ -9,7 +9,7 @@ import { XrpcHandleResolver } from '@atcute/identity-resolver'
 import { Client, type DidString, type HandleString } from '@atproto/lex'
 import { buildAtprotoLoopbackClientMetadata, NodeOAuthClient } from '@atproto/oauth-client-node'
 import * as lexicon from '#lexicons/index'
-import IdentityService from '#services/identity_service'
+import IdentityService, { DomainHandleResolver } from '#services/identity_service'
 import env from '#start/env'
 
 /**
@@ -80,9 +80,13 @@ export async function startPds(): Promise<() => Promise<undefined>> {
     const [pds = '', plc = ''] = String(line).split(' ')
     url = new URL(pds).href
     const identity = new IdentityService()
-    // Local, and handles of the PDS are not in DNS.
+    // Local; its handles (`.test`) are not in DNS, so it must be asked.
     identity.fetch = globalThis.fetch
-    identity.handleResolver = new XrpcHandleResolver({ serviceUrl: url })
+    identity.handleResolver = new DomainHandleResolver({
+      domains: ['.test'],
+      local: new XrpcHandleResolver({ serviceUrl: url }),
+      other: identity.handleResolver,
+    })
     identity.pdsOrigins = new Set([new URL(url).origin])
     identity.plcUrl = new URL(plc).href
     app.container.swap(IdentityService, () => identity)

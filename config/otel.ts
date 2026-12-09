@@ -45,6 +45,15 @@ export default defineConfig({
         }
       },
     },
+    // Don’t report outgoing requests to hosts that people control.
+    '@opentelemetry/instrumentation-undici': {
+      ignoreRequestHook(request): boolean {
+        return (
+          request.path.startsWith('/.well-known/atproto-did') ||
+          request.path.startsWith('/.well-known/did.json')
+        )
+      },
+    },
   },
   serviceName: packageJson.name,
   serviceVersion: packageJson.version,

@@ -9,11 +9,13 @@ import {
   type ResolvedActor,
   WebDidDocumentResolver,
   WellKnownHandleResolver,
+  XrpcHandleResolver,
 } from '@atcute/identity-resolver'
 import { NodeDnsHandleResolver } from '@atcute/identity-resolver-node'
 import { safeFetchWrap } from '@atproto-labs/fetch-node'
 import type { DidString } from '@atproto/lex'
 import env from '#start/env'
+import { getHandleDomains } from '#utils/oauth'
 
 /**
  * Fetch for URLs that people control: HTTPS, default port, public addresses;
@@ -25,14 +27,79 @@ const safeFetch = safeFetchWrap({
 })
 
 /**
- * Handle resolver: DNS, and `.well-known` with {@linkcode safeFetch}.
+ * Handle resolver for handles elsewhere: DNS, and `.well-known` with
+ * {@linkcode safeFetch}.
  */
-const handleResolver = new CompositeHandleResolver({
+const otherHandleResolver = new CompositeHandleResolver({
   methods: {
     dns: new NodeDnsHandleResolver(),
     http: new WellKnownHandleResolver({ fetch: safeFetch }),
   },
 })
+
+/**
+ * Handle.
+ */
+type Handle = Parameters<HandleResolver['resolve']>[0]
+
+/**
+ * Options to resolve a handle.
+ */
+type ResolveHandleOptions = Parameters<HandleResolver['resolve']>[1]
+
+/**
+ * Fields of {@linkcode DomainHandleResolver}.
+ */
+interface DomainHandleResolverOptions {
+  /**
+   * Handle domains, each with a leading dot (see `getHandleDomains`).
+   */
+  domains: readonly string[]
+
+  /**
+   * Resolver for handles in `domains`.
+   */
+  local: HandleResolver
+
+  /**
+   * Resolver for other handles.
+   */
+  other: HandleResolver
+}
+
+/**
+ * Handle resolver that resolves handles in our handle domains with our PDS.
+ *
+ * For this we can be faster than contacting each subdomain individually,
+ * by contacting the PDS directly.
+ */
+export class DomainHandleResolver implements HandleResolver {
+  #domains: readonly string[]
+  #local: HandleResolver
+  #other: HandleResolver
+
+  constructor({ domains, local, other }: DomainHandleResolverOptions) {
+    this.#domains = domains
+    this.#local = local
+    this.#other = other
+  }
+
+  /**
+   * Resolve a handle.
+   *
+   * @param handle
+   *   Handle.
+   * @param options
+   *   Options.
+   * @returns
+   *   DID.
+   */
+  resolve(handle: Handle, options?: ResolveHandleOptions): ReturnType<HandleResolver['resolve']> {
+    const value = handle.toLowerCase()
+    const local = this.#domains.some((domain) => value.endsWith(domain))
+    return (local ? this.#local : this.#other).resolve(handle, options)
+  }
+}
 
 /**
  * Resolve identities and read from the PDSes they point to,
@@ -62,7 +129,11 @@ export default class IdentityService {
   /**
    * Handle resolver.
    */
-  handleResolver: HandleResolver = handleResolver
+  handleResolver: HandleResolver = new DomainHandleResolver({
+    domains: getHandleDomains(),
+    local: new XrpcHandleResolver({ serviceUrl: env.get('OAUTH_SERVICE') }),
+    other: otherHandleResolver,
+  })
 
   /**
    * PLC directory.
