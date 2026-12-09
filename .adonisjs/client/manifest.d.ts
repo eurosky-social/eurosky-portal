@@ -12,4 +12,3 @@
 /// <reference path="../../config/limiter.ts" />
 /// <reference path="../../config/logger.ts" />
 /// <reference path="../../config/otel.ts" />
-/// <reference path="../../config/queue.ts" />

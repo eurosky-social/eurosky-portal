@@ -33,7 +33,9 @@ export default function Login({
   const { locale, tPlain, t } = useT()
   const { errors } = usePage().props
   const [otherAccount, setOtherAccount] = useState(false)
-  const offerLast = lastAccounts.length > 0 && !otherAccount && !errors.input
+  const [chosen, setChosen] = useState<(typeof lastAccounts)[number] | undefined>()
+  const failed = Boolean(errors.identifier || errors.code || errors.password)
+  const offerLast = lastAccounts.length > 0 && !otherAccount && !chosen && !failed
 
   return (
     <>
@@ -49,35 +51,28 @@ export default function Login({
           <div className="my-6 flex flex-col gap-3">
             {lastAccounts.map((account) => (
               <div className="flex items-center gap-2" key={account.did}>
-                <Form className="min-w-0 flex-1" route="oauth.login">
-                  {({ processing }) => (
-                    <>
-                      <input name="input" type="hidden" value={account.did} />
-                      <ClickableCard
-                        as="button"
-                        className="flex w-full items-center gap-3 p-3 text-left"
-                        disabled={processing}
-                        type="submit"
-                      >
-                        <UserAvatar avatar={account.avatar} className="size-10 shrink-0" />
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate font-semibold text-ink dark:text-white">
-                            {account.displayName || account.handle}
-                          </span>
-                          {account.displayName ? (
-                            <span className="block truncate text-sm text-neutral-500 dark:text-neutral-400">
-                              @{account.handle}
-                            </span>
-                          ) : undefined}
-                        </span>
-                        <ChevronRightIcon
-                          aria-hidden="true"
-                          className="size-5 shrink-0 text-neutral-400"
-                        />
-                      </ClickableCard>
-                    </>
-                  )}
-                </Form>
+                <ClickableCard
+                  as="button"
+                  className="flex min-w-0 flex-1 items-center gap-3 p-3 text-left"
+                  onClick={() => setChosen(account)}
+                  type="button"
+                >
+                  <UserAvatar avatar={account.avatar} className="size-10 shrink-0" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-semibold text-ink dark:text-white">
+                      {account.displayName || account.handle}
+                    </span>
+                    {account.displayName ? (
+                      <span className="block truncate text-sm text-neutral-500 dark:text-neutral-400">
+                        @{account.handle}
+                      </span>
+                    ) : undefined}
+                  </span>
+                  <ChevronRightIcon
+                    aria-hidden="true"
+                    className="size-5 shrink-0 text-neutral-400"
+                  />
+                </ClickableCard>
                 <Form route="auth.forget" routeParams={{ did: account.did }}>
                   {({ processing }) => (
                     <Button
@@ -102,37 +97,84 @@ export default function Login({
           <Form className="my-6" route="oauth.login">
             {({ errors, processing }) => (
               <FieldGroup>
-                <Field>
-                  <Label>{t('login.handleLabel')}</Label>
-                  <Input
-                    invalid={Boolean(errors.input)}
-                    name="input"
-                    type="text"
-                    placeholder="sebastian.eurosky.social"
-                    // Input fields turn into `old_$field` on output.
-                    // See `createFieldError` in `app/utils/errors.ts`.
-                    defaultValue={
-                      ('old_input' in errors &&
-                        typeof errors.old_input === 'string' &&
-                        errors.old_input) ||
-                      ''
-                    }
-                    required
-                    autoFocus={otherAccount}
-                    autoCapitalize="none"
-                    autoCorrect="off"
-                    spellCheck={false}
-                  />
-                  {errors.input && <ErrorMessage>{errors.input}</ErrorMessage>}
-                </Field>
+                {chosen ? (
+                  <div className="flex items-center gap-3">
+                    <UserAvatar avatar={chosen.avatar} className="size-10 shrink-0" />
+                    <span className="min-w-0 flex-1 truncate font-semibold text-ink dark:text-white">
+                      {chosen.displayName || chosen.handle}
+                    </span>
+                    <input name="identifier" type="hidden" value={chosen.handle} />
+                  </div>
+                ) : (
+                  <Field>
+                    <Label>{t('login.identifierLabel')}</Label>
+                    <Input
+                      autoCapitalize="none"
+                      autoComplete="username"
+                      autoCorrect="off"
+                      autoFocus={otherAccount}
+                      // Input fields turn into `old_$field` on output.
+                      // See `createFieldError` in `app/utils/errors.ts`.
+                      defaultValue={
+                        ('old_identifier' in errors &&
+                          typeof errors.old_identifier === 'string' &&
+                          errors.old_identifier) ||
+                        ''
+                      }
+                      invalid={Boolean(errors.identifier)}
+                      name="identifier"
+                      placeholder="sebastian.eurosky.social"
+                      required
+                      spellCheck={false}
+                      type="text"
+                    />
+                    {errors.identifier && <ErrorMessage>{errors.identifier}</ErrorMessage>}
+                  </Field>
+                )}
                 {migrationUrl && 'migrate' in errors && typeof errors.migrate === 'string' ? (
                   <MigrationNotice host={errors.migrate} migrationUrl={migrationUrl} />
+                ) : undefined}
+                <Field>
+                  <Label>{t('login.passwordLabel')}</Label>
+                  <Input
+                    autoComplete="current-password"
+                    autoFocus={Boolean(chosen)}
+                    invalid={Boolean(errors.password)}
+                    name="password"
+                    required
+                    type="password"
+                  />
+                  {errors.password && <ErrorMessage>{errors.password}</ErrorMessage>}
+                </Field>
+                {errors.code ? (
+                  <Field>
+                    <Label>{t('login.codeLabel')}</Label>
+                    <Input
+                      autoComplete="one-time-code"
+                      autoFocus
+                      invalid
+                      name="code"
+                      spellCheck={false}
+                      type="text"
+                    />
+                    <ErrorMessage>{errors.code}</ErrorMessage>
+                  </Field>
                 ) : undefined}
                 <Field className="mt-2 flex justify-end justify-items-stretch">
                   <Button type="submit" className="w-full" disabled={processing}>
                     {t('login.continue')}
                   </Button>
                 </Field>
+                {chosen ? (
+                  <Button
+                    className="w-full"
+                    onClick={() => setChosen(undefined)}
+                    outline
+                    type="button"
+                  >
+                    {t('login.otherAccount')}
+                  </Button>
+                ) : undefined}
               </FieldGroup>
             )}
           </Form>

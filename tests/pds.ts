@@ -35,6 +35,11 @@ interface PdsAccount {
    * Handle.
    */
   handle: HandleString
+
+  /**
+   * Password.
+   */
+  password: string
 }
 
 /**
@@ -83,7 +88,6 @@ export async function startPds(): Promise<() => Promise<undefined>> {
     // Local, and handles of the PDS are not in DNS.
     identity.fetch = globalThis.fetch
     identity.handleResolver = new XrpcHandleResolver({ serviceUrl: url })
-    identity.pdsOrigins = new Set([new URL(url).origin])
     identity.plcUrl = new URL(plc).href
     app.container.swap(IdentityService, () => identity)
 
@@ -92,7 +96,7 @@ export async function startPds(): Promise<() => Promise<undefined>> {
     oauth = new NodeOAuthClient({
       allowHttp: true,
       clientMetadata: buildAtprotoLoopbackClientMetadata({
-        redirect_uris: [new URL('/oauth/callback', env.get('APP_URL')).href],
+        redirect_uris: [new URL('/auth/callback', env.get('APP_URL')).href],
         scope: config.metadata.scope,
       }),
       handleResolver: url,
@@ -172,7 +176,7 @@ async function makeAccount(): Promise<PdsAccount> {
     remember: true,
   })
 
-  return { accessJwt: body.accessJwt, cookies, did: body.did, handle: body.handle }
+  return { accessJwt: body.accessJwt, cookies, did: body.did, handle: body.handle, password }
 }
 
 /**
@@ -183,7 +187,7 @@ async function makeAccount(): Promise<PdsAccount> {
  * @returns
  *   Account.
  */
-function getAccount(did: string): PdsAccount {
+export function getAccount(did: string): PdsAccount {
   const account = accounts.get(did)
   if (!account) throw new Error('Cannot find account `' + did + '`')
   return account
@@ -237,7 +241,7 @@ export async function authorize(
  * Open a page of the PDS or call its API from that page as a browser does,
  * keeping cookies.
  */
-function browse(
+export function browse(
   cookies: Map<string, string>,
   page: URL,
   url: URL | string,

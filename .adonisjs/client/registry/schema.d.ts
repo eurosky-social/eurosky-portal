@@ -10,7 +10,7 @@ export type ParamValue = string | number | bigint | boolean
 export interface Registry {
   'oauth.logout': {
     methods: ["POST"]
-    pattern: '/oauth/logout'
+    pattern: '/auth/logout'
     types: {
       body: {}
       paramsTuple: []
@@ -23,7 +23,7 @@ export interface Registry {
   }
   'oauth.login': {
     methods: ["POST"]
-    pattern: '/oauth/login'
+    pattern: '/auth/login'
     types: {
       body: ExtractBody<InferInput<(typeof import('#validators/oauth').loginRequestValidator)>>
       paramsTuple: []
@@ -36,7 +36,7 @@ export interface Registry {
   }
   'oauth.signup': {
     methods: ["POST"]
-    pattern: '/oauth/signup'
+    pattern: '/auth/signup'
     types: {
       body: ExtractBody<InferInput<(typeof import('#validators/oauth').signupRequestValidator)>>
       paramsTuple: []
@@ -49,7 +49,7 @@ export interface Registry {
   }
   'oauth.callback': {
     methods: ["GET","HEAD"]
-    pattern: '/oauth/callback'
+    pattern: '/auth/callback'
     types: {
       body: {}
       paramsTuple: []
@@ -114,7 +114,7 @@ export interface Registry {
   }
   'account.show': {
     methods: ["GET","HEAD"]
-    pattern: '/account'
+    pattern: '/settings'
     types: {
       body: {}
       paramsTuple: []
@@ -127,7 +127,7 @@ export interface Registry {
   }
   'account.disconnect': {
     methods: ["DELETE"]
-    pattern: '/account/connections/:clientId'
+    pattern: '/settings/connections/:clientId'
     types: {
       body: ExtractBody<InferInput<(typeof import('#validators/connections').connectionValidator)>>
       paramsTuple: [ParamValue]
@@ -140,7 +140,7 @@ export interface Registry {
   }
   'account.dismiss_welcome': {
     methods: ["POST"]
-    pattern: '/account/dismiss-welcome'
+    pattern: '/settings/dismiss-welcome'
     types: {
       body: {}
       paramsTuple: []

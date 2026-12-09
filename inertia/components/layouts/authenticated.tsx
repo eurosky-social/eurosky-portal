@@ -54,7 +54,7 @@ export function AuthenticatedLayout(props: { children: ReactElement<Data.SharedP
                     <HomeIcon />
                     <SidebarLabel>{t('sidebar.dashboard')}</SidebarLabel>
                   </SidebarItem>
-                  <SidebarItem route="account.show" current={isIn('/account')}>
+                  <SidebarItem route="account.show" current={isIn('/settings')}>
                     <Cog6ToothIcon />
                     <SidebarLabel>{t('sidebar.account')}</SidebarLabel>
                   </SidebarItem>

@@ -7,10 +7,6 @@ export default class Account extends BaseModel {
   declare did: l.DidString
   declare handle: l.HandleString | null
   declare lastActiveAt: DateTime | null
-  declare lastActivitySyncAt: DateTime | null
-  declare lastStorageFullSyncAt: DateTime | null
-  declare lastStorageSyncAt: DateTime | null
-  declare lastStorageSyncRev: string | null
   declare termsAcceptedAt: DateTime | null
   declare updatedAt: DateTime | null
   declare welcomeDismissed: boolean | null
@@ -20,10 +16,6 @@ export default class Account extends BaseModel {
     column({ isPrimary: true })(this.prototype, 'did')
     column()(this.prototype, 'handle')
     column.dateTime()(this.prototype, 'lastActiveAt')
-    column.dateTime()(this.prototype, 'lastActivitySyncAt')
-    column.dateTime()(this.prototype, 'lastStorageFullSyncAt')
-    column.dateTime()(this.prototype, 'lastStorageSyncAt')
-    column()(this.prototype, 'lastStorageSyncRev')
     column.dateTime()(this.prototype, 'termsAcceptedAt')
     column.dateTime({ autoCreate: true, autoUpdate: true })(this.prototype, 'updatedAt')
     column({

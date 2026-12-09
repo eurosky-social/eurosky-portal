@@ -1,7 +1,5 @@
 import { test } from '@japa/runner'
 import IdentityService from '#services/identity_service'
-import env from '#start/env'
-import { setEnv } from '../helpers.ts'
 
 // Not the one tests swap in (see `tests/pds.ts`).
 const identity = new IdentityService()
@@ -27,20 +25,6 @@ test.group('services / identity', function () {
 
   test('should not resolve PDSes of DIDs on local hosts', async function ({ assert }) {
     assert.match(await rejection(identity.resolvePds('did:web:localhost%3A3000')), refused)
-  })
-
-  test('should only read from our PDS w/o external logins', async function ({ assert }) {
-    const other = 'https://pds.other.example/'
-
-    assert.deepEqual([...(identity.pdsOrigins ?? [])], [new URL(env.get('OAUTH_SERVICE')).origin])
-    assert.match(await rejection(identity.pdsFetch(other)), /not ours/)
-    assert.match(await rejection(identity.pdsFetch(new Request(other))), /not ours/)
-  })
-
-  test('should read from any PDS w/ external logins', function ({ assert, cleanup }) {
-    cleanup(setEnv('ALLOW_EXTERNAL_LOGINS', true))
-
-    assert.isUndefined(new IdentityService().pdsOrigins)
   })
 })
 

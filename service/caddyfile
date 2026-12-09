@@ -1,4 +1,22 @@
+# The portal and the PDS share one host:
+# signing in to the portal signs the browser in to the PDS (same cookies).
+eurosky.social {
+	tls support@eurosky.tech
+
+	# The PDS (or pds-gatekeeper in front of it).
+	@pds path /xrpc/* /oauth/* /@atproto/* /account /account/* /.well-known/* /robots.txt
+	handle @pds {
+		reverse_proxy http://localhost:2583
+	}
+
+	# Everything else is the portal.
+	handle {
+		reverse_proxy http://localhost:4075
+	}
+}
+
+# Old address of the portal.
 portal.eurosky.tech {
 	tls support@eurosky.tech
-	reverse_proxy http://localhost:4075
+	redir https://eurosky.social{uri} permanent
 }

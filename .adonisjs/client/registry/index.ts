@@ -10,26 +10,26 @@ const placeholder: any = {}
 const routes = {
   'oauth.logout': {
     methods: ["POST"],
-    pattern: '/oauth/logout',
-    tokens: [[0,"oauth"],[0,"logout"]],
+    pattern: '/auth/logout',
+    tokens: [[0,"auth"],[0,"logout"]],
     types: placeholder as Registry['oauth.logout']['types'],
   },
   'oauth.login': {
     methods: ["POST"],
-    pattern: '/oauth/login',
-    tokens: [[0,"oauth"],[0,"login"]],
+    pattern: '/auth/login',
+    tokens: [[0,"auth"],[0,"login"]],
     types: placeholder as Registry['oauth.login']['types'],
   },
   'oauth.signup': {
     methods: ["POST"],
-    pattern: '/oauth/signup',
-    tokens: [[0,"oauth"],[0,"signup"]],
+    pattern: '/auth/signup',
+    tokens: [[0,"auth"],[0,"signup"]],
     types: placeholder as Registry['oauth.signup']['types'],
   },
   'oauth.callback': {
     methods: ["GET","HEAD"],
-    pattern: '/oauth/callback',
-    tokens: [[0,"oauth"],[0,"callback"]],
+    pattern: '/auth/callback',
+    tokens: [[0,"auth"],[0,"callback"]],
     types: placeholder as Registry['oauth.callback']['types'],
   },
   'home': {
@@ -58,20 +58,20 @@ const routes = {
   },
   'account.show': {
     methods: ["GET","HEAD"],
-    pattern: '/account',
-    tokens: [[0,"account"]],
+    pattern: '/settings',
+    tokens: [[0,"settings"]],
     types: placeholder as Registry['account.show']['types'],
   },
   'account.disconnect': {
     methods: ["DELETE"],
-    pattern: '/account/connections/:clientId',
-    tokens: [[0,"account"],[0,"connections"],[1,"clientId"]],
+    pattern: '/settings/connections/:clientId',
+    tokens: [[0,"settings"],[0,"connections"],[1,"clientId"]],
     types: placeholder as Registry['account.disconnect']['types'],
   },
   'account.dismiss_welcome': {
     methods: ["POST"],
-    pattern: '/account/dismiss-welcome',
-    tokens: [[0,"account"],[0,"dismiss-welcome"]],
+    pattern: '/settings/dismiss-welcome',
+    tokens: [[0,"settings"],[0,"dismiss-welcome"]],
     types: placeholder as Registry['account.dismiss_welcome']['types'],
   },
   'activity.show': {

@@ -28,10 +28,10 @@ By taking part in this project you agree to follow our [Code of Conduct](CODE_OF
 - **Node.js 26** (the exact version is in [`.node-version`](.node-version); tools like `fnm`, `nvm` or `mise` pick it up automatically).
 - **pnpm**, for example with `npm install --global pnpm`. Any recent version works.
 - **Git**.
-- **An AT Protocol account to sign in with.** Any Bluesky or other AT Protocol account works in development, because the example config allows external logins.
+- **An account on the PDS in `OAUTH_SERVICE`, with its password.** Only accounts on that PDS can sign in, as the Portal is colocated with it.
 - Docker is optional, only needed to test the production image.
 
-No other services are required: the database is a local SQLite file, and the queue and cache use the same database.
+No other services are required: the database is a local SQLite file, and the cache uses the same database.
 
 ### First run
 
@@ -54,8 +54,8 @@ Open <http://127.0.0.1:4075> and sign in.
 
 - **Use the URL from `APP_URL`.** AT Protocol OAuth is strict about redirect URLs, so in development the app redirects any request on another host (for example `localhost` instead of `127.0.0.1`) to the host configured in `APP_URL`.
 - **OAuth client.** On start, the app registers its OAuth client metadata with `cimd-service.fly.dev`, because a PDS cannot fetch metadata from your machine. In production the Portal serves it itself, at `/oauth-client-metadata.json`.
-- **Which PDS you sign in to.** `.env.example` sets `OAUTH_SERVICE=https://pds.rip/` (a test PDS) and `ALLOW_EXTERNAL_LOGINS=true`, so you can sign in with an existing account on any PDS. Using "Create account" creates a real account on whatever `OAUTH_SERVICE` points to, so do not point it at the production Eurosky PDS when testing sign-up.
-- **External services.** In development the Portal still talks to public network services: the PLC directory and DNS (identity resolution), the Eurosky AppView (profiles and posts), atstore (app listings) and a Eurosky Jetstream (live activity). You need internet access, and some features degrade gracefully if one is unavailable.
+- **Which PDS you sign in to.** `.env.example` sets `OAUTH_SERVICE=https://pds.rip/` (a test PDS); sign in with the handle or email address and password of an account there. The Portal signs in to the PDS from the server, so this works across hosts, but the browser only shares the PDS session when both run on the same host, as in production. Using "Create account" creates a real account on whatever `OAUTH_SERVICE` points to, so do not point it at the production Eurosky PDS when testing sign-up.
+- **External services.** In development the Portal still talks to public network services: the PLC directory and DNS (identity resolution), the Eurosky AppView (profiles and posts), atstore (app listings), and the PDS (accounts, activity, files). You need internet access, and some features degrade gracefully if one is unavailable.
 - **Resetting state.** Stop the server and delete `tmp/db.sqlite3*`, then run `pnpm db:migrate` again.
 - **Optional extras.** OpenTelemetry (`OTEL_ENABLED`) and Plausible (`PLAUSIBLE_ENABLED`) are off by default and not needed for development.
 
@@ -65,18 +65,17 @@ The Portal is an [AdonisJS](https://docs.adonisjs.com) 7 app with a React front 
 
 ```text
 app/
-  commands/       Ace commands (portal:backfill-handles, portal:resync-collection, storage:recategorize), listed in `main.ts`
+  commands/       Ace commands (portal:backfill-handles), listed in `main.ts`
   controllers/    HTTP controllers (one per area: oauth, account, dashboard, activity, files, discover, ...)
   database/
     migrations/   Database migrations
   events/         Domain events (auth flow started/completed, terms accepted, ...)
-  jobs/           Background jobs (activity backfill, storage sync), run by the in-process queue worker
   lexicons/       Generated, typed AT Protocol lexicon clients (do not edit by hand)
   listeners/      Event listeners, mostly analytics tracking
   middleware/     Auth, guest, legal "roadblock" (re-accept updated terms), locale detection, ...
-  models/         Lucid models: Account, ActivityRecord, Blob, OauthSession, OauthState
-  providers/      App providers, including the queue worker and Jetstream subscriber
-  services/       Integrations: activity backfill, storage sync, Jetstream, Eurosky AppView, atstore, favorites, legal docs, Plausible
+  models/         Lucid models: Account, Oauth2Grant, OauthSession, OauthState
+  providers/      App providers, such as automatic migrations
+  services/       Integrations: the colocated PDS (sign-in, activity, files), Eurosky AppView, atstore, favorites, legal docs, Plausible
   shared/         Code used by both server and front end (app catalog, brand, locales, MIME types)
     i18n/         Translations, for server and front end (one file per locale)
   start/          Boot files: routes, env validation, middleware kernel, auto-migration

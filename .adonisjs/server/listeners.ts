@@ -4,8 +4,6 @@
  */
 
 export const listeners = {
-  TrackActivityBackfillCompleted: () => import('#listeners/track_activity_backfill_completed'),
-  TrackActivityBackfillStarted: () => import('#listeners/track_activity_backfill_started'),
   TrackActivityFeedViewed: () => import('#listeners/track_activity_feed_viewed'),
   TrackAuthFlowCompleted: () => import('#listeners/track_auth_flow_completed'),
   TrackAuthFlowStarted: () => import('#listeners/track_auth_flow_started'),

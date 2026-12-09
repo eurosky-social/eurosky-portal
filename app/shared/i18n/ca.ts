@@ -30,7 +30,6 @@ const ca = {
   'activity.article.updated': 'Actualitzat el {date}',
   'activity.book.finished': 'Lectura acabada',
   'activity.book.started': 'Lectura començada',
-  'activity.count': '{count, plural, one {# activitat} other {# activitats}}',
   'activity.description':
     'Les vostres publicacions, m’agrades i més, d’aplicacions com Mu, Bluesky i d’altres.',
   'activity.detail.favoriteApp': 'Heu afegit <strong>{name}</strong> als vostres preferits',
@@ -79,8 +78,6 @@ const ca = {
   'activity.rsvp.notgoingNamed': 'No assistireu a <strong>{name}</strong>',
   'activity.rsvp.other': 'Heu respost a un esdeveniment',
   'activity.rsvp.otherNamed': 'Heu respost a <strong>{name}</strong>',
-  'activity.showing':
-    'Es mostren {count, number} de {total, plural, one {# activitat} other {# activitats}}.',
   'activity.tab.all': 'Tot',
   'activity.tab.follow': 'Seguiments',
   'activity.tab.like': 'M’agrades',
@@ -140,8 +137,6 @@ const ca = {
   'createAccount.title': 'Creeu el compte {orgName}.',
   'dashboard.activity.heading': 'Activitat recent',
   'dashboard.activity.subheading': 'Les vostres darreres publicacions, m’agrades i més.',
-  'dashboard.activity.syncing':
-    'S’està sincronitzant la vostra activitat, això pot trigar una estona…',
   'dashboard.activity.viewAll': 'Visualitza tota l’activitat',
   'dashboard.featuredApps.browseMore': 'Exploreu més aplicacions',
   'dashboard.featuredApps.heading': 'Aplicacions destacades',
@@ -168,21 +163,12 @@ const ca = {
   'errors.serverError.heading': 'S’ha produït un error',
   'errors.serverError.title': 'Error del servidor',
   'faq.title': 'Preguntes freqüents',
-  'files.breakdown.item': '{category} — {size}',
-  'files.breakdown.title': 'Desglossament',
-  'files.breakdown.total': '{size} en total',
-  'files.category.all': 'Tot',
-  'files.category.image': 'Fotos',
-  'files.category.other': 'Altres',
-  'files.category.video': 'Vídeos',
-  'files.count': '{count, plural, one {# fitxer} other {# fitxers}}',
   'files.download.action': 'Baixa',
   'files.download.actionBusy': 'S’està baixant…',
   'files.download.error': 'No s’ha pogut baixar el fitxer.',
   'files.empty': 'No s’ha trobat cap fitxer emmagatzemat per a aquest compte.',
-  'files.emptyCategory': 'No hi ha fitxers en aquesta categoria.',
   'files.failed':
-    'Ara mateix no es poden sincronitzar els vostres fitxers. Ho continuarem intentant.',
+    'Ara mateix no es poden carregar els vostres fitxers. Torneu-ho a provar més tard.',
   'files.loadError': 'No s’han pogut carregar els fitxers.',
   'files.loadMore': 'Carrega’n més',
   'files.open.action': 'Obre',
@@ -190,13 +176,8 @@ const ca = {
   'files.open.error': 'No s’ha pogut obrir el fitxer.',
   'files.preview.load': 'Carrega la previsualització',
   'files.preview.notAvailable': 'La previsualització no està disponible.',
-  'files.showing':
-    'Es mostren {visible, number} de {total, plural, one {# fitxer} other {# fitxers}}.',
-  'files.showingCategory':
-    'Es mostren {visible, number} de {total, plural, one {# fitxer} other {# fitxers}} a {category}.',
   'files.subtitle':
-    'Vegeu quantes dades fa servir el vostre compte i navegueu pels fitxers que les aplicacions emmagatzemen per a vós. Encara no es mostra d’on prové cada fitxer.',
-  'files.syncing': 'S’estan sincronitzant els vostres fitxers, això pot trigar una mica…',
+    'Navegueu pels fitxers que les aplicacions emmagatzemen per a vós. Encara no es mostra d’on prové cada fitxer.',
   'footer.about': 'Quant a {orgName}',
   'footer.copyright': '© {year} {orgName}. Tots els drets reservats.',
   'footer.foundation':
@@ -215,14 +196,16 @@ const ca = {
   'home.heading': 'Una aplicació per a tot',
   'home.subheading': 'Sempre s’estan creant aplicacions noves',
   'legal.loadError': 'No s’ha pogut carregar la política de privadesa ni les condicions d’ús',
+  'login.codeLabel': 'Codi del correu electrònic',
   'login.continue': 'Continua →',
   'login.forgetAccount': 'Traieu {handle} d’aquesta llista',
   'login.forgotPassword': 'Heu oblidat la contrasenya? <link>Restabliu-la</link>',
-  'login.handleLabel': 'El vostre nom d’usuari de l’Atmosphere',
+  'login.identifierLabel': 'El vostre identificador o adreça electrònica',
   'login.noAccount': 'No teniu cap compte? <signUp>Creeu-ne un</signUp>',
   'login.otherAccount': 'Utilitzeu un altre compte',
+  'login.passwordLabel': 'Contrasenya',
   'login.subtitle':
-    'Introduïu el vostre nom d’usuari a continuació per a iniciar la sessió al compte',
+    'Introduïu el vostre identificador o adreça electrònica i la contrasenya per iniciar la sessió',
   'login.subtitleLast': 'Continueu amb un compte que ja heu fet servir o utilitzeu-ne un altre.',
   'login.title': 'Inicieu la sessió al compte {orgName}.',
   'markdown.error': 'No s’ha pogut mostrar aquest contingut.',
@@ -254,13 +237,13 @@ const ca = {
   'nav.sidebar': 'Barra lateral',
   'nav.signIn': 'Inicia la sessió',
   'nav.skipToContent': 'Vés al contingut',
-  'oauth.accountNotFound':
-    'No s’ha trobat cap compte per a {handle}. Comproveu l’identificador i torneu-ho a provar.',
   'oauth.cancelledSignup': 'Heu cancel·lat la creació del compte',
+  'oauth.codeRequired': 'Hem enviat un codi d’inici de sessió a {hint}; introduïu-lo a continuació',
   'oauth.deniedSignIn': 'Heu denegat l’intent d’inici de sessió',
   'oauth.elsewhereAccount':
     '{handle} és un compte de {host}. Actualment, {productTitle} només funciona amb comptes {orgName}.',
-  'oauth.invalidAccount': 'Introduïu un compte d’Atmosphere vàlid',
+  'oauth.invalidCode': 'Aquest codi o la contrasenya no són vàlids',
+  'oauth.invalidCredentials': 'Identificador, adreça electrònica o contrasenya incorrectes',
   'oauth.loginFailed':
     'No s’ha pogut iniciar la sessió en aquest moment. Torneu-ho a provar més tard.',
   'oauth.otherSession':
@@ -270,8 +253,6 @@ const ca = {
     'No s’ha pogut crear el compte en aquest moment. Torneu-ho a provar més tard.',
   'oauth.unknownCallbackError': 'S’ha produït un error desconegut. Torneu-ho a provar més tard.',
   'oauth.unknownError': 'S’ha produït un error desconegut',
-  'oauth.unsupportedAccount':
-    'Actualment, {productTitle} només està disponible per als comptes {orgName}.',
   'oauth2.account': 'Estàs connectant {handle}.',
   'oauth2.allow': 'Permet',
   'oauth2.deny': 'Denega',
@@ -318,8 +299,6 @@ const ca = {
   'theme.setDark': 'Estableix el tema fosc',
   'theme.setLight': 'Estableix el tema clar',
   'validator.shared.messages.accepted': 'El camp {field} s’ha d’acceptar.',
-  'validator.shared.messages.at-handle':
-    'Introduïu un compte d’Atmosphere vàlid, com ara nomdusuari{domain}',
   'validator.shared.messages.enum': 'El {field} seleccionat no és vàlid.',
   'validator.shared.messages.max': 'El camp {field} no pot ser superior a {max}.',
   'validator.shared.messages.min': 'El camp {field} ha de ser com a mínim de {min}.',

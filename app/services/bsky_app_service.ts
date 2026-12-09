@@ -136,7 +136,7 @@ export class BskyAppService {
         signal: AbortSignal.timeout(1000),
       }),
       isDidString(host)
-        ? pdsClient(host, { allowUnknownPds: true }).then(
+        ? pdsClient(host).then(
             (d) => d.pds,
             (err: unknown) => {
               logger.warn({ did: host, err }, 'bsky app: cannot resolve pds of post author')

@@ -3,8 +3,6 @@
  * DO NOT EDIT manually
  */
 
-import ActivityBackfillCompleted from '#events/activity_backfill_completed'
-import ActivityBackfillStarted from '#events/activity_backfill_started'
 import ActivityFeedViewed from '#events/activity_feed_viewed'
 import AuthFlowCompleted from '#events/auth_flow_completed'
 import AuthFlowStarted from '#events/auth_flow_started'
@@ -14,8 +12,6 @@ import TermsAccepted from '#events/terms_accepted'
 import WelcomeDismissed from '#events/welcome_dismissed'
 
 export const events = {
-  ActivityBackfillCompleted: ActivityBackfillCompleted,
-  ActivityBackfillStarted: ActivityBackfillStarted,
   ActivityFeedViewed: ActivityFeedViewed,
   AuthFlowCompleted: AuthFlowCompleted,
   AuthFlowStarted: AuthFlowStarted,

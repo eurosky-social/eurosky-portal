@@ -35,34 +35,22 @@ export default class ActivityController {
   async show({ auth, inertia, request }: HttpContext) {
     const user = auth.getUserOrFail()
     const { did } = user
-    const { after, kind, snapshot } = await request.validateUsing(activityQueryValidator)
+    const { after, kind } = await request.validateUsing(activityQueryValidator)
     const ip = request.ip()
     const userAgent = request.header('user-agent')
-    const result = await activityService.getRecords({
-      after,
-      did,
-      ip,
-      kind,
-      snapshot,
-      userAgent,
-    })
+    const result = await activityService.getRecords({ after, did, kind })
 
-    // Ignore partial reloads (frontend polls for backfill progress).
+    // Ignore partial reloads (loading more).
     if (!inertia.requestInfo().isPartialRequest) {
       // Not awaited: this should not add latency.
-      ActivityFeedViewed.dispatch({ ip, state: result.state, userAgent }).catch((err: unknown) => {
+      ActivityFeedViewed.dispatch({ ip, userAgent }).catch((err: unknown) => {
         logger.warn({ err }, 'plausible: cannot track activity feed viewed')
       })
-    }
-
-    if (result.state === 'syncing') {
-      return inertia.render('activity/show', { state: inertia.always(result.state) })
     }
 
     const props = {
       // Pages are appended on the client; tab switches reset them.
       activities: inertia.merge(result.activities).matchOn('uri'),
-      counts: result.counts,
       kind: inertia.always(result.kind),
       // Function means it is not recomputed for partial reloads.
       async launcherApps() {
@@ -70,9 +58,6 @@ export default class ActivityController {
         return new AtStoreService().getLauncherApps(favorites)
       },
       next: inertia.always(result.next),
-      snapshot: inertia.always(result.snapshot),
-      state: inertia.always(result.state),
-      total: inertia.always(result.total),
     }
     return inertia.render('activity/show', props)
   }

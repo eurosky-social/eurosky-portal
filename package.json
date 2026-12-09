@@ -49,7 +49,6 @@
     "@types/proxy-addr": "^2.0.3",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@types/ws": "^8.18.2",
     "@vitejs/plugin-react": "^6.3.0",
     "c8": "^12.0.0",
     "eslint": "^10.16.0",
@@ -58,7 +57,6 @@
     "prettier": "^3.10.1",
     "typescript": "~6.0.3",
     "vite": "^8.4.0",
-    "ws": "^8.23.1",
     "youch": "^4.1.1"
   },
   "dependencies": {
@@ -80,7 +78,6 @@
     "@atcute/identity": "^2.0.2",
     "@atcute/identity-resolver": "^2.0.3",
     "@atcute/identity-resolver-node": "^2.0.1",
-    "@atcute/jetstream": "^2.2.1",
     "@atcute/tid": "^1.1.4",
     "@atproto-labs/fetch-node": "^0.5.0",
     "@atproto-labs/simple-store": "^0.5.2",

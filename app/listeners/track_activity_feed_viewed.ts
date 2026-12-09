@@ -6,7 +6,6 @@ export default class TrackActivityFeedViewed {
     await plausibleService.track('Activity feed viewed', {
       interactive: false,
       ip: event.ip,
-      properties: { state: event.state },
       userAgent: event.userAgent,
     })
   }

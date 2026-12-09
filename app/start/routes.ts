@@ -24,11 +24,12 @@ router
 
 router
   .group(() => {
-    router.get('/account', [controllers.Account, 'show'])
+    // Not `/account`: that is the account page of the PDS, on the same host.
+    router.get('/settings', [controllers.Account, 'show'])
     router
-      .delete('/account/connections/:clientId', [controllers.Account, 'disconnect'])
+      .delete('/settings/connections/:clientId', [controllers.Account, 'disconnect'])
       .as('account.disconnect')
-    router.post('/account/dismiss-welcome', [controllers.Account, 'dismissWelcome'])
+    router.post('/settings/dismiss-welcome', [controllers.Account, 'dismissWelcome'])
     router.get('/activity', [controllers.Activity, 'show'])
     router
       .get('/activity/:collection/:rkey', [controllers.Activity, 'detail'])

@@ -25,7 +25,7 @@ test.group('favorites / asking for more scopes', function (group) {
     const response = await client.post(path(app.atUri)).withCsrfToken().loginAs(user).withInertia()
     const parameters = await authorize(new URL(response.header('x-inertia-location') ?? ''), did)
     await client
-      .get('/oauth/callback')
+      .get('/auth/callback')
       .qs(Object.fromEntries(parameters))
       .withSession(response.session())
       .loginAs(user)

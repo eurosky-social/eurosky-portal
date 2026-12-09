@@ -1,9 +1,7 @@
-import app from '@adonisjs/core/services/app'
 import testUtils from '@adonisjs/core/services/test_utils'
 import { test } from '@japa/runner'
 import * as lexicon from '#lexicons/index'
 import { EventService } from '#services/event_service'
-import IdentityService from '#services/identity_service'
 import { signIn } from '../helpers.ts'
 
 test.group('EventService', function (group) {
@@ -58,17 +56,9 @@ test.group('EventService', function (group) {
       createdAt: '2026-01-01T00:00:00.000Z',
       name: 'a',
     })
-    const identity = await app.container.make(IdentityService)
-    const pdsOrigins = identity.pdsOrigins
-    identity.pdsOrigins = new Set()
+    const result = await new EventService().getEvent(uri)
 
-    try {
-      const result = await new EventService().getEvent(uri)
-
-      assert.equal(result?.name, 'a')
-    } finally {
-      identity.pdsOrigins = pdsOrigins
-    }
+    assert.equal(result?.name, 'a')
   })
 
   test('should link facets (community extension) in descriptions', async function ({ assert }) {
