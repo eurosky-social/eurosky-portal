@@ -420,6 +420,12 @@ export const apps: ReadonlyArray<CatalogApp> = [
     atUri: 'at://did:plc:rbvrr34edl5ddpuwcubjiost/fyi.atstore.listing.detail/3mkijapfmwcvs',
     category: 'apps.category.photoVideo',
   },
+  // Tablecrew
+  {
+    atUri: 'at://did:plc:erq7dkfm5xaq4o66rmtaas53/fyi.atstore.listing.detail/3n466ut4gssdq',
+    category: 'apps.category.social',
+    madeInEurope: true,
+  },
   // Tangled
   {
     atUri: 'at://did:plc:dvy6bdnofdfc4php4s5b457d/fyi.atstore.listing.detail/3mj66idq2fp2t',
