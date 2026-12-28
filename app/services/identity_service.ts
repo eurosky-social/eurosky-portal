@@ -12,7 +12,7 @@ import {
   XrpcHandleResolver,
 } from '@atcute/identity-resolver'
 import { NodeDnsHandleResolver } from '@atcute/identity-resolver-node'
-import { safeFetchWrap } from '@atproto-labs/fetch-node'
+import { createSafeFetch } from '@atproto-labs/fetch-node'
 import type { DidString } from '@atproto/lex'
 import env from '#start/env'
 import { getHandleDomains } from '#utils/oauth'
@@ -21,7 +21,7 @@ import { getHandleDomains } from '#utils/oauth'
  * Fetch for URLs that people control: HTTPS, default port, public addresses;
  * made once, as it has its own connection pool.
  */
-const safeFetch = safeFetchWrap({
+const safeFetch = createSafeFetch({
   allowImplicitRedirect: true,
   responseMaxSize: 10 * 1024 * 1024,
 })

@@ -215,7 +215,7 @@ const de = {
   'home.heading': 'Eine App für alles',
   'home.subheading': 'Es entstehen ständig neue Apps!',
   'legal.loadError': 'Datenschutzerklärung oder Nutzungsbedingungen konnten nicht geladen werden',
-  'login.continue': 'Weiter →',
+  'login.continue': 'Weiter',
   'login.forgetAccount': '{handle} aus dieser Liste entfernen',
   'login.forgotPassword': 'Passwort vergessen? <link>Zurücksetzen</link>',
   'login.handleLabel': 'Dein Atmosphere-Handle',

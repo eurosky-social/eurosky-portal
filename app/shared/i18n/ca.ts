@@ -215,7 +215,7 @@ const ca = {
   'home.heading': 'Una aplicació per a tot',
   'home.subheading': 'Sempre s’estan creant aplicacions noves',
   'legal.loadError': 'No s’ha pogut carregar la política de privadesa ni les condicions d’ús',
-  'login.continue': 'Continua →',
+  'login.continue': 'Continua',
   'login.forgetAccount': 'Traieu {handle} d’aquesta llista',
   'login.forgotPassword': 'Heu oblidat la contrasenya? <link>Restabliu-la</link>',
   'login.handleLabel': 'El vostre nom d’usuari de l’Atmosphere',
