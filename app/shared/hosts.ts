@@ -28,6 +28,7 @@ export const hosts: ReadonlyMap<string, string> = new Map([
   ['pds.sprk.so', 'Spark'],
   ['selfhosted.social', 'selfhosted.social'],
   ['sill.social', 'Sill'],
+  ['silly.best', 'Margin'],
   ['smbl.so', 'Semble'],
   ['sprk.so', 'Spark'],
   ['stream.place', 'Stream.place'],
