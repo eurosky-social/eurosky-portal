@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import '@wooorm/starry-night/style/core';
+@import './highlight.css';
 
 @custom-variant dark {
   &:where(.dark, .dark *) {
