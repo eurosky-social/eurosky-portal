@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import * as lexicon from '#lexicons/index'
-import { isSupportedCollection, toPreview, toValue } from '#utils/activity'
+import { isSupportedCollection, toEventRecord, toPreview, toValue } from '#utils/activity'
 
 const createdAt = '2026-01-01T00:00:00.000Z'
 const post = lexicon.app.bsky.feed.post.$parse({
@@ -240,6 +240,20 @@ test('toValue', function () {
 
   test('should not return records of unsupported collections', function () {
     const result = toValue('app.bsky.graph.block', { $type: 'app.bsky.graph.block' })
+
+    assert.equal(result, undefined)
+  })
+})
+
+test('toEventRecord', function () {
+  test('should drop invalid locations', function () {
+    const result = toEventRecord({ ...event, locations: [{ name: 'a' }] })
+
+    assert.deepEqual(result, { ...event, locations: [] })
+  })
+
+  test('should not return invalid records', function () {
+    const result = toEventRecord({ ...event, locations: [], name: 1 })
 
     assert.equal(result, undefined)
   })

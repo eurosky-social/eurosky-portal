@@ -213,7 +213,7 @@ export function toValue(collection: NsidString, value: unknown): Activity | unde
     case 'buzz.bookhive.book':
       return lexicon.buzz.bookhive.book.$ifMatches(value)
     case 'community.lexicon.calendar.event':
-      return lexicon.community.lexicon.calendar.event.$ifMatches(value)
+      return toEventRecord(value)
     case 'community.lexicon.calendar.rsvp':
       return lexicon.community.lexicon.calendar.rsvp.$ifMatches(value)
     case 'fyi.atstore.listing.favorite':
@@ -229,4 +229,22 @@ export function toValue(collection: NsidString, value: unknown): Activity | unde
     default:
       return
   }
+}
+
+/**
+ * Validate an event, dropping invalid locations as those are common.
+ *
+ * @param value
+ *   Raw record value.
+ * @returns
+ *   Typed record.
+ */
+export function toEventRecord(
+  value: unknown
+): lexicon.community.lexicon.calendar.event.Main | undefined {
+  const { $ifMatches, $matches } = lexicon.community.lexicon.calendar.event
+  if (!value || typeof value !== 'object' || !('locations' in value)) return $ifMatches(value)
+  if (!Array.isArray(value.locations)) return
+  const locations = value.locations.filter((d) => $matches({ ...value, locations: [d] }))
+  return $ifMatches({ ...value, locations })
 }
