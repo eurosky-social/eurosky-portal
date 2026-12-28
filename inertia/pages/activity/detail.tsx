@@ -8,7 +8,7 @@ import type { BskyAppPost, BskyAppProfile } from '#services/bsky_app_service'
 import type { DocumentSite } from '#services/publication_service'
 import type { TangledRepo } from '#services/tangled_service'
 import type { CalendarEvent as CalendarEventData } from '#utils/calendar_event'
-import type { ActivityDetail } from '#transformers/activity_transformer'
+import type { ActivityDetail, SiteStandardDocumentDetail } from '#transformers/activity_transformer'
 import type { Data } from '@generated/data'
 import { kindIcons } from '~/components/ActivityItem'
 import { BookhiveBook } from '~/components/BookhiveBook'
@@ -16,7 +16,7 @@ import { CalendarEvent } from '~/components/CalendarEvent'
 import { ContentWarning } from '~/components/ContentWarning'
 import { OpenWith } from '~/components/OpenWith'
 import { Person, Post, PostContent } from '~/components/Post'
-import { SiteStandardDocument } from '~/components/SiteStandardDocument'
+import { DocumentSource, SiteStandardDocument } from '~/components/SiteStandardDocument'
 import { UserName } from '~/components/UserName'
 import { Avatar } from '~/lib/avatar'
 import { Heading } from '~/lib/heading'
@@ -30,6 +30,7 @@ import { useLauncher } from '~/utils/use_launcher'
 export default function ActivityDetailPage({
   activity,
   app,
+  document,
   event,
   parentPost,
   post,
@@ -40,6 +41,7 @@ export default function ActivityDetailPage({
 }: InertiaProps<{
   activity: ActivityDetail
   app?: Data.AppSummary | undefined
+  document?: SiteStandardDocumentDetail | undefined
   event?: CalendarEventData | undefined
   launcherApps: Array<LauncherApp>
   parentPost?: BskyAppPost | undefined
@@ -154,6 +156,20 @@ export default function ActivityDetailPage({
       summary = t('activity.item.article')
       subject = <SiteStandardDocument activity={activity} site={site} />
       break
+    case 'site.standard.graph.recommend':
+      actions = <OpenWith uri={activity.openUri} />
+      summary = document
+        ? t('activity.detail.recommend', { name: document.title, strong })
+        : t('activity.item.recommend')
+      subject = document ? <SiteStandardDocument activity={document} site={site} /> : undefined
+      break
+    case 'site.standard.graph.subscription':
+      actions = <OpenWith uri={activity.openUri} />
+      summary = site?.publication
+        ? t('activity.detail.subscription', { name: site.publication.name, strong })
+        : t('activity.item.subscription')
+      subject = site ? <DocumentSource site={{ ...site, documentUrl: site.url }} /> : undefined
+      break
     default:
       throw new Error(`Unsupported activity type: ${$type}`)
   }
@@ -162,7 +178,9 @@ export default function ActivityDetailPage({
     <div className="space-y-6">
       <Head title={title} />
       {/* Articles have their own titles. */}
-      {$type === 'site.standard.document' ? undefined : <h1 className="sr-only">{title}</h1>}
+      {$type === 'site.standard.document' || document ? undefined : (
+        <h1 className="sr-only">{title}</h1>
+      )}
 
       {/* Actions go on their own row on phones. */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">

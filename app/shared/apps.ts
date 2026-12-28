@@ -393,6 +393,8 @@ export const apps: ReadonlyArray<CatalogApp> = [
         if (!parts.collection) return
         if (parts.collection === 'site.standard.document' && parts.rkey)
           return `https://standard-reader.app/a/${parts.authority}/${parts.rkey}`
+        if (parts.collection === 'site.standard.publication' && parts.rkey)
+          return `https://standard-reader.app/p/${parts.authority}/${parts.rkey}`
       },
       toAtUri: (url) => {
         if (url.hostname !== 'standard-reader.app') return
@@ -409,6 +411,17 @@ export const apps: ReadonlyArray<CatalogApp> = [
             authority: articleAuthority,
             collection: 'site.standard.document',
             rkey: article[2],
+          }
+        }
+
+        const publication = /^\/p\/([^/]+)\/([^/]+)\/?$/.exec(url.pathname)
+        const publicationAuthority = publication ? ifAtIdentifierString(publication[1]) : undefined
+        if (publication && publicationAuthority) {
+          return {
+            isSpace: false,
+            authority: publicationAuthority,
+            collection: 'site.standard.publication',
+            rkey: publication[2],
           }
         }
       },

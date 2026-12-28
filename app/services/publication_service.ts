@@ -4,6 +4,10 @@ import type { AtUriString } from '@atproto/lex'
 import { ifAtUriString, isDidIdentifier, parseAtUriString } from '@atproto/syntax'
 import * as lexicon from '#lexicons/index'
 import { AtStoreService } from '#services/atstore_service'
+import {
+  type SiteStandardDocumentDetail,
+  default as ActivityTransformer,
+} from '#transformers/activity_transformer'
 import { type BlobLocator, toBlobLocator } from '#utils/blob'
 import { pdsClient } from '#utils/pds'
 
@@ -55,10 +59,49 @@ export type Publication = {
 }
 
 /**
- * Read publications (`site.standard.publication`) from the PDS of their
- * authors.
+ * Read publications (`site.standard.publication`) and their documents
+ * (`site.standard.document`) from the PDS of their authors.
  */
 export class PublicationService {
+  /**
+   * Get a document with cache.
+   *
+   * @param uri
+   *   `at://` URI.
+   * @returns
+   *   Document.
+   */
+  async getDocument(uri: AtUriString): Promise<SiteStandardDocumentDetail | undefined> {
+    return cache.getOrSet({
+      factory: (ctx) => this.#getDocument(uri).then((r) => r ?? ctx.skip()),
+      grace: '1h',
+      key: `document:${uri}`,
+      ttl: '1h',
+    })
+  }
+
+  async #getDocument(uri: AtUriString): Promise<SiteStandardDocumentDetail | undefined> {
+    const parsed = parseAtUriString(uri)
+    if (!parsed.success) return
+    const { authority, collection, rkey } = parsed.value
+    if (!isDidIdentifier(authority) || collection !== 'site.standard.document' || !rkey) return
+
+    try {
+      const { client, pds } = await pdsClient(authority, { allowUnknownPds: true })
+      const response = await client.getRecord(collection, rkey, {
+        repo: authority,
+        signal: AbortSignal.timeout(2000),
+      })
+      const document = lexicon.site.standard.document.$ifMatches(response.body.value)
+      if (!document) return
+      const result = new ActivityTransformer(document, { did: authority, pds, uri }).toObject()
+      return result.$type === 'site.standard.document' ? result : undefined
+    } catch (err) {
+      // Could be removed, author deactivated, etc.
+      logger.warn({ err, uri }, 'publication: cannot fetch document')
+    }
+  }
+
   /**
    * Get where a document lives.
    *

@@ -3,5 +3,6 @@
  */
 
 export * as document from './standard/document.ts'
+export * as graph from './standard/graph.ts'
 export * as publication from './standard/publication.ts'
 export * as theme from './standard/theme.ts'

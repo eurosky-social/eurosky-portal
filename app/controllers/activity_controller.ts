@@ -11,6 +11,7 @@ import { type DocumentSite, PublicationService } from '#services/publication_ser
 import { type TangledRepo, TangledService } from '#services/tangled_service'
 import {
   type ActivityDetail,
+  type SiteStandardDocumentDetail,
   default as ActivityTransformer,
 } from '#transformers/activity_transformer'
 import AppSummaryTransformer from '#transformers/app_summary_transformer'
@@ -19,6 +20,7 @@ import { activityDetailValidator, activityQueryValidator } from '#validators/act
 
 type Related = {
   app?: ReturnType<AppSummaryTransformer['toObject']> | undefined
+  document?: SiteStandardDocumentDetail | undefined
   event?: CalendarEvent | undefined
   parentPost?: BskyAppPost | undefined
   post?: BskyAppPost | undefined
@@ -139,6 +141,18 @@ export default class ActivityController {
       }
       case 'site.standard.document': {
         const site = await new PublicationService().getDocumentSite(activity.site, activity.path)
+        return { site }
+      }
+      case 'site.standard.graph.recommend': {
+        const publications = new PublicationService()
+        const document = await publications.getDocument(activity.openUri)
+        const site = document
+          ? await publications.getDocumentSite(document.site, document.path)
+          : undefined
+        return { document, site }
+      }
+      case 'site.standard.graph.subscription': {
+        const site = await new PublicationService().getDocumentSite(activity.openUri, undefined)
         return { site }
       }
       default:

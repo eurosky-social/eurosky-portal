@@ -68,6 +68,10 @@ export default class ActivityTransformer extends BaseTransformer<Activity> {
         return new OrgTangledRepoDeclaration(resource, this.#context).toObject()
       case 'site.standard.document':
         return new SiteStandardDocument(resource, this.#context).toObject()
+      case 'site.standard.graph.recommend':
+        return new SiteStandardGraphRecommend(resource).toObject()
+      case 'site.standard.graph.subscription':
+        return new SiteStandardGraphSubscription(resource, this.#context).toObject()
       default:
         throw new Error(`Unsupported activity type: ${$type}`)
     }
@@ -290,6 +294,34 @@ class SiteStandardDocument extends BaseTransformer<lexicon.site.standard.documen
       coverImage,
       createdAt: toCreatedAt(this.resource)?.toISO(),
       openUri: this.#context.uri,
+    }
+  }
+}
+
+class SiteStandardGraphRecommend extends BaseTransformer<lexicon.site.standard.graph.recommend.Main> {
+  toObject() {
+    return {
+      ...this.pick(this.resource, ['$type']),
+      createdAt: toCreatedAt(this.resource)?.toISO(),
+      openUri: this.resource.document,
+    }
+  }
+}
+
+class SiteStandardGraphSubscription extends BaseTransformer<lexicon.site.standard.graph.subscription.Main> {
+  #context: RecordContext
+
+  constructor(resource: lexicon.site.standard.graph.subscription.Main, context: RecordContext) {
+    super(resource)
+    this.#context = context
+  }
+
+  toObject() {
+    const { rkey } = new AtUri(this.#context.uri)
+    return {
+      ...this.pick(this.resource, ['$type']),
+      createdAt: toCreatedAt(this.resource, rkey)?.toISO(),
+      openUri: this.resource.publication,
     }
   }
 }

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { create as createTid } from '@atcute/tid'
 import * as lexicon from '#lexicons/index'
 import { isSupportedCollection, toEventRecord, toPreview, toValue } from '#utils/activity'
 
@@ -71,6 +72,16 @@ const document = lexicon.site.standard.document.$parse({
   site: 'https://a.com',
   title: 'b',
 })
+const recommend = lexicon.site.standard.graph.recommend.$parse({
+  $type: 'site.standard.graph.recommend',
+  createdAt,
+  document: 'at://did:web:a.com/site.standard.document/b',
+})
+const subscription = lexicon.site.standard.graph.subscription.$parse({
+  $type: 'site.standard.graph.subscription',
+  publication: 'at://did:web:a.com/site.standard.publication/b',
+})
+const tid = createTid(Date.parse(createdAt) * 1000, 0)
 
 test('isSupportedCollection', function () {
   test('should support posts', function () {
@@ -188,6 +199,30 @@ test('toPreview', function () {
 
   test('should not have `createdAt` for RSVPs without it', function () {
     const result = toPreview(rsvp).createdAt
+
+    assert.equal(result, undefined)
+  })
+
+  test('should use `createdAt` of recommends', function () {
+    const result = toPreview(recommend).createdAt?.toMillis()
+
+    assert.equal(result, Date.parse(createdAt))
+  })
+
+  test('should prefer `createdAt` of subscriptions over their record key', function () {
+    const result = toPreview({ ...subscription, createdAt }, createTid(0, 0)).createdAt?.toMillis()
+
+    assert.equal(result, Date.parse(createdAt))
+  })
+
+  test('should date subscriptions without `createdAt` by their record key', function () {
+    const result = toPreview(subscription, tid).createdAt?.toMillis()
+
+    assert.equal(result, Date.parse(createdAt))
+  })
+
+  test('should not date subscriptions without `createdAt` or TID', function () {
+    const result = toPreview(subscription, 'a').createdAt
 
     assert.equal(result, undefined)
   })
