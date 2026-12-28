@@ -7,6 +7,7 @@ import * as LocationAddress from '../location/address.defs.ts'
 import * as LocationFsq from '../location/fsq.defs.ts'
 import * as LocationGeo from '../location/geo.defs.ts'
 import * as LocationHthree from '../location/hthree.defs.ts'
+import * as LocationPlace from '../location/place.defs.ts'
 
 const $nsid = 'community.lexicon.calendar.event'
 
@@ -92,6 +93,7 @@ type Main = {
     | l.$Typed<LocationFsq.Main>
     | l.$Typed<LocationGeo.Main>
     | l.$Typed<LocationHthree.Main>
+    | l.$Typed<LocationPlace.Main>
     | l.Unknown$TypedObject
   )[]
 
@@ -151,6 +153,9 @@ const main = /*#__PURE__*/ l.record<'tid', Main>(
             ),
             /*#__PURE__*/ l.typedRef<LocationHthree.Main>(
               (() => LocationHthree.main) as any,
+            ),
+            /*#__PURE__*/ l.typedRef<LocationPlace.Main>(
+              (() => LocationPlace.main) as any,
             ),
           ],
           false,

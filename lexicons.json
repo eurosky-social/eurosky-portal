@@ -48,7 +48,7 @@
   "resolutions": {
     "app.bsky.actor.defs": {
       "uri": "at://did:plc:4v4y5r3lwsbtmsxhile2ljac/com.atproto.lexicon.schema/app.bsky.actor.defs",
-      "cid": "bafyreiajtitdz26r676yenpzbwfw4jfx4azbpi3uqqmngrusu6dd6jszra"
+      "cid": "bafyreicp3g7m7vdra2a4nmpimojvycge4jv45pcxfv5z53bbmaea4ia4am"
     },
     "app.bsky.actor.getProfile": {
       "uri": "at://did:plc:4v4y5r3lwsbtmsxhile2ljac/com.atproto.lexicon.schema/app.bsky.actor.getProfile",
@@ -88,7 +88,7 @@
     },
     "app.bsky.feed.defs": {
       "uri": "at://did:plc:4v4y5r3lwsbtmsxhile2ljac/com.atproto.lexicon.schema/app.bsky.feed.defs",
-      "cid": "bafyreihlv3tpoeujq5dwxvphtefr4b6o634awljse2qkxrerejz7le3txm"
+      "cid": "bafyreigr5jtvcwdb4qlygnxfpqvisrchwpknulapzf6i2yafqfyheobtxu"
     },
     "app.bsky.feed.getPosts": {
       "uri": "at://did:plc:4v4y5r3lwsbtmsxhile2ljac/com.atproto.lexicon.schema/app.bsky.feed.getPosts",
@@ -100,7 +100,7 @@
     },
     "app.bsky.feed.post": {
       "uri": "at://did:plc:4v4y5r3lwsbtmsxhile2ljac/com.atproto.lexicon.schema/app.bsky.feed.post",
-      "cid": "bafyreia7rgxu7467phwpcgzaw62l5bzmxufkpikrc5zm4q3xhjmuhq4pti"
+      "cid": "bafyreidd25nzaqz4dxa3bvkfmtvrt6comclkvkxtn2lpjtqhuth2g346rq"
     },
     "app.bsky.feed.postgate": {
       "uri": "at://did:plc:4v4y5r3lwsbtmsxhile2ljac/com.atproto.lexicon.schema/app.bsky.feed.postgate",
@@ -252,7 +252,7 @@
     },
     "community.lexicon.calendar.event": {
       "uri": "at://did:plc:mtr7qrqtcyseedx3jyr5o7db/com.atproto.lexicon.schema/community.lexicon.calendar.event",
-      "cid": "bafyreigqh6tvhgfifv647ns2jck3gwe6hvmqsehbow7zuhoviwle2esysm"
+      "cid": "bafyreig5zvfouk7mges325o6dcrw2nsjarq3dbin3th5uq75a6aiklfeti"
     },
     "community.lexicon.calendar.rsvp": {
       "uri": "at://did:plc:mtr7qrqtcyseedx3jyr5o7db/com.atproto.lexicon.schema/community.lexicon.calendar.rsvp",
@@ -274,13 +274,17 @@
       "uri": "at://did:plc:mtr7qrqtcyseedx3jyr5o7db/com.atproto.lexicon.schema/community.lexicon.location.hthree",
       "cid": "bafyreic6xmiv4ycbcfvcvj5uu537ytl7hnjazcxf7hhd7g6o6s7p6tonky"
     },
+    "community.lexicon.location.place": {
+      "uri": "at://did:plc:mtr7qrqtcyseedx3jyr5o7db/com.atproto.lexicon.schema/community.lexicon.location.place",
+      "cid": "bafyreih6bgni4gsroobptfeqi3x5tlepsgyqhz5tfleeheufwvonj45sp4"
+    },
     "fyi.atstore.directory.getListing": {
       "uri": "at://did:plc:dvy6bdnofdfc4php4s5b457d/com.atproto.lexicon.schema/fyi.atstore.directory.getListing",
-      "cid": "bafyreidupbm2bhdfwkpk6f7tarsiwwuol4kr2ttsgd3k3qnxj4p4dguzrm"
+      "cid": "bafyreic7c5doi6yjcvclyjdqi7qvju4rzkubzopctaurvqykk6py4twnva"
     },
     "fyi.atstore.listing.favorite": {
       "uri": "at://did:plc:dvy6bdnofdfc4php4s5b457d/com.atproto.lexicon.schema/fyi.atstore.listing.favorite",
-      "cid": "bafyreichskcnzpjkpstcfab3tplxzhzqglyvjmpy3km6noaybn42hohnle"
+      "cid": "bafyreiblnsxtkzbmnyztywceghw2723z7uo2uaupqk2gnawouxtx574uxq"
     },
     "org.tangled.actor.defs": {
       "uri": "at://did:plc:wshs7t2adsemcrrd4snkeqli/com.atproto.lexicon.schema/org.tangled.actor.defs",
@@ -410,6 +414,10 @@
       "uri": "at://did:plc:btxrwcaeyodrap5mnjw2fvmz/com.atproto.lexicon.schema/pub.leaflet.blocks.standardSitePublication",
       "cid": "bafyreigm75po6r3g37gpiviove4kmov7dnaym5mzy6kp6bdptrsfpxnccu"
     },
+    "pub.leaflet.blocks.table": {
+      "uri": "at://did:plc:btxrwcaeyodrap5mnjw2fvmz/com.atproto.lexicon.schema/pub.leaflet.blocks.table",
+      "cid": "bafyreifqubksylsvce5tfnjkwg4u3aholbyc6qai6lbd7as6l3brbo3kya"
+    },
     "pub.leaflet.blocks.text": {
       "uri": "at://did:plc:btxrwcaeyodrap5mnjw2fvmz/com.atproto.lexicon.schema/pub.leaflet.blocks.text",
       "cid": "bafyreihuzkhmuktdzrxyilswz7jmzi3gmv5l4szl5enalffae7xs2yuzzi"
@@ -428,11 +436,11 @@
     },
     "pub.leaflet.pages.canvas": {
       "uri": "at://did:plc:btxrwcaeyodrap5mnjw2fvmz/com.atproto.lexicon.schema/pub.leaflet.pages.canvas",
-      "cid": "bafyreihkazfrkgpumkrnojdc6jvqcctavqaujylmh7pispxhpeirm7uuz4"
+      "cid": "bafyreiesuyfmhdt44j2n4mbenkwfeeyopsvz6kj6zagptfyqoitizodcym"
     },
     "pub.leaflet.pages.linearDocument": {
       "uri": "at://did:plc:btxrwcaeyodrap5mnjw2fvmz/com.atproto.lexicon.schema/pub.leaflet.pages.linearDocument",
-      "cid": "bafyreib3a453apxy5fq2ozzur2icfcc63yp72achhgszhkies6nfopjbwu"
+      "cid": "bafyreidznjmj2mmxsne2qri5nbawe5u4qzt7cl4y67n3h6ikvm5bjbtsfi"
     },
     "pub.leaflet.richtext.facet": {
       "uri": "at://did:plc:btxrwcaeyodrap5mnjw2fvmz/com.atproto.lexicon.schema/pub.leaflet.richtext.facet",

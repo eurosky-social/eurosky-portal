@@ -48,6 +48,11 @@ type Main = {
   reply?: ReplyRef
 
   /**
+   * The author-selected topic of the post.
+   */
+  topic?: Topic
+
+  /**
    * Annotations of text (mentions, URLs, hashtags, etc)
    */
   facets?: RichtextFacet.Main[]
@@ -115,6 +120,9 @@ const main = /*#__PURE__*/ l.record<'tid', Main>(
     reply: /*#__PURE__*/ l.optional(
       /*#__PURE__*/ l.ref<ReplyRef>((() => replyRef) as any),
     ),
+    topic: /*#__PURE__*/ l.optional(
+      /*#__PURE__*/ l.ref<Topic>((() => topic) as any),
+    ),
     facets: /*#__PURE__*/ l.optional(
       /*#__PURE__*/ l.array(
         /*#__PURE__*/ l.ref<RichtextFacet.Main>(
@@ -158,6 +166,31 @@ export const $parse = /*#__PURE__*/ main.parse.bind(main)
 export const $safeParse = /*#__PURE__*/ main.safeParse.bind(main)
 export const $validate = /*#__PURE__*/ main.validate.bind(main)
 export const $safeValidate = /*#__PURE__*/ main.safeValidate.bind(main)
+
+type Topic = {
+  $type?: 'app.bsky.feed.post#topic'
+
+  /**
+   * The author-selected display value of the topic.
+   */
+  value: string
+}
+
+export type { Topic }
+
+const topic = /*#__PURE__*/ l.typedObject<Topic>(
+  $nsid,
+  'topic',
+  /*#__PURE__*/ l.object({
+    value: /*#__PURE__*/ l.string({
+      maxLength: 1000,
+      minLength: 1,
+      maxGraphemes: 100,
+    }),
+  }),
+)
+
+export { topic }
 
 /** @deprecated use facets instead. */
 type Entity = {

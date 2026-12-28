@@ -274,6 +274,7 @@ type ProfileView = {
    */
   debug?: l.LexMap
   avatar?: l.UriString
+  banner?: l.UriString
   handle: l.HandleString
   labels?: LabelDefs.Label[]
   status?: StatusView
@@ -296,6 +297,7 @@ const profileView = /*#__PURE__*/ l.typedObject<ProfileView>(
     did: /*#__PURE__*/ l.string({ format: 'did' }),
     debug: /*#__PURE__*/ l.optional(/*#__PURE__*/ l.lexMap()),
     avatar: /*#__PURE__*/ l.optional(/*#__PURE__*/ l.string({ format: 'uri' })),
+    banner: /*#__PURE__*/ l.optional(/*#__PURE__*/ l.string({ format: 'uri' })),
     handle: /*#__PURE__*/ l.string({ format: 'handle' }),
     labels: /*#__PURE__*/ l.optional(
       /*#__PURE__*/ l.array(
@@ -847,6 +849,7 @@ type ProfileViewBasic = {
    */
   debug?: l.LexMap
   avatar?: l.UriString
+  banner?: l.UriString
   handle: l.HandleString
   labels?: LabelDefs.Label[]
   status?: StatusView
@@ -867,6 +870,7 @@ const profileViewBasic = /*#__PURE__*/ l.typedObject<ProfileViewBasic>(
     did: /*#__PURE__*/ l.string({ format: 'did' }),
     debug: /*#__PURE__*/ l.optional(/*#__PURE__*/ l.lexMap()),
     avatar: /*#__PURE__*/ l.optional(/*#__PURE__*/ l.string({ format: 'uri' })),
+    banner: /*#__PURE__*/ l.optional(/*#__PURE__*/ l.string({ format: 'uri' })),
     handle: /*#__PURE__*/ l.string({ format: 'handle' }),
     labels: /*#__PURE__*/ l.optional(
       /*#__PURE__*/ l.array(

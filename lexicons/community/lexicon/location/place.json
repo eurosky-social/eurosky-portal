@@ -1,0 +1,206 @@
+{
+  "id": "community.lexicon.location.place",
+  "defs": {
+    "city": {
+      "type": "token",
+      "description": "Level: a city or town. origin is the area's ID; its representative point, rounded to 2 decimals (about 1 km); within lists the broader areas."
+    },
+    "main": {
+      "type": "object",
+      "required": ["name", "locations"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "A finer kind within category, from an open list (so far cultural venues). Readers that do not know a value fall back to category.",
+          "knownValues": [
+            "community.lexicon.location.place#gallery",
+            "community.lexicon.location.place#museum",
+            "community.lexicon.location.place#cinema",
+            "community.lexicon.location.place#theatre",
+            "community.lexicon.location.place#musicVenue",
+            "community.lexicon.location.place#festivalSite",
+            "community.lexicon.location.place#library"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 1280,
+          "description": "The place's display name when the record was written.",
+          "maxGraphemes": 128
+        },
+        "level": {
+          "type": "string",
+          "default": "community.lexicon.location.place#venue",
+          "description": "How precisely the author chose to share the place. Decides what the place carries and how far its coordinates are rounded; each level's token says how.",
+          "knownValues": [
+            "community.lexicon.location.place#venue",
+            "community.lexicon.location.place#street",
+            "community.lexicon.location.place#district",
+            "community.lexicon.location.place#city",
+            "community.lexicon.location.place#region",
+            "community.lexicon.location.place#country"
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 512,
+          "description": "The place's identity, as in org.atgeo.place: an ATGeo URN, urn:atgeo:{dataset}:{collection}:{id}, from the dataset whose IDs last longest (foursquare.com, then openstreetmap.org, then overturemaps.org). Absent for a place without a dataset ID: a street at street level, a temporary venue."
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "A coarse kind, for map icons and filters. Not the dataset's own category. Other values are allowed.",
+          "knownValues": [
+            "community.lexicon.location.place#transit",
+            "community.lexicon.location.place#lodging",
+            "community.lexicon.location.place#foodDrink",
+            "community.lexicon.location.place#culture",
+            "community.lexicon.location.place#nature",
+            "community.lexicon.location.place#sights",
+            "community.lexicon.location.place#shopping",
+            "community.lexicon.location.place#services",
+            "community.lexicon.location.place#other"
+          ]
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "refs": [
+              "community.lexicon.location.geo",
+              "community.lexicon.location.address",
+              "community.lexicon.location.hthree"
+            ],
+            "type": "union"
+          },
+          "maxLength": 3,
+          "minLength": 1,
+          "description": "Where the place is, rounded to the level: at least one community.lexicon.location.geo point. An address carries no house number."
+        },
+        "relations": { "ref": "#relations", "type": "ref" }
+      },
+      "description": "A place a record is about: its identity in a place dataset, plus what readers need to show it, put it on a map and group records by it, at the precision the author chose to share. A subset of an ATGeo place (org.atgeo.place) with the same field names. Embed it in any record about a place: a check-in, a visit, a venue, an event location. Never the device's own position."
+    },
+    "other": { "type": "token", "description": "Category: anything else." },
+    "venue": {
+      "type": "token",
+      "description": "Level: a venue, such as a café, shop, museum, park or station. origin is its dataset ID (absent for a temporary venue); its own point, rounded to 5 decimals (about 1 m); within lists all the areas it lies in."
+    },
+    "cinema": {
+      "type": "token",
+      "description": "Kind (category culture): a cinema."
+    },
+    "museum": {
+      "type": "token",
+      "description": "Kind (category culture): a museum."
+    },
+    "nature": {
+      "type": "token",
+      "description": "Category: parks, gardens, beaches, lakes, forests, mountains and trails."
+    },
+    "region": {
+      "type": "token",
+      "description": "Level: a region, state or province. origin is the area's ID; its representative point, rounded to 1 decimal; within lists the country."
+    },
+    "sights": {
+      "type": "token",
+      "description": "Category: landmarks, monuments, memorials, historic and religious buildings, viewpoints and public art."
+    },
+    "street": {
+      "type": "token",
+      "description": "Level: a street. No origin; a point on the street, not the author's own position, rounded to 4 decimals (about 10 m); an address with street, locality and country, never a house number."
+    },
+    "country": {
+      "type": "token",
+      "description": "Level: a country. origin is the country's ID; its representative point, rounded to 1 decimal."
+    },
+    "culture": {
+      "type": "token",
+      "description": "Category: museums, galleries, theatres, cinemas, concert and event venues, stadiums, zoos."
+    },
+    "gallery": {
+      "type": "token",
+      "description": "Kind (category culture): an art gallery or exhibition space."
+    },
+    "library": {
+      "type": "token",
+      "description": "Kind (category culture): a library."
+    },
+    "lodging": {
+      "type": "token",
+      "description": "Category: hotels, hostels, guest houses, holiday rentals and campsites."
+    },
+    "theatre": {
+      "type": "token",
+      "description": "Kind (category culture): a theatre, opera house or other stage for performances."
+    },
+    "transit": {
+      "type": "token",
+      "description": "Category: stations, airports, ferry terminals and other transport hubs."
+    },
+    "district": {
+      "type": "token",
+      "description": "Level: a district or neighbourhood. origin is the area's ID; its representative point, rounded to 3 decimals (about 100 m); within lists the broader areas."
+    },
+    "relation": {
+      "type": "object",
+      "required": ["uri"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 512,
+          "description": "The related place's identity, preferably an ATGeo URN."
+        },
+        "name": { "type": "string", "maxLength": 1280, "maxGraphemes": 128 },
+        "type": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "The related place's type in its dataset's own vocabulary, e.g. an Overture division subtype."
+        }
+      },
+      "description": "A reference to a related place, as org.atgeo.place's relation."
+    },
+    "services": {
+      "type": "token",
+      "description": "Category: offices, health care, schools, banks, government, repairs and parking."
+    },
+    "shopping": {
+      "type": "token",
+      "description": "Category: shops, markets and malls."
+    },
+    "foodDrink": {
+      "type": "token",
+      "description": "Category: restaurants, cafés, bars, pubs, bakeries and night clubs."
+    },
+    "relations": {
+      "type": "object",
+      "properties": {
+        "sameAs": {
+          "type": "array",
+          "items": { "ref": "#relation", "type": "ref" },
+          "maxLength": 6,
+          "description": "The same place's IDs in other datasets, so readers can group records whose origins differ."
+        },
+        "within": {
+          "type": "array",
+          "items": { "ref": "#relation", "type": "ref" },
+          "maxLength": 8,
+          "description": "Places that contain this one, broadest first: areas (country, region, city, district), or the building a hall or cinema is in."
+        }
+      },
+      "description": "Related places, as in org.atgeo.place."
+    },
+    "musicVenue": {
+      "type": "token",
+      "description": "Kind (category culture): a concert hall, club or other venue for live music."
+    },
+    "festivalSite": {
+      "type": "token",
+      "description": "Kind (category culture): a festival's grounds, or a stage or tent at one."
+    }
+  },
+  "$type": "com.atproto.lexicon.schema",
+  "lexicon": 1
+}
