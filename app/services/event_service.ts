@@ -2,7 +2,7 @@ import cache from '@adonisjs/cache/services/main'
 import logger from '@adonisjs/core/services/logger'
 import type { AtUriString } from '@atproto/lex'
 import { isDidIdentifier, parseAtUriString } from '@atproto/syntax'
-import * as lexicon from '#lexicons/index'
+import { toEventRecord } from '#utils/activity'
 import { type CalendarEvent, toCalendarEvent } from '#utils/calendar_event'
 import { pdsClient } from '#utils/pds'
 
@@ -42,7 +42,7 @@ export class EventService {
         repo: authority,
         signal: AbortSignal.timeout(2000),
       })
-      const event = lexicon.community.lexicon.calendar.event.$ifMatches(response.body.value)
+      const event = toEventRecord(response.body.value)
       if (event) return toCalendarEvent(event, { did: authority, pds })
     } catch (err) {
       // Could be removed, author deactivated, etc.

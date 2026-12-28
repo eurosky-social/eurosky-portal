@@ -37,7 +37,7 @@ export type CalendarEvent = {
   name: string
 
   /**
-   * Places, such as addresses.
+   * Addresses, or names of places if there are none.
    */
   places: Array<string>
 
@@ -74,16 +74,19 @@ export function toCalendarEvent(event: Event, context: Context): CalendarEvent {
     media.find((d) => d.role === 'thumbnail') ??
     media.at(0)
   const links: CalendarEvent['links'] = []
-  const places: Array<string> = []
+  const addresses: Array<string> = []
+  const names = new Set<string>()
 
   for (const d of event.uris ?? []) addLink(d.uri, d.name)
 
   for (const d of event.locations ?? []) {
     if (lexicon.community.lexicon.location.address.$isTypeOf(d)) {
       const locality = [d.postalCode, d.locality].filter(Boolean).join(' ')
-      places.push([d.name, d.street, locality, d.region, d.country].filter(Boolean).join(', '))
+      addresses.push([d.name, d.street, locality, d.region, d.country].filter(Boolean).join(', '))
     } else if (lexicon.community.lexicon.calendar.event.uri.isTypeOf(d)) {
       addLink(d.uri, d.name)
+    } else if ('name' in d && typeof d.name === 'string' && d.name) {
+      names.add(d.name)
     }
   }
 
@@ -105,7 +108,7 @@ export function toCalendarEvent(event: Event, context: Context): CalendarEvent {
       : undefined,
     links,
     name: event.name,
-    places,
+    places: addresses.length > 0 ? addresses : [...names],
     startsAt: event.startsAt,
     status: toStatus(event.status),
     timeZone: typeof timeZone === 'string' && isTimeZone(timeZone) ? timeZone : undefined,

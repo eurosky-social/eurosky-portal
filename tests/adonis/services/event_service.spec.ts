@@ -53,6 +53,21 @@ test.group('EventService', function (group) {
     })
   })
 
+  test('should use names of places without an address', async function ({ assert }) {
+    const { repo } = await signIn()
+    const { uri } = await repo.create(lexicon.community.lexicon.calendar.event.main, {
+      createdAt: '2026-01-01T00:00:00.000Z',
+      locations: [
+        { $type: 'community.lexicon.location.hthree', name: 'b', value: 'c' },
+        { $type: 'community.lexicon.location.fsq', fsq_place_id: 'd', name: 'e' },
+      ],
+      name: 'a',
+    })
+    const result = await new EventService().getEvent(uri)
+
+    assert.deepEqual(result?.places, ['b', 'e'])
+  })
+
   test('should get events from other PDSes', async function ({ assert }) {
     const { repo } = await signIn()
     const { uri } = await repo.create(lexicon.community.lexicon.calendar.event.main, {
