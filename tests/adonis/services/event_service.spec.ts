@@ -1,5 +1,6 @@
 import app from '@adonisjs/core/services/app'
 import testUtils from '@adonisjs/core/services/test_utils'
+import { h } from 'hastscript'
 import { test } from '@japa/runner'
 import * as lexicon from '#lexicons/index'
 import { EventService } from '#services/event_service'
@@ -89,12 +90,7 @@ test.group('EventService', function (group) {
 
     assert.deepEqual(result?.description, [
       { type: 'text', value: 'b ' },
-      {
-        children: [{ type: 'text', value: '#c' }],
-        properties: { href: 'https://bsky.app/hashtag/c' },
-        tagName: 'a',
-        type: 'element',
-      },
+      h('a', { href: 'https://bsky.app/hashtag/c' }, '#c'),
     ])
   })
 

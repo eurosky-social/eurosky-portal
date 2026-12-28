@@ -1,5 +1,6 @@
 import type { DidString } from '@atproto/lex'
 import type { ElementContent, Element, Properties, Root } from 'hast'
+import { h } from 'hastscript'
 import { sanitizeUri } from 'micromark-util-sanitize-uri'
 import * as lexicon from '#lexicons/index'
 import { type Context, toBlobLocator } from '#utils/blob'
@@ -42,19 +43,7 @@ function block(
   context: Context
 ): ElementContent | undefined {
   if (lexicon.pub.leaflet.blocks.blockquote.main.isTypeOf(value)) {
-    return {
-      type: 'element',
-      tagName: 'blockquote',
-      properties: {},
-      children: [
-        {
-          type: 'element',
-          tagName: 'p',
-          properties: {},
-          children: richtext(value.plaintext, value.facets),
-        },
-      ],
-    }
+    return h('blockquote', [h('p', richtext(value.plaintext, value.facets))])
   }
 
   if (lexicon.pub.leaflet.blocks.code.main.isTypeOf(value)) {
@@ -62,19 +51,8 @@ function block(
       value.language && Object.hasOwn(shikiToStandard, value.language)
         ? shikiToStandard[value.language]
         : value.language
-    return {
-      type: 'element',
-      tagName: 'pre',
-      properties: {},
-      children: [
-        {
-          type: 'element',
-          tagName: 'code',
-          properties: { className: language ? ['language-' + language] : undefined },
-          children: [{ type: 'text', value: value.plaintext }],
-        },
-      ],
-    }
+    const className = language ? ['language-' + language] : undefined
+    return h('pre', [h('code', { className }, value.plaintext)])
   }
 
   if (lexicon.pub.leaflet.blocks.header.main.isTypeOf(value)) {
@@ -82,7 +60,7 @@ function block(
   }
 
   if (lexicon.pub.leaflet.blocks.horizontalRule.main.isTypeOf(value)) {
-    return { type: 'element', tagName: 'hr', properties: {}, children: [] }
+    return h('hr')
   }
 
   if (lexicon.pub.leaflet.blocks.image.main.isTypeOf(value)) {
@@ -90,28 +68,14 @@ function block(
   }
 
   if (lexicon.pub.leaflet.blocks.imageGallery.main.isTypeOf(value)) {
-    return {
-      type: 'element',
-      tagName: 'div',
-      properties: {},
-      children: value.images.flatMap((d) => image(d, context) ?? []),
-    }
+    return h(
+      'div',
+      value.images.flatMap((d) => image(d, context) ?? [])
+    )
   }
 
   if (lexicon.pub.leaflet.blocks.math.main.isTypeOf(value)) {
-    return {
-      type: 'element',
-      tagName: 'pre',
-      properties: {},
-      children: [
-        {
-          type: 'element',
-          tagName: 'code',
-          properties: { className: ['language-tex'] },
-          children: [{ type: 'text', value: value.tex }],
-        },
-      ],
-    }
+    return h('pre', [h('code', { className: ['language-tex'] }, value.tex)])
   }
 
   if (lexicon.pub.leaflet.blocks.orderedList.main.isTypeOf(value)) {
@@ -119,34 +83,18 @@ function block(
   }
 
   if (lexicon.pub.leaflet.blocks.table.main.isTypeOf(value)) {
-    return {
-      type: 'element',
-      tagName: 'table',
-      properties: {},
-      children: [
-        {
-          type: 'element',
-          tagName: 'tbody',
-          properties: {},
-          children: value.rows.map((row, index) => {
-            const tagName = value.headerRow && index === 0 ? 'th' : 'td'
-            return {
-              type: 'element',
-              tagName: 'tr',
-              properties: {},
-              children: row.cells.map((cell) => {
-                return {
-                  type: 'element',
-                  tagName,
-                  properties: {},
-                  children: richtext(cell.plaintext, cell.facets),
-                }
-              }),
-            }
-          }),
-        },
-      ],
-    }
+    return h('table', [
+      h(
+        'tbody',
+        value.rows.map((row, index) => {
+          const tagName = value.headerRow && index === 0 ? 'th' : 'td'
+          return h(
+            'tr',
+            row.cells.map((cell) => h(tagName, richtext(cell.plaintext, cell.facets)))
+          )
+        })
+      ),
+    ])
   }
 
   if (lexicon.pub.leaflet.blocks.text.main.isTypeOf(value)) {
@@ -160,19 +108,7 @@ function block(
   if (lexicon.pub.leaflet.blocks.website.main.isTypeOf(value)) {
     const href = sanitizeUri(value.src, allowedProtocols)
     if (!href) return
-    return {
-      type: 'element',
-      tagName: 'p',
-      properties: {},
-      children: [
-        {
-          type: 'element',
-          tagName: 'a',
-          properties: { href },
-          children: [{ type: 'text', value: value.title?.trim() || value.src }],
-        },
-      ],
-    }
+    return h('p', [h('a', { href }, value.title?.trim() || value.src)])
   }
 
   // Else: `pub.leaflet.blocks.bskyPost`,
@@ -200,8 +136,7 @@ function document(
 
 function heading(value: lexicon.pub.leaflet.blocks.header.Main): Element {
   const rank = Math.min(value.level ?? 1, 6)
-  const children = richtext(value.plaintext, value.facets)
-  return { type: 'element', tagName: `h${rank}`, properties: {}, children }
+  return h(`h${rank}`, richtext(value.plaintext, value.facets))
 }
 
 function image(
@@ -224,13 +159,9 @@ function image(
     properties.width = Math.floor(value.aspectRatio.width / 2)
   }
 
-  return {
-    type: 'element',
-    tagName: 'img',
-    properties,
-    data: { blobCid: locator.cid, blobDid: locator.did, blobPds: locator.pds, position: {} },
-    children: [],
-  }
+  const node = h('img', properties)
+  node.data = { blobCid: locator.cid, blobDid: locator.did, blobPds: locator.pds, position: {} }
+  return node
 }
 
 function listItemContent(
@@ -263,7 +194,7 @@ function listItems(
       if (node && node.type === 'element' && node.tagName === 'p') {
         head = node
       } else {
-        head = { type: 'element', tagName: 'p', properties: {}, children: [] }
+        head = h('p')
         results.unshift(head)
       }
 
@@ -271,33 +202,20 @@ function listItems(
         head.children.unshift({ type: 'text', value: ' ' })
       }
 
-      head.children.unshift({
-        type: 'element',
-        tagName: 'input',
-        properties: { type: 'checkbox', checked: child.checked, disabled: true },
-        children: [],
-      })
+      head.children.unshift(
+        h('input', { type: 'checkbox', checked: child.checked, disabled: true })
+      )
     }
 
     if ('children' in child) {
-      results.push({
-        type: 'element',
-        tagName: ordered ? 'ol' : 'ul',
-        properties: {},
-        children: listItems(child.children ?? [], context, ordered),
-      })
+      results.push(h(ordered ? 'ol' : 'ul', listItems(child.children ?? [], context, ordered)))
     } else if ('orderedListChildren' in child && child.orderedListChildren) {
       results.push(list(child.orderedListChildren, context, true))
     } else if ('unorderedListChildren' in child && child.unorderedListChildren) {
       results.push(list(child.unorderedListChildren, context, false))
     }
 
-    children.push({
-      type: 'element',
-      tagName: 'li',
-      properties: {},
-      children: results,
-    })
+    children.push(h('li', results))
   }
 
   return children
@@ -317,12 +235,11 @@ function list(
     properties.start = value.startIndex
   }
 
-  return { type: 'element', tagName, properties, children }
+  return h(tagName, properties, children)
 }
 
 function paragraph(value: lexicon.pub.leaflet.blocks.text.Main): Element {
-  const children = richtext(value.plaintext, value.facets)
-  return { type: 'element', tagName: 'p', properties: {}, children }
+  return h('p', richtext(value.plaintext, value.facets))
 }
 
 /**
@@ -339,5 +256,5 @@ function paragraph(value: lexicon.pub.leaflet.blocks.text.Main): Element {
 export function toHast(value: Partial<lexicon.pub.leaflet.content.Main>, context: Context): Root {
   const pages = value.pages || []
   const children = pages.flatMap((page) => document(page, context))
-  return { type: 'root', children }
+  return h(undefined, children)
 }

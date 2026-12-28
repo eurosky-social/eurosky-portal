@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { jsonToLex } from '@atproto/lex'
+import { h } from 'hastscript'
 import * as lexicon from '#lexicons/index'
 import ActivityTransformer from '#transformers/activity_transformer'
 
@@ -98,14 +99,7 @@ test('ActivityTransformer', function () {
       createdAt: iso,
       finishedAt: undefined,
       openUri: 'at://did:plc:enu2j5xjlqsjaylv3du4myh4/buzz.bookhive.catalogBook/bk_c',
-      review: [
-        {
-          children: [{ type: 'text', value: 'd' }],
-          properties: {},
-          tagName: 'p',
-          type: 'element',
-        },
-      ],
+      review: [h('p', 'd')],
       stars: 7,
       startedAt: undefined,
       status: 'finished',
@@ -285,17 +279,7 @@ test('ActivityTransformer', function () {
 
     assert.deepEqual(result, {
       $type: 'site.standard.document',
-      content: {
-        children: [
-          {
-            children: [{ type: 'text', value: 'a' }],
-            properties: {},
-            tagName: 'p',
-            type: 'element',
-          },
-        ],
-        type: 'root',
-      },
+      content: h(undefined, [h('p', 'a')]),
       contributors: undefined,
       coverImage: { cid, did: context.did, pds: context.pds },
       createdAt: iso,
@@ -327,18 +311,7 @@ test('ActivityTransformer', function () {
     const result = new ActivityTransformer(value, context).toObject()
     const content = 'content' in result ? result.content : undefined
 
-    assert.deepEqual(content, {
-      children: [
-        {
-          // `4096`, minus `30` that `hast-util-truncate` strips looking for a break, plus `…`.
-          children: [{ type: 'text', value: 'a'.repeat(4066) + '…' }],
-          properties: {},
-          tagName: 'p',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(content, h(undefined, [h('p', 'a'.repeat(4066) + '…')]))
   })
 
   test('should support pckt content', function () {
@@ -352,17 +325,7 @@ test('ActivityTransformer', function () {
     const result = new ActivityTransformer(value, context).toObject()
     const content = 'content' in result ? result.content : undefined
 
-    assert.deepEqual(content, {
-      children: [
-        {
-          children: [{ type: 'text', value: 'a' }],
-          properties: {},
-          tagName: 'p',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(content, h(undefined, [h('p', 'a')]))
   })
 
   test('should drop other content', function () {
