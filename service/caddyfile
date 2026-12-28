@@ -1,4 +1,5 @@
 portal.eurosky.tech {
-	tls support@eurosky.tech
+	encode
 	reverse_proxy http://localhost:4075
+	tls support@eurosky.tech
 }
