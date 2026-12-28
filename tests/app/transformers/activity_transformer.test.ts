@@ -62,6 +62,38 @@ test('ActivityTransformer', function () {
     })
   })
 
+  test('should open the document of recommends', function () {
+    const uri = 'at://did:web:g.com/site.standard.document/h'
+    const recommend = {
+      $type: 'site.standard.graph.recommend',
+      createdAt,
+      document: uri,
+    } as const
+    const result = new ActivityTransformer(recommend, context).toObject()
+
+    assert.deepEqual(result, {
+      $type: 'site.standard.graph.recommend',
+      createdAt: iso,
+      openUri: uri,
+    })
+  })
+
+  test('should open the publication of subscriptions', function () {
+    const uri = 'at://did:web:g.com/site.standard.publication/h'
+    const subscription = {
+      $type: 'site.standard.graph.subscription',
+      createdAt,
+      publication: uri,
+    } as const
+    const result = new ActivityTransformer(subscription, context).toObject()
+
+    assert.deepEqual(result, {
+      $type: 'site.standard.graph.subscription',
+      createdAt: iso,
+      openUri: uri,
+    })
+  })
+
   test('should not have a status for RSVPs with unknown statuses', function () {
     const rsvp = {
       $type: 'community.lexicon.calendar.rsvp',

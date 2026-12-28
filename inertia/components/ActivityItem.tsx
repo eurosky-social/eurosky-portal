@@ -113,5 +113,9 @@ function Summary({ activity }: { activity: ActivityRow }): ReactNode {
       return t('activity.item.repository')
     case 'site.standard.document':
       return t('activity.item.article')
+    case 'site.standard.graph.recommend':
+      return t('activity.item.recommend')
+    case 'site.standard.graph.subscription':
+      return t('activity.item.subscription')
   }
 }

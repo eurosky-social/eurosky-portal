@@ -68,7 +68,7 @@ export function SiteStandardDocument({ activity, site }: Properties): ReactNode 
 
   return (
     <>
-      {site ? <Source site={site} /> : undefined}
+      {site ? <DocumentSource site={site} /> : undefined}
       <article className="mx-auto max-w-2xl space-y-10">
         <header className="space-y-4">
           {activity.coverImage ? (
@@ -134,7 +134,7 @@ export function SiteStandardDocument({ activity, site }: Properties): ReactNode 
  * @returns
  *   Element.
  */
-function Source({ site }: { site: DocumentSite }): ReactNode {
+export function DocumentSource({ site }: { site: DocumentSite }): ReactNode {
   const { t, tPlain } = useT()
   const { app, documentUrl, publication } = site
   const host = new URL(site.url).host

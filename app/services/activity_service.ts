@@ -555,7 +555,7 @@ export class ActivityService {
 
         const activity = toValue(collection, value)
         if (activity) {
-          const { createdAt, status, text } = toPreview(activity)
+          const { createdAt, status, text } = toPreview(activity, rkey)
           update.push({ cid, collection, createdAt, did, indexedAt, rkey, status, text, uri })
         } else {
           remove.push(uri)

@@ -178,6 +178,15 @@ test('Standard reader: fromAtUri', function () {
     assert.equal(result, `https://standard-reader.app/a/${did}/b`)
   })
 
+  test('should support publications', function () {
+    const result = standardReader?.fromAtUri({
+      ...document,
+      collection: 'site.standard.publication',
+    })
+
+    assert.equal(result, `https://standard-reader.app/p/${did}/b`)
+  })
+
   test('should not open profiles', function () {
     const result = standardReader?.fromAtUri(profile)
 
@@ -205,6 +214,17 @@ test('Standard reader: toAtUri', function () {
       isSpace: false,
       authority: 'a.com',
       collection: 'site.standard.document',
+      rkey: 'b',
+    })
+  })
+
+  test('should support publications', function () {
+    const result = standardReader?.toAtUri(new URL('https://standard-reader.app/p/a.com/b'))
+
+    assert.deepEqual(result, {
+      isSpace: false,
+      authority: 'a.com',
+      collection: 'site.standard.publication',
       rkey: 'b',
     })
   })

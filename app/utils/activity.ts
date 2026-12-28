@@ -1,3 +1,4 @@
+import { parse as parseTid, validate as isTid } from '@atcute/tid'
 import { DateTime } from 'luxon'
 import type { NsidString } from '@atproto/lex'
 import * as lexicon from '#lexicons/index'
@@ -18,6 +19,8 @@ export type Activity =
   | lexicon.org.tangled.graph.follow.Main
   | lexicon.org.tangled.repo.declaration.Main
   | lexicon.site.standard.document.Main
+  | lexicon.site.standard.graph.recommend.Main
+  | lexicon.site.standard.graph.subscription.Main
 
 /**
  * Preview of a record.
@@ -71,6 +74,8 @@ export const supportedCollections = [
   'org.tangled.graph.follow',
   'org.tangled.repo.declaration',
   'site.standard.document',
+  'site.standard.graph.recommend',
+  'site.standard.graph.subscription',
 ] as const satisfies ReadonlyArray<NsidString>
 
 /**
@@ -81,6 +86,18 @@ export const supportedCollections = [
  */
 function toDate(value: string): DateTime<true> | undefined {
   const date = DateTime.fromISO(value)
+  return date.isValid ? date : undefined
+}
+
+/**
+ * @param rkey
+ *   Record key.
+ * @returns
+ *   Date if `rkey` is a TID.
+ */
+function fromTid(rkey: string | undefined): DateTime<true> | undefined {
+  if (!rkey || !isTid(rkey)) return
+  const date = DateTime.fromMillis(parseTid(rkey).timestamp / 1000)
   return date.isValid ? date : undefined
 }
 
@@ -98,15 +115,17 @@ function toDate(value: string): DateTime<true> | undefined {
  *
  * @param value
  *   Value.
+ * @param rkey
+ *   Record key, to date records without a date.
  * @returns
  *   Preview.
  * @throws
  *   For unknown collections.
  */
-export function toPreview(value: Activity): Preview {
+export function toPreview(value: Activity, rkey?: string): Preview {
   // Again, when changing these, run `node ace portal:resync-collection`!
   const $type = value.$type
-  const createdAt = toCreatedAt(value)
+  const createdAt = toCreatedAt(value, rkey)
   switch ($type) {
     case 'app.bsky.feed.like':
       return { createdAt, text: undefined }
@@ -132,6 +151,10 @@ export function toPreview(value: Activity): Preview {
       return { createdAt, text: undefined }
     case 'site.standard.document':
       return { createdAt, text: value.title }
+    case 'site.standard.graph.recommend':
+      return { createdAt, text: undefined }
+    case 'site.standard.graph.subscription':
+      return { createdAt, text: undefined }
     default:
       throw new Error(`Unsupported collection: ${$type}`)
   }
@@ -141,13 +164,17 @@ export function toPreview(value: Activity): Preview {
  * Get when someone last did something, to order activity:
  * mostly `createdAt`, but `publishedAt` for documents,
  * and the latest of adding, starting, finishing, or progress for books.
+ * Subscriptions do not always have a date;
+ * their record key says when they were made.
  *
  * @param value
  *   Value.
+ * @param rkey
+ *   Record key, to date records without a date.
  * @returns
  *   Valid date time.
  */
-export function toCreatedAt(value: Activity): DateTime<true> | undefined {
+export function toCreatedAt(value: Activity, rkey?: string): DateTime<true> | undefined {
   // Again, when changing these, run `node ace portal:resync-collection`!
   const $type = value.$type
   switch ($type) {
@@ -185,6 +212,10 @@ export function toCreatedAt(value: Activity): DateTime<true> | undefined {
       return toDate(value.createdAt)
     case 'site.standard.document':
       return toDate(value.publishedAt)
+    case 'site.standard.graph.recommend':
+      return toDate(value.createdAt)
+    case 'site.standard.graph.subscription':
+      return value.createdAt ? toDate(value.createdAt) : fromTid(rkey)
     default:
       throw new Error(`Unsupported collection: ${$type}`)
   }
@@ -226,6 +257,10 @@ export function toValue(collection: NsidString, value: unknown): Activity | unde
       return lexicon.org.tangled.repo.declaration.$ifMatches(value)
     case 'site.standard.document':
       return lexicon.site.standard.document.$ifMatches(value)
+    case 'site.standard.graph.recommend':
+      return lexicon.site.standard.graph.recommend.$ifMatches(value)
+    case 'site.standard.graph.subscription':
+      return lexicon.site.standard.graph.subscription.$ifMatches(value)
     default:
       return
   }

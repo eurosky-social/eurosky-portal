@@ -252,7 +252,7 @@ export class JetstreamService {
       return
     }
 
-    const { createdAt, status, text } = toPreview(activity)
+    const { createdAt, status, text } = toPreview(activity, rkey)
     const indexedAt = DateTime.now()
 
     await upsert(

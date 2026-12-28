@@ -42,6 +42,8 @@ export const collectionKinds = {
   'org.tangled.graph.follow': 'follow',
   'org.tangled.repo.declaration': 'post',
   'site.standard.document': 'post',
+  'site.standard.graph.recommend': 'like',
+  'site.standard.graph.subscription': 'follow',
 } as const satisfies Record<SupportedCollection, ActivityKind>
 
 /**
@@ -60,6 +62,8 @@ export const collectionTargets = {
   'org.tangled.graph.follow': 'org.tangled.actor.profile',
   'org.tangled.repo.declaration': 'org.tangled.repo.manifest',
   'site.standard.document': 'site.standard.document',
+  'site.standard.graph.recommend': 'site.standard.document',
+  'site.standard.graph.subscription': 'site.standard.publication',
 } as const satisfies Record<SupportedCollection, string>
 
 /**
