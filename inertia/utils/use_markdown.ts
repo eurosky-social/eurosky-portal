@@ -1,6 +1,8 @@
 import type { Nodes } from 'hast'
 import { useEffect, useState } from 'react'
-import type { WorkerRequest, WorkerResponse } from '~/workers/markdown_worker'
+import { useHighlight } from '~/utils/use_highlight'
+import { createWorkerTask } from '~/utils/worker_task'
+import type { WorkerRequest } from '~/workers/markdown_worker'
 
 interface ResultError {
   type: 'error'
@@ -17,14 +19,19 @@ interface ResultReady {
 
 type Result = ResultError | ResultLoading | ResultReady
 
-// Max time before termination; one worker per task.
-const timeout = 1000
+const parse = createWorkerTask<WorkerRequest>(
+  // Note: `URL` has to be literal as an argument for Vite to resolve it
+  // correctly; can’t be a separate variable.
+  () => new Worker(new URL('../workers/markdown_worker.ts', import.meta.url), { type: 'module' }),
+  1000
+)
 
 /**
  * Turn potentially dangerous markdown strings into a safe hast tree.
  *
  * See `markdown_worker.ts` for most of the actual markdown processing code.
  * Code here deals with the worker from the outside.
+ * Code is highlighted afterwards (see `use_highlight.ts`).
  *
  * #### Safety
  *
@@ -42,6 +49,7 @@ const timeout = 1000
 export function useMarkdown(value: string | undefined): Result {
   const [previousValue, setPreviousValue] = useState(value)
   const [result, setResult] = useState(() => initialResult(value))
+  const tree = useHighlight(result.type === 'ready' ? result.tree : undefined)
 
   if (value !== previousValue) {
     setPreviousValue(value)
@@ -51,52 +59,17 @@ export function useMarkdown(value: string | undefined): Result {
   useEffect(() => {
     if (!value) return
 
-    let settled = false
-
-    const request: WorkerRequest = { value }
-    const timeoutId = setTimeout(ontimeout, timeout)
-    // Note: `URL` has to be literal as an argument for Vite to resolve it
-    // correctly; can’t be a separate variable.
-    const worker = new Worker(new URL('../workers/markdown_worker.ts', import.meta.url), {
-      type: 'module',
+    let ignore = false
+    parse({ value }).then(function (tree) {
+      if (!ignore) setResult(tree ? { tree, type: 'ready' } : { type: 'error' })
     })
 
-    worker.onerror = onerror
-    worker.onmessage = onmessage
-    worker.postMessage(request)
-
-    return destructor
-
-    function destructor(): undefined {
-      settled = true
-      clearTimeout(timeoutId)
-      worker.terminate()
-    }
-
-    function finish(next: Result): undefined {
-      if (settled) return
-      settled = true
-      clearTimeout(timeoutId)
-      worker.terminate()
-      setResult(next)
-    }
-
-    function onerror(): undefined {
-      finish({ type: 'error' })
-    }
-
-    function onmessage(event: MessageEvent<WorkerResponse>): undefined {
-      finish(
-        event.data.type === 'success' ? { tree: event.data.tree, type: 'ready' } : { type: 'error' }
-      )
-    }
-
-    function ontimeout() {
-      finish({ type: 'error' })
+    return () => {
+      ignore = true
     }
   }, [value])
 
-  return result
+  return result.type === 'ready' ? { tree, type: 'ready' } : result
 }
 
 function initialResult(value: string | undefined): Result {

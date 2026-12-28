@@ -296,6 +296,9 @@ importers:
       '@vinejs/vine':
         specifier: ^4.4.0
         version: 4.4.0
+      '@wooorm/starry-night':
+        specifier: ^3.12.0
+        version: 3.12.0
       better-sqlite3:
         specifier: ^13.2.0
         version: 13.2.0
@@ -368,6 +371,9 @@ importers:
       unist-util-visit:
         specifier: ^5.2.0
         version: 5.2.0
+      vscode-oniguruma:
+        specifier: ^2.0.1
+        version: 2.0.1
     devDependencies:
       '@adonisjs/assembler':
         specifier: ^8.6.2
@@ -3563,6 +3569,9 @@ packages:
       oxc-transform-react:
         optional: true
 
+  '@wooorm/starry-night@3.12.0':
+    resolution: {integrity: sha512-R32ygJ/IsIFo4snzQDVM/TDsd7yxXb12PlDpmIvyoKCmcl6PBLXLS4ko5rgYBE9uMgSHdGb+FYG8xX7zuFJ6FA==}
+
   abort-controller@3.0.0:
     resolution: {integrity: sha512-h8lQ8tacZYnR3vNQTgibj+tODHI5/+l06Au2Pcriv/Gmet0eaj4TwWH41sO9wnHDiQsEj19q0drzdWdeAHtweg==}
     engines: {node: '>=6.5'}
@@ -6607,6 +6616,12 @@ packages:
         optional: true
       yaml:
         optional: true
+
+  vscode-oniguruma@2.0.1:
+    resolution: {integrity: sha512-poJU8iHIWnC3vgphJnrLZyI3YdqRlR27xzqDmpPXYzA93R4Gk8z7T6oqDzDoHjoikA2aS82crdXFkjELCdJsjQ==}
+
+  vscode-textmate@9.4.1:
+    resolution: {integrity: sha512-E783VjU3LhOf9CPCZno+lL/zLtLJzFCBaCXobHiOW1Z6PdWeW0RQy3StXtuEUWyklSbXj2e623EOe7utDmQGOg==}
 
   web-namespaces@2.0.1:
     resolution: {integrity: sha512-bKr1DkiNa2krS7qxNtdrtHAmzuYGFQLiQ13TsorsdT6ULTkPLKuu5+GsFpDlg6JFjUTwX2DyhMPG2be8uPrqsQ==}
@@ -10581,6 +10596,13 @@ snapshots:
       '@rolldown/pluginutils': 1.1.2
       vite: 8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
 
+  '@wooorm/starry-night@3.12.0':
+    dependencies:
+      '@types/hast': 3.0.5
+      import-meta-resolve: 4.2.0
+      vscode-oniguruma: 2.0.1
+      vscode-textmate: 9.4.1
+
   abort-controller@3.0.0:
     dependencies:
       event-target-shim: 5.0.1
@@ -13727,6 +13749,10 @@ snapshots:
       jiti: 2.7.0
       napi-windows-process-start-time: 0.1.0
       yaml: 2.9.1
+
+  vscode-oniguruma@2.0.1: {}
+
+  vscode-textmate@9.4.1: {}
 
   web-namespaces@2.0.1: {}
 

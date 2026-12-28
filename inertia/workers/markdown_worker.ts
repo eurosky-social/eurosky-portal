@@ -1,9 +1,9 @@
 /// <reference lib="webworker" />
 import { sanitize } from 'hast-util-sanitize'
 import { truncate } from 'hast-util-truncate'
-import type { Nodes } from 'hast'
 import { fromMarkdown } from 'mdast-util-from-markdown'
 import { toHast } from 'mdast-util-to-hast'
+import type { WorkerResponse } from '~/utils/worker_task'
 
 // Maximum size of *input* document; protects against people posting dangerous
 // payloads.
@@ -14,17 +14,6 @@ const maxVisualSize = 4096
 export interface WorkerRequest {
   value: string
 }
-
-interface WorkerResponseError {
-  type: 'error'
-}
-
-interface WorkerResponseSuccess {
-  tree: Nodes
-  type: 'success'
-}
-
-export type WorkerResponse = WorkerResponseSuccess | WorkerResponseError
 
 self.onmessage = onmessage
 
@@ -48,5 +37,5 @@ function onmessage(event: MessageEvent<WorkerRequest>): undefined {
     response = { type: 'error' }
   }
 
-  self.postMessage(response)
+  event.ports[0]?.postMessage(response)
 }

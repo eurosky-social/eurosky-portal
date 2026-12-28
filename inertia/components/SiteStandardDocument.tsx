@@ -13,6 +13,7 @@ import { useT } from '~/lib/i18n'
 import { LocalDate } from '~/lib/local-date'
 import { parseDate } from '~/utils/date'
 import { formatList } from '~/utils/list'
+import { useHighlight } from '~/utils/use_highlight'
 import * as components from './RichTextComponents'
 
 interface Properties {
@@ -38,7 +39,7 @@ interface Properties {
  */
 export function SiteStandardDocument({ activity, site }: Properties): ReactNode {
   const { locale, t, tPlain } = useT()
-  const structuredContent = activity.content
+  const structuredContent = useHighlight(activity.content)
   const byline: Array<ReactNode> = []
 
   if (activity.contributors && activity.contributors.length > 0) {
