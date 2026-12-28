@@ -137,6 +137,7 @@
           "description": "Debug information for internal development"
         },
         "avatar": { "type": "string", "format": "uri" },
+        "banner": { "type": "string", "format": "uri" },
         "handle": { "type": "string", "format": "handle" },
         "labels": {
           "type": "array",
@@ -434,6 +435,7 @@
           "description": "Debug information for internal development"
         },
         "avatar": { "type": "string", "format": "uri" },
+        "banner": { "type": "string", "format": "uri" },
         "handle": { "type": "string", "format": "handle" },
         "labels": {
           "type": "array",

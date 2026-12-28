@@ -34,7 +34,7 @@ export type $OutputBody<B = l.BinaryData> = l.InferPayloadBody<
   B
 >
 
-/** Fetch one public verified listing. Provide exactly one of `uri` (fyi.atstore.listing.detail AT URI) or `externalUrl` (unique storefront URL); `externalUrl` uses the same matching rules as the former resolve endpoint. */
+/** Fetch one public verified listing. Provide exactly one of `uri` (the listing record's AT URI) or `externalUrl` (unique storefront URL); `externalUrl` uses the same matching rules as the former resolve endpoint. */
 const main = /*#__PURE__*/ l.query($nsid, $params, $output, [
   'ListingNotFound',
   'InvalidParams',
@@ -53,7 +53,7 @@ type ListingCardGet = {
   $type?: 'fyi.atstore.directory.getListing#listingCardGet'
 
   /**
-   * AT URI of the listing record: fyi.atstore.listing.detail for apps, games.atmosphere.define for games. Use as the subject of fyi.atstore.listing.review.
+   * AT URI of the listing record: fyi.atstore.listing.detail for apps, games.atmosphere.define for games, or the app's community.lexicon.app.entry / community.lexicon.app.profile for apps listed from those. Use as the subject of fyi.atstore.listing.review. Lookups also accept a converted listing's community.lexicon.app record.
    */
   uri: l.AtUriString
   name: string

@@ -7,6 +7,7 @@ import * as ThemePage from '../theme/page.defs.ts'
 import * as BlocksIframe from '../blocks/iframe.defs.ts'
 import * as BlocksHtml from '../blocks/html.defs.ts'
 import * as BlocksText from '../blocks/text.defs.ts'
+import * as BlocksTable from '../blocks/table.defs.ts'
 import * as BlocksBlockquote from '../blocks/blockquote.defs.ts'
 import * as BlocksHeader from '../blocks/header.defs.ts'
 import * as BlocksImage from '../blocks/image.defs.ts'
@@ -135,6 +136,7 @@ type Block = {
     | l.$Typed<BlocksIframe.Main>
     | l.$Typed<BlocksHtml.Main>
     | l.$Typed<BlocksText.Main>
+    | l.$Typed<BlocksTable.Main>
     | l.$Typed<BlocksBlockquote.Main>
     | l.$Typed<BlocksHeader.Main>
     | l.$Typed<BlocksImage.Main>
@@ -204,6 +206,9 @@ const block = /*#__PURE__*/ l.typedObject<Block>(
         ),
         /*#__PURE__*/ l.typedRef<BlocksText.Main>(
           (() => BlocksText.main) as any,
+        ),
+        /*#__PURE__*/ l.typedRef<BlocksTable.Main>(
+          (() => BlocksTable.main) as any,
         ),
         /*#__PURE__*/ l.typedRef<BlocksBlockquote.Main>(
           (() => BlocksBlockquote.main) as any,
