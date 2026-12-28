@@ -102,6 +102,7 @@
     "better-sqlite3": "^13.2.0",
     "clsx": "^2.1.1",
     "edge.js": "^6.5.3",
+    "hast-util-find-and-replace": "^5.0.4",
     "hast-util-from-html": "^2.1.0",
     "hast-util-sanitize": "^5.0.2",
     "hast-util-to-jsx-runtime": "^2.3.7",
