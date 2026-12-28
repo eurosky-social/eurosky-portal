@@ -1,10 +1,10 @@
-import type { DidString } from '@atproto/lex'
+import type { BlobRef, DidString } from '@atproto/lex'
 import type { ElementContent, Element, Properties, Root } from 'hast'
 import { h } from 'hastscript'
 import { sanitizeUri } from 'micromark-util-sanitize-uri'
 import * as lexicon from '#lexicons/index'
 import { type Context, toBlobLocator } from '#utils/blob'
-import { toHast as richtext } from '#utils/leaflet_richtext'
+import { toHast as richtext } from '#utils/richtext'
 
 // Register extra fields we pass through to render blobs.
 // These are added on `<img>`s.
@@ -14,6 +14,12 @@ declare module 'hast' {
     blobDid?: DidString
     blobPds?: string
   }
+}
+
+interface Image {
+  alt?: string | undefined
+  aspectRatio?: { height: number; width: number } | undefined
+  image?: BlobRef | undefined
 }
 
 const allowedProtocols = /^https?$/i
@@ -139,12 +145,7 @@ function heading(value: lexicon.pub.leaflet.blocks.header.Main): Element {
   return h(`h${rank}`, richtext(value.plaintext, value.facets))
 }
 
-function image(
-  value: Partial<
-    lexicon.pub.leaflet.blocks.image.Main | lexicon.pub.leaflet.blocks.imageGallery.Image
-  >,
-  context: Context
-): Element | undefined {
+export function image(value: Image, context: Context): Element | undefined {
   if (!value.image) return
 
   const locator = toBlobLocator(value.image, context)

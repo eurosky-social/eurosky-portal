@@ -2,7 +2,7 @@ import type { ElementContent, Element, Properties, Root } from 'hast'
 import { h } from 'hastscript'
 import * as lexicon from '#lexicons/index'
 import { type Context, toBlobLocator } from '#utils/blob'
-import { toHast as richtext } from '#utils/pckt_richtext'
+import { toHast as richtext } from '#utils/richtext'
 
 // Note: pckt writes some fields in `attrs`
 // (`start` of ordered lists, `language` of code, `colspan` of cells,

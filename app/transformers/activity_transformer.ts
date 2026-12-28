@@ -15,6 +15,7 @@ import { htmlToHast } from '#utils/html'
 import { toWarning } from '#utils/label'
 import { toHast as bskyRichtextToHast } from '#utils/bsky_richtext'
 import { toHast as leafletToHast } from '#utils/leaflet'
+import { toHast as offprintToHast } from '#utils/offprint'
 import { toHast as pcktToHast } from '#utils/pckt'
 
 export type ActivityDetail = ReturnType<ActivityTransformer['toObject']>
@@ -255,10 +256,12 @@ class SiteStandardDocument extends BaseTransformer<lexicon.site.standard.documen
 
   toObject() {
     const { content: rawContent } = this.resource
-    // Leaflet and pckt supported for now; others use `textContent`.
+    // Leaflet, Offprint, and pckt supported for now; others use `textContent`.
     let content: Jsonify<Root> | undefined
     if (rawContent && lexicon.pub.leaflet.content.main.isTypeOf(rawContent)) {
       content = leafletToHast(rawContent, this.#context)
+    } else if (rawContent && lexicon.app.offprint.content.main.isTypeOf(rawContent)) {
+      content = offprintToHast(rawContent, this.#context)
     } else {
       const pckt = lexicon.blog.pckt.content.$ifMatches(rawContent)
       if (pckt) content = pcktToHast(pckt, this.#context)

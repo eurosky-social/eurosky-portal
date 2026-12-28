@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { h } from 'hastscript'
-import { toHast } from '#utils/leaflet_richtext'
+import { toHast } from '#utils/richtext'
 
 const index = { byteEnd: 1, byteStart: 0 }
 
