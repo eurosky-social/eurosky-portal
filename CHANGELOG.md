@@ -1,5 +1,51 @@
 # eurosky-portal
 
+## 1.9.3
+
+### Patch Changes
+
+- [#388](https://github.com/eurosky-social/eurosky-portal/pull/388) [`3c36e18`](https://github.com/eurosky-social/eurosky-portal/commit/3c36e1877760599401d3c49b3ac48c2d0bee57e5) Thanks [@cauenapier](https://github.com/cauenapier)! - Add Tablecrew to the app directory with the Made in Europe badge.
+
+- [#394](https://github.com/eurosky-social/eurosky-portal/pull/394) [`4942763`](https://github.com/eurosky-social/eurosky-portal/commit/4942763ecd427ece27f1ffa49a2f37e60a10addb) Thanks [@wooorm](https://github.com/wooorm)! - Add syntax highlighting
+
+- [#373](https://github.com/eurosky-social/eurosky-portal/pull/373) [`5daf293`](https://github.com/eurosky-social/eurosky-portal/commit/5daf293d32ed0e1cb4960230b4f0c4caffe1456e) Thanks [@wooorm](https://github.com/wooorm)! - Add Tangled follows, repos, stars
+
+- [#387](https://github.com/eurosky-social/eurosky-portal/pull/387) [`5f6edea`](https://github.com/eurosky-social/eurosky-portal/commit/5f6edeaee276fc565b2867878fbbff17e353739f) Thanks [@wooorm](https://github.com/wooorm)! - Fix to check some handles faster, but don’t record it
+
+- [#372](https://github.com/eurosky-social/eurosky-portal/pull/372) [`e8a0013`](https://github.com/eurosky-social/eurosky-portal/commit/e8a0013132fb808ca0115eb992722a0254395b96) Thanks [@wooorm](https://github.com/wooorm)! - Remove verbose beta messaging
+
+- [#381](https://github.com/eurosky-social/eurosky-portal/pull/381) [`4e2ded7`](https://github.com/eurosky-social/eurosky-portal/commit/4e2ded7666bd63fa4cd1ea0ddf2afcd2dafe4e4c) Thanks [@wooorm](https://github.com/wooorm)! - Use better resolving of PDSs, fix missing quotes
+
+- [#376](https://github.com/eurosky-social/eurosky-portal/pull/376) [`24a1c55`](https://github.com/eurosky-social/eurosky-portal/commit/24a1c55c4c91f7bcfa786172dbeb238a3db98291) Thanks [@wooorm](https://github.com/wooorm)! - Add better 404, 500 pages
+
+- [#368](https://github.com/eurosky-social/eurosky-portal/pull/368) [`ddd87c9`](https://github.com/eurosky-social/eurosky-portal/commit/ddd87c90f6e3e01f794ba4ab7582a4d814ecf479) Thanks [@wooorm](https://github.com/wooorm)! - Remove some noise
+
+- [#374](https://github.com/eurosky-social/eurosky-portal/pull/374) [`299c15b`](https://github.com/eurosky-social/eurosky-portal/commit/299c15ba6b65760e4939a9e5a317cee1dd5aeff9) Thanks [@wooorm](https://github.com/wooorm)! - Add pckt, link articles to their publication
+
+- [#377](https://github.com/eurosky-social/eurosky-portal/pull/377) [`6623e1c`](https://github.com/eurosky-social/eurosky-portal/commit/6623e1c3a44deb6f08c90c08ddabaed442fc0ae7) Thanks [@wooorm](https://github.com/wooorm)! - Add full posts to likes, quotes, replies, reposts
+
+- [#398](https://github.com/eurosky-social/eurosky-portal/pull/398) [`02526de`](https://github.com/eurosky-social/eurosky-portal/commit/02526de6715be5fe3fe31d39da5ce0d240947964) Thanks [@wooorm](https://github.com/wooorm)! - Add Offprint articles
+
+- [#379](https://github.com/eurosky-social/eurosky-portal/pull/379) [`be3d510`](https://github.com/eurosky-social/eurosky-portal/commit/be3d510f314e817ccced25a00f51a01a64e24606) Thanks [@wooorm](https://github.com/wooorm)! - Fix 404 on activities, apps
+
+- [#395](https://github.com/eurosky-social/eurosky-portal/pull/395) [`e5704ad`](https://github.com/eurosky-social/eurosky-portal/commit/e5704ad81be736d6f88c37c8c91a551e6c6b831c) Thanks [@wooorm](https://github.com/wooorm)! - Add compression to caddy
+
+- [#390](https://github.com/eurosky-social/eurosky-portal/pull/390) [`b8eee9c`](https://github.com/eurosky-social/eurosky-portal/commit/b8eee9cc4a1562f3188845ee5b7ab69d95bcf9c1) Thanks [@wooorm](https://github.com/wooorm)! - Add `silly.best`
+
+- [#392](https://github.com/eurosky-social/eurosky-portal/pull/392) [`abb80ca`](https://github.com/eurosky-social/eurosky-portal/commit/abb80ca2d07bbd6802165653a4181b60240996f8) Thanks [@wooorm](https://github.com/wooorm)! - Add leaflet code, galeries, math, quote, tables
+
+- [#378](https://github.com/eurosky-social/eurosky-portal/pull/378) [`bd1e136`](https://github.com/eurosky-social/eurosky-portal/commit/bd1e1365f81c917751664de564eb940820ce8bc5) Thanks [@wooorm](https://github.com/wooorm)! - Add videos, image aspect ratios, linked link cards
+
+- [#397](https://github.com/eurosky-social/eurosky-portal/pull/397) [`84770cf`](https://github.com/eurosky-social/eurosky-portal/commit/84770cfb86e9b4ae100868508349482e9d559310) Thanks [@wooorm](https://github.com/wooorm)! - Add place names, fix invalid locations, for events
+
+- [#396](https://github.com/eurosky-social/eurosky-portal/pull/396) [`e3de04c`](https://github.com/eurosky-social/eurosky-portal/commit/e3de04c5a874a27e1ed01d3ff4c8743d84995969) Thanks [@wooorm](https://github.com/wooorm)! - Add caching for assets
+
+- [#380](https://github.com/eurosky-social/eurosky-portal/pull/380) [`9340ae5`](https://github.com/eurosky-social/eurosky-portal/commit/9340ae550be97c923275036ab39ffb62d5310af6) Thanks [@wooorm](https://github.com/wooorm)! - Use the Eurosky AppView
+
+- [#386](https://github.com/eurosky-social/eurosky-portal/pull/386) [`1cfc153`](https://github.com/eurosky-social/eurosky-portal/commit/1cfc153aa9f6e8e6d1d63e21dc02e838eabe73cd) Thanks [@wooorm](https://github.com/wooorm)! - Add auto mode to theme switch
+
+- [#375](https://github.com/eurosky-social/eurosky-portal/pull/375) [`75c2113`](https://github.com/eurosky-social/eurosky-portal/commit/75c21131547484f26601372566c75b83ee1f91c4) Thanks [@wooorm](https://github.com/wooorm)! - Fix display of rewritten urls
+
 ## 1.9.2
 
 ### Patch Changes
