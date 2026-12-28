@@ -217,7 +217,7 @@ const fr = {
   'home.subheading': 'De nouvelles applications sont créées en permanence !',
   'legal.loadError':
     'Impossible de charger la politique de confidentialité ou les conditions d’utilisation',
-  'login.continue': 'Continuer →',
+  'login.continue': 'Continuer',
   'login.forgetAccount': 'Retirer {handle} de cette liste',
   'login.forgotPassword': 'Mot de passe oublié? <link>Réinitialisez-le</link>',
   'login.handleLabel': 'Votre identifiant Atmosphere',

@@ -206,7 +206,7 @@ const en = {
   'home.heading': 'An app for everything',
   'home.subheading': 'There’s always new apps being created!',
   'legal.loadError': 'Cannot load privacy policy or terms of service',
-  'login.continue': 'Continue →',
+  'login.continue': 'Continue',
   'login.forgetAccount': 'Remove {handle} from this list',
   'login.forgotPassword': 'Forgot your password? <link>Reset it</link>',
   'login.handleLabel': 'Your Atmosphere handle',

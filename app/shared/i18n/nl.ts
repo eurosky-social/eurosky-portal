@@ -208,7 +208,7 @@ const nl = {
   'home.heading': 'Een app voor alles',
   'home.subheading': 'Er worden steeds nieuwe apps gemaakt!',
   'legal.loadError': 'Kan de privacyverklaring of gebruiksvoorwaarden niet laden',
-  'login.continue': 'Doorgaan →',
+  'login.continue': 'Doorgaan',
   'login.forgetAccount': '{handle} uit deze lijst verwijderen',
   'login.forgotPassword': 'Wachtwoord vergeten? <link>Stel opnieuw in</link>',
   'login.handleLabel': 'Je Atmosphere handle',
