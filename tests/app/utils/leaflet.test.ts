@@ -463,13 +463,492 @@ test('toHast', function () {
     })
   })
 
+  test('should support blockquotes', function () {
+    const content = lexicon.pub.leaflet.content.$parse(
+      jsonToLex({
+        pages: [
+          {
+            $type: 'pub.leaflet.pages.linearDocument',
+            blocks: [{ block: { $type: 'pub.leaflet.blocks.blockquote', plaintext: 'a' } }],
+          },
+        ],
+      })
+    )
+    const result = toHast(content, context)
+
+    assert.deepEqual(result, {
+      children: [{ children: [paragraph], properties: {}, tagName: 'blockquote', type: 'element' }],
+      type: 'root',
+    })
+  })
+
+  test('should support code', function () {
+    const content = lexicon.pub.leaflet.content.$parse(
+      jsonToLex({
+        pages: [
+          {
+            $type: 'pub.leaflet.pages.linearDocument',
+            blocks: [{ block: { $type: 'pub.leaflet.blocks.code', plaintext: 'a' } }],
+          },
+        ],
+      })
+    )
+    const result = toHast(content, context)
+
+    assert.deepEqual(result, {
+      children: [
+        {
+          children: [
+            {
+              children: [{ type: 'text', value: 'a' }],
+              properties: { className: undefined },
+              tagName: 'code',
+              type: 'element',
+            },
+          ],
+          properties: {},
+          tagName: 'pre',
+          type: 'element',
+        },
+      ],
+      type: 'root',
+    })
+  })
+
+  test('should support code w/ `language`', function () {
+    const content = lexicon.pub.leaflet.content.$parse(
+      jsonToLex({
+        pages: [
+          {
+            $type: 'pub.leaflet.pages.linearDocument',
+            blocks: [
+              { block: { $type: 'pub.leaflet.blocks.code', language: 'js', plaintext: 'a' } },
+            ],
+          },
+        ],
+      })
+    )
+    const result = toHast(content, context)
+
+    assert.deepEqual(result, {
+      children: [
+        {
+          children: [
+            {
+              children: [{ type: 'text', value: 'a' }],
+              properties: { className: ['language-js'] },
+              tagName: 'code',
+              type: 'element',
+            },
+          ],
+          properties: {},
+          tagName: 'pre',
+          type: 'element',
+        },
+      ],
+      type: 'root',
+    })
+  })
+
+  test('should map language names of Shiki', function () {
+    const content = lexicon.pub.leaflet.content.$parse(
+      jsonToLex({
+        pages: [
+          {
+            $type: 'pub.leaflet.pages.linearDocument',
+            blocks: [
+              {
+                block: {
+                  $type: 'pub.leaflet.blocks.code',
+                  language: 'shellscript',
+                  plaintext: 'a',
+                },
+              },
+            ],
+          },
+        ],
+      })
+    )
+    const result = toHast(content, context)
+
+    assert.deepEqual(result, {
+      children: [
+        {
+          children: [
+            {
+              children: [{ type: 'text', value: 'a' }],
+              properties: { className: ['language-shell'] },
+              tagName: 'code',
+              type: 'element',
+            },
+          ],
+          properties: {},
+          tagName: 'pre',
+          type: 'element',
+        },
+      ],
+      type: 'root',
+    })
+  })
+
+  test('should drop `plaintext` as a language', function () {
+    const content = lexicon.pub.leaflet.content.$parse(
+      jsonToLex({
+        pages: [
+          {
+            $type: 'pub.leaflet.pages.linearDocument',
+            blocks: [
+              {
+                block: { $type: 'pub.leaflet.blocks.code', language: 'plaintext', plaintext: 'a' },
+              },
+            ],
+          },
+        ],
+      })
+    )
+    const result = toHast(content, context)
+
+    assert.deepEqual(result, {
+      children: [
+        {
+          children: [
+            {
+              children: [{ type: 'text', value: 'a' }],
+              properties: { className: undefined },
+              tagName: 'code',
+              type: 'element',
+            },
+          ],
+          properties: {},
+          tagName: 'pre',
+          type: 'element',
+        },
+      ],
+      type: 'root',
+    })
+  })
+
+  test('should support math, as code', function () {
+    const content = lexicon.pub.leaflet.content.$parse(
+      jsonToLex({
+        pages: [
+          {
+            $type: 'pub.leaflet.pages.linearDocument',
+            blocks: [{ block: { $type: 'pub.leaflet.blocks.math', tex: 'a' } }],
+          },
+        ],
+      })
+    )
+    const result = toHast(content, context)
+
+    assert.deepEqual(result, {
+      children: [
+        {
+          children: [
+            {
+              children: [{ type: 'text', value: 'a' }],
+              properties: { className: ['language-tex'] },
+              tagName: 'code',
+              type: 'element',
+            },
+          ],
+          properties: {},
+          tagName: 'pre',
+          type: 'element',
+        },
+      ],
+      type: 'root',
+    })
+  })
+
+  test('should support horizontal rules', function () {
+    const content = lexicon.pub.leaflet.content.$parse(
+      jsonToLex({
+        pages: [
+          {
+            $type: 'pub.leaflet.pages.linearDocument',
+            blocks: [{ block: { $type: 'pub.leaflet.blocks.horizontalRule' } }],
+          },
+        ],
+      })
+    )
+    const result = toHast(content, context)
+
+    assert.deepEqual(result, {
+      children: [{ children: [], properties: {}, tagName: 'hr', type: 'element' }],
+      type: 'root',
+    })
+  })
+
+  test('should support image galleries', function () {
+    const content = lexicon.pub.leaflet.content.$parse(
+      jsonToLex({
+        pages: [
+          {
+            $type: 'pub.leaflet.pages.linearDocument',
+            blocks: [
+              {
+                block: {
+                  $type: 'pub.leaflet.blocks.imageGallery',
+                  images: [{ alt: 'a', aspectRatio: { height: 60, width: 90 }, image }],
+                },
+              },
+            ],
+          },
+        ],
+      })
+    )
+    const result = toHast(content, context)
+
+    assert.deepEqual(result, {
+      children: [
+        {
+          children: [
+            {
+              children: [],
+              data: { blobCid: cid, blobDid: context.did, blobPds: context.pds, position: {} },
+              properties: { alt: 'a', height: 30, width: 45 },
+              tagName: 'img',
+              type: 'element',
+            },
+          ],
+          properties: {},
+          tagName: 'div',
+          type: 'element',
+        },
+      ],
+      type: 'root',
+    })
+  })
+
+  test('should support tables', function () {
+    const content = lexicon.pub.leaflet.content.$parse(
+      jsonToLex({
+        pages: [
+          {
+            $type: 'pub.leaflet.pages.linearDocument',
+            blocks: [
+              {
+                block: {
+                  $type: 'pub.leaflet.blocks.table',
+                  rows: [{ cells: [{ plaintext: 'a' }] }, { cells: [{ plaintext: 'b' }] }],
+                },
+              },
+            ],
+          },
+        ],
+      })
+    )
+    const result = toHast(content, context)
+
+    assert.deepEqual(result, {
+      children: [
+        {
+          children: [
+            {
+              children: [
+                {
+                  children: [
+                    {
+                      children: [{ type: 'text', value: 'a' }],
+                      properties: {},
+                      tagName: 'td',
+                      type: 'element',
+                    },
+                  ],
+                  properties: {},
+                  tagName: 'tr',
+                  type: 'element',
+                },
+                {
+                  children: [
+                    {
+                      children: [{ type: 'text', value: 'b' }],
+                      properties: {},
+                      tagName: 'td',
+                      type: 'element',
+                    },
+                  ],
+                  properties: {},
+                  tagName: 'tr',
+                  type: 'element',
+                },
+              ],
+              properties: {},
+              tagName: 'tbody',
+              type: 'element',
+            },
+          ],
+          properties: {},
+          tagName: 'table',
+          type: 'element',
+        },
+      ],
+      type: 'root',
+    })
+  })
+
+  test('should support tables w/ `headerRow`', function () {
+    const content = lexicon.pub.leaflet.content.$parse(
+      jsonToLex({
+        pages: [
+          {
+            $type: 'pub.leaflet.pages.linearDocument',
+            blocks: [
+              {
+                block: {
+                  $type: 'pub.leaflet.blocks.table',
+                  headerRow: true,
+                  rows: [{ cells: [{ plaintext: 'a' }] }, { cells: [{ plaintext: 'b' }] }],
+                },
+              },
+            ],
+          },
+        ],
+      })
+    )
+    const result = toHast(content, context)
+
+    assert.deepEqual(result, {
+      children: [
+        {
+          children: [
+            {
+              children: [
+                {
+                  children: [
+                    {
+                      children: [{ type: 'text', value: 'a' }],
+                      properties: {},
+                      tagName: 'th',
+                      type: 'element',
+                    },
+                  ],
+                  properties: {},
+                  tagName: 'tr',
+                  type: 'element',
+                },
+                {
+                  children: [
+                    {
+                      children: [{ type: 'text', value: 'b' }],
+                      properties: {},
+                      tagName: 'td',
+                      type: 'element',
+                    },
+                  ],
+                  properties: {},
+                  tagName: 'tr',
+                  type: 'element',
+                },
+              ],
+              properties: {},
+              tagName: 'tbody',
+              type: 'element',
+            },
+          ],
+          properties: {},
+          tagName: 'table',
+          type: 'element',
+        },
+      ],
+      type: 'root',
+    })
+  })
+
+  test('should support websites, as links', function () {
+    const content = lexicon.pub.leaflet.content.$parse(
+      jsonToLex({
+        pages: [
+          {
+            $type: 'pub.leaflet.pages.linearDocument',
+            blocks: [
+              { block: { $type: 'pub.leaflet.blocks.website', src: 'https://a.com/', title: 'b' } },
+            ],
+          },
+        ],
+      })
+    )
+    const result = toHast(content, context)
+
+    assert.deepEqual(result, {
+      children: [
+        {
+          children: [
+            {
+              children: [{ type: 'text', value: 'b' }],
+              properties: { href: 'https://a.com/' },
+              tagName: 'a',
+              type: 'element',
+            },
+          ],
+          properties: {},
+          tagName: 'p',
+          type: 'element',
+        },
+      ],
+      type: 'root',
+    })
+  })
+
+  test('should use the URL for websites w/o `title`', function () {
+    const content = lexicon.pub.leaflet.content.$parse(
+      jsonToLex({
+        pages: [
+          {
+            $type: 'pub.leaflet.pages.linearDocument',
+            blocks: [{ block: { $type: 'pub.leaflet.blocks.website', src: 'https://a.com/' } }],
+          },
+        ],
+      })
+    )
+    const result = toHast(content, context)
+
+    assert.deepEqual(result, {
+      children: [
+        {
+          children: [
+            {
+              children: [{ type: 'text', value: 'https://a.com/' }],
+              properties: { href: 'https://a.com/' },
+              tagName: 'a',
+              type: 'element',
+            },
+          ],
+          properties: {},
+          tagName: 'p',
+          type: 'element',
+        },
+      ],
+      type: 'root',
+    })
+  })
+
+  test('should drop websites w/ dangerous protocols', function () {
+    const content = lexicon.pub.leaflet.content.$parse(
+      jsonToLex({
+        pages: [
+          {
+            $type: 'pub.leaflet.pages.linearDocument',
+            blocks: [
+              { block: { $type: 'pub.leaflet.blocks.website', src: 'javascript:alert(1)' } },
+            ],
+          },
+        ],
+      })
+    )
+    const result = toHast(content, context)
+
+    assert.deepEqual(result, { children: [], type: 'root' })
+  })
+
   test('should drop unknown blocks', function () {
     const content = lexicon.pub.leaflet.content.$parse(
       jsonToLex({
         pages: [
           {
             $type: 'pub.leaflet.pages.linearDocument',
-            blocks: [{ block: { $type: 'pub.leaflet.blocks.horizontalRule' } }, { block: text }],
+            blocks: [{ block: { $type: 'pub.leaflet.blocks.signup' } }, { block: text }],
           },
         ],
       })
@@ -484,6 +963,68 @@ test('toHast', function () {
       jsonToLex({ pages: [{ $type: 'pub.leaflet.pages.canvas', blocks: [] }] })
     )
     const result = toHast(content, context)
+
+    assert.deepEqual(result, { children: [], type: 'root' })
+  })
+
+  test('should support images w/o `aspectRatio`', function () {
+    const content = jsonToLex({
+      $type: 'pub.leaflet.content',
+      pages: [
+        {
+          $type: 'pub.leaflet.pages.linearDocument',
+          blocks: [{ block: { $type: 'pub.leaflet.blocks.image', alt: 'a', image } }],
+        },
+      ],
+    }) as lexicon.pub.leaflet.content.Main
+    const result = toHast(content, context)
+
+    assert.deepEqual(result, {
+      children: [
+        {
+          children: [],
+          data: { blobCid: cid, blobDid: context.did, blobPds: context.pds, position: {} },
+          properties: { alt: 'a' },
+          tagName: 'img',
+          type: 'element',
+        },
+      ],
+      type: 'root',
+    })
+  })
+
+  test('should drop images w/o `image`', function () {
+    const content = jsonToLex({
+      $type: 'pub.leaflet.content',
+      pages: [
+        {
+          $type: 'pub.leaflet.pages.linearDocument',
+          blocks: [{ block: { $type: 'pub.leaflet.blocks.image' } }, { block: text }],
+        },
+      ],
+    }) as lexicon.pub.leaflet.content.Main
+    const result = toHast(content, context)
+
+    assert.deepEqual(result, { children: [paragraph], type: 'root' })
+  })
+
+  test('should drop blocks w/o `block`', function () {
+    const content = jsonToLex({
+      $type: 'pub.leaflet.content',
+      pages: [
+        {
+          $type: 'pub.leaflet.pages.linearDocument',
+          blocks: [{ $type: 'pub.leaflet.blocks.text', text: 'a' }, { block: text }],
+        },
+      ],
+    }) as lexicon.pub.leaflet.content.Main
+    const result = toHast(content, context)
+
+    assert.deepEqual(result, { children: [paragraph], type: 'root' })
+  })
+
+  test('should support content w/o `pages`', function () {
+    const result = toHast({ $type: 'pub.leaflet.content' }, context)
 
     assert.deepEqual(result, { children: [], type: 'root' })
   })

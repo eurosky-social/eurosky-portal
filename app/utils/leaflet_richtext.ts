@@ -1,4 +1,5 @@
-import type { ElementContent } from 'hast'
+import type { Element, ElementContent } from 'hast'
+import { findAndReplace } from 'hast-util-find-and-replace'
 import { sanitizeUri } from 'micromark-util-sanitize-uri'
 import * as lexicon from '#lexicons/index'
 import { segment } from '#utils/facets'
@@ -72,5 +73,11 @@ export function toHast(
   facets: ReadonlyArray<lexicon.pub.leaflet.richtext.facet.Main> | undefined
 ): Array<ElementContent> {
   const relevant = (facets ?? []).filter((facet) => facet.features.some(predicate))
-  return segment(text, relevant).map((d) => segmentToHast(d.text, d.facets))
+  const children = segment(text, relevant).map((d) => segmentToHast(d.text, d.facets))
+  const root: Element = { type: 'element', tagName: 'div', properties: {}, children }
+  findAndReplace(root, [
+    /\r?\n|\r/g,
+    () => ({ type: 'element', tagName: 'br', properties: {}, children: [] }),
+  ])
+  return root.children
 }

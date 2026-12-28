@@ -305,6 +305,9 @@ importers:
       edge.js:
         specifier: ^6.5.3
         version: 6.5.3
+      hast-util-find-and-replace:
+        specifier: ^5.0.4
+        version: 5.0.4
       hast-util-from-html:
         specifier: ^2.1.0
         version: 2.1.0
@@ -4687,11 +4690,17 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
+  hast-util-find-and-replace@5.0.4:
+    resolution: {integrity: sha512-cbJujkfd9O4o1prEd+ZeLLtt/WA4t/b3tvSN0aYQ79uh8Qu8Tp363CU7e8eq6FmwnNEpt28qxN8NwxRD4oq5zA==}
+
   hast-util-from-html@2.1.0:
     resolution: {integrity: sha512-873p9AuH93gBnATbH8rU3YvjTKxyrIeWd/M9tiLMzn3G82Os0xhQurctfnbYUSrDXoyjbJGpJ2qmTpefMw7ZaQ==}
 
   hast-util-from-parse5@8.0.4:
     resolution: {integrity: sha512-Yq7XlXor0Cpb71sI2E0zpv8QxQ5a6rfhDEETk4bcgrFX2SvJAY2PHocWwFtL6U9qyfiyByW3wZ6sZEfP2kW81g==}
+
+  hast-util-is-element@3.0.0:
+    resolution: {integrity: sha512-Val9mnv2IWpLbNPqc/pUem+a7Ipj2aHacCwgNfTiK0vJKl0LF+4Ba4+v1oPHFpf3bLYmreq0/l3Gud9S5OH42g==}
 
   hast-util-parse-selector@4.0.0:
     resolution: {integrity: sha512-wkQCkSYoOGCRKERFWcxMVMOcYE2K1AaNLU8DXS9arxnLOUEWbOXKXiJUNzEpqZ3JOKpnha3jkFrumEjVliDe7A==}
@@ -11656,6 +11665,13 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
+  hast-util-find-and-replace@5.0.4:
+    dependencies:
+      '@types/hast': 3.0.5
+      escape-string-regexp: 5.0.0
+      hast-util-is-element: 3.0.0
+      unist-util-visit-parents: 6.1.0
+
   hast-util-from-html@2.1.0:
     dependencies:
       '@types/hast': 3.0.5
@@ -11675,6 +11691,10 @@ snapshots:
       vfile: 6.0.3
       vfile-location: 5.0.4
       web-namespaces: 2.0.1
+
+  hast-util-is-element@3.0.0:
+    dependencies:
+      '@types/hast': 3.0.5
 
   hast-util-parse-selector@4.0.0:
     dependencies:
