@@ -314,6 +314,20 @@ test('ActivityTransformer', function () {
     assert.deepEqual(content, h(undefined, [h('p', 'a'.repeat(4066) + '…')]))
   })
 
+  test('should support Offprint content', function () {
+    const value = lexicon.site.standard.document.$parse({
+      ...document,
+      content: {
+        $type: 'app.offprint.content',
+        items: [{ $type: 'app.offprint.block.text', plaintext: 'a' }],
+      },
+    })
+    const result = new ActivityTransformer(value, context).toObject()
+    const content = 'content' in result ? result.content : undefined
+
+    assert.deepEqual(content, h(undefined, [h('p', 'a')]))
+  })
+
   test('should support pckt content', function () {
     const value = lexicon.site.standard.document.$parse({
       ...document,
