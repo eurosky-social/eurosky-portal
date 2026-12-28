@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { type JsonValue, jsonToLex } from '@atproto/lex'
 import type { ElementContent } from 'hast'
+import { h } from 'hastscript'
 import * as lexicon from '#lexicons/index'
 import { toHast } from '#utils/pckt'
 
@@ -9,12 +10,7 @@ import { toHast } from '#utils/pckt'
 const cid = `bafkrei${'a'.repeat(52)}`
 const context = { did: 'did:web:a.com', pds: 'https://b.com' } as const
 const text = { $type: 'blog.pckt.block.text', plaintext: 'a' } as const
-const paragraph = {
-  children: [{ type: 'text', value: 'a' }],
-  properties: {},
-  tagName: 'p',
-  type: 'element',
-} as const
+const paragraph = h('p', 'a')
 
 /**
  * @param items
@@ -48,22 +44,7 @@ test('toHast', function () {
       },
     ])
 
-    assert.deepEqual(result, [
-      {
-        children: [
-          {
-            children: [{ type: 'text', value: 'a' }],
-            properties: {},
-            tagName: 'strong',
-            type: 'element',
-          },
-          { type: 'text', value: 'b' },
-        ],
-        properties: {},
-        tagName: 'p',
-        type: 'element',
-      },
-    ])
+    assert.deepEqual(result, [h('p', [h('strong', 'a'), 'b'])])
   })
 
   test('should support headings', function () {
@@ -81,14 +62,7 @@ test('toHast', function () {
       },
     ])
 
-    assert.deepEqual(result, [
-      {
-        children: [{ children: [paragraph], properties: {}, tagName: 'li', type: 'element' }],
-        properties: { start: 3 },
-        tagName: 'ol',
-        type: 'element',
-      },
-    ])
+    assert.deepEqual(result, [h('ol', { start: 3 }, [h('li', [paragraph])])])
   })
 
   test('should support nested bullet lists', function () {
@@ -102,26 +76,9 @@ test('toHast', function () {
         content: [{ $type: 'blog.pckt.block.listItem', content: [text, nested] }],
       },
     ])
-    const item = { children: [paragraph], properties: {}, tagName: 'li', type: 'element' }
+    const item = h('li', [paragraph])
 
-    assert.deepEqual(result, [
-      {
-        children: [
-          {
-            children: [
-              paragraph,
-              { children: [item], properties: {}, tagName: 'ul', type: 'element' },
-            ],
-            properties: {},
-            tagName: 'li',
-            type: 'element',
-          },
-        ],
-        properties: {},
-        tagName: 'ul',
-        type: 'element',
-      },
-    ])
+    assert.deepEqual(result, [h('ul', [h('li', [paragraph, h('ul', [item])])])])
   })
 
   test('should support task lists', function () {
@@ -133,44 +90,18 @@ test('toHast', function () {
     ])
 
     assert.deepEqual(result, [
-      {
-        children: [
-          {
-            children: [
-              {
-                children: [
-                  {
-                    children: [],
-                    properties: { checked: true, disabled: true, type: 'checkbox' },
-                    tagName: 'input',
-                    type: 'element',
-                  },
-                  { type: 'text', value: ' ' },
-                  { type: 'text', value: 'a' },
-                ],
-                properties: {},
-                tagName: 'p',
-                type: 'element',
-              },
-            ],
-            properties: { className: ['task-list-item'] },
-            tagName: 'li',
-            type: 'element',
-          },
-        ],
-        properties: { className: ['contains-task-list'] },
-        tagName: 'ul',
-        type: 'element',
-      },
+      h('ul', { className: ['contains-task-list'] }, [
+        h('li', { className: ['task-list-item'] }, [
+          h('p', [h('input', { checked: true, disabled: true, type: 'checkbox' }), ' ', 'a']),
+        ]),
+      ]),
     ])
   })
 
   test('should support block quotes', function () {
     const result = children([{ $type: 'blog.pckt.block.blockquote', content: [text] }])
 
-    assert.deepEqual(result, [
-      { children: [paragraph], properties: {}, tagName: 'blockquote', type: 'element' },
-    ])
+    assert.deepEqual(result, [h('blockquote', [paragraph])])
   })
 
   test('should support code, w/ `language` in `attrs`', function () {
@@ -178,27 +109,13 @@ test('toHast', function () {
       { $type: 'blog.pckt.block.codeBlock', attrs: { language: 'js' }, plaintext: 'a()' },
     ])
 
-    assert.deepEqual(result, [
-      {
-        children: [
-          {
-            children: [{ type: 'text', value: 'a()' }],
-            properties: { className: ['language-js'] },
-            tagName: 'code',
-            type: 'element',
-          },
-        ],
-        properties: {},
-        tagName: 'pre',
-        type: 'element',
-      },
-    ])
+    assert.deepEqual(result, [h('pre', [h('code', { className: ['language-js'] }, 'a()')])])
   })
 
   test('should support horizontal rules', function () {
     const result = children([{ $type: 'blog.pckt.block.horizontalRule' }])
 
-    assert.deepEqual(result, [{ children: [], properties: {}, tagName: 'hr', type: 'element' }])
+    assert.deepEqual(result, [h('hr')])
   })
 
   test('should support tables, w/ `colspan` in `attrs`', function () {
@@ -221,46 +138,12 @@ test('toHast', function () {
     ])
 
     assert.deepEqual(result, [
-      {
-        children: [
-          {
-            children: [
-              {
-                children: [
-                  {
-                    children: [paragraph],
-                    properties: { colSpan: 2, rowSpan: undefined },
-                    tagName: 'th',
-                    type: 'element',
-                  },
-                ],
-                properties: {},
-                tagName: 'tr',
-                type: 'element',
-              },
-              {
-                children: [
-                  {
-                    children: [paragraph],
-                    properties: { colSpan: undefined, rowSpan: undefined },
-                    tagName: 'td',
-                    type: 'element',
-                  },
-                ],
-                properties: {},
-                tagName: 'tr',
-                type: 'element',
-              },
-            ],
-            properties: {},
-            tagName: 'tbody',
-            type: 'element',
-          },
-        ],
-        properties: {},
-        tagName: 'table',
-        type: 'element',
-      },
+      h('table', [
+        h('tbody', [
+          h('tr', [h('th', { colSpan: 2 }, [paragraph])]),
+          h('tr', [h('td', [paragraph])]),
+        ]),
+      ]),
     ])
   })
 
@@ -278,15 +161,10 @@ test('toHast', function () {
       },
     ])
 
-    assert.deepEqual(result, [
-      {
-        children: [],
-        data: { blobCid: cid, blobDid: context.did, blobPds: context.pds, position: {} },
-        properties: { alt: 'b', height: 100, width: 50 },
-        tagName: 'img',
-        type: 'element',
-      },
-    ])
+    const node = h('img', { alt: 'b', height: 100, width: 50 })
+    node.data = { blobCid: cid, blobDid: context.did, blobPds: context.pds, position: {} }
+
+    assert.deepEqual(result, [node])
   })
 
   test('should drop images w/o blob', function () {

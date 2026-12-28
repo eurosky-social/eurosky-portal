@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { h } from 'hastscript'
 import { toHast } from '#utils/leaflet_richtext'
 
 const index = { byteEnd: 1, byteStart: 0 }
@@ -14,31 +15,19 @@ test('toHast', function () {
   test('should turn a line feed into a break', function () {
     const result = toHast('a\nb', undefined)
 
-    assert.deepEqual(result, [
-      { type: 'text', value: 'a' },
-      { children: [], properties: {}, tagName: 'br', type: 'element' },
-      { type: 'text', value: 'b' },
-    ])
+    assert.deepEqual(result, [{ type: 'text', value: 'a' }, h('br'), { type: 'text', value: 'b' }])
   })
 
   test('should turn a carriage return into a break', function () {
     const result = toHast('a\rb', undefined)
 
-    assert.deepEqual(result, [
-      { type: 'text', value: 'a' },
-      { children: [], properties: {}, tagName: 'br', type: 'element' },
-      { type: 'text', value: 'b' },
-    ])
+    assert.deepEqual(result, [{ type: 'text', value: 'a' }, h('br'), { type: 'text', value: 'b' }])
   })
 
   test('should turn a carriage return and line feed into one break', function () {
     const result = toHast('a\r\nb', undefined)
 
-    assert.deepEqual(result, [
-      { type: 'text', value: 'a' },
-      { children: [], properties: {}, tagName: 'br', type: 'element' },
-      { type: 'text', value: 'b' },
-    ])
+    assert.deepEqual(result, [{ type: 'text', value: 'a' }, h('br'), { type: 'text', value: 'b' }])
   })
 
   test('should support breaks in formatting', function () {
@@ -49,18 +38,7 @@ test('toHast', function () {
       },
     ])
 
-    assert.deepEqual(result, [
-      {
-        children: [
-          { type: 'text', value: 'a' },
-          { children: [], properties: {}, tagName: 'br', type: 'element' },
-          { type: 'text', value: 'b' },
-        ],
-        properties: {},
-        tagName: 'strong',
-        type: 'element',
-      },
-    ])
+    assert.deepEqual(result, [h('strong', ['a', h('br'), 'b'])])
   })
 
   for (const [name, tagName] of [
@@ -76,9 +54,7 @@ test('toHast', function () {
         { features: [{ $type: `pub.leaflet.richtext.facet#${name}` }], index },
       ])
 
-      assert.deepEqual(result, [
-        { children: [{ type: 'text', value: 'a' }], properties: {}, tagName, type: 'element' },
-      ])
+      assert.deepEqual(result, [h(tagName, 'a')])
     })
   }
 
@@ -93,21 +69,7 @@ test('toHast', function () {
       },
     ])
 
-    assert.deepEqual(result, [
-      {
-        children: [
-          {
-            children: [{ type: 'text', value: 'a' }],
-            properties: {},
-            tagName: 'strong',
-            type: 'element',
-          },
-        ],
-        properties: {},
-        tagName: 'em',
-        type: 'element',
-      },
-    ])
+    assert.deepEqual(result, [h('em', [h('strong', 'a')])])
   })
 
   test('should support links', function () {
@@ -115,14 +77,7 @@ test('toHast', function () {
       { features: [{ $type: 'pub.leaflet.richtext.facet#link', uri: 'https://b.com' }], index },
     ])
 
-    assert.deepEqual(result, [
-      {
-        children: [{ type: 'text', value: 'a' }],
-        properties: { href: 'https://b.com' },
-        tagName: 'a',
-        type: 'element',
-      },
-    ])
+    assert.deepEqual(result, [h('a', { href: 'https://b.com' }, 'a')])
   })
 
   test('should not link unsafe protocols', function () {

@@ -1,4 +1,5 @@
 import type { ElementContent } from 'hast'
+import { h } from 'hastscript'
 import { sanitizeUri } from 'micromark-util-sanitize-uri'
 import * as lexicon from '#lexicons/index'
 import { segment } from '#utils/facets'
@@ -27,28 +28,23 @@ function segmentToHast(
   for (const facet of facets) {
     for (const feature of facet.features) {
       if (lexicon.blog.pckt.richtext.facet.bold.isTypeOf(feature)) {
-        node = { type: 'element', tagName: 'strong', properties: {}, children: [node] }
+        node = h('strong', [node])
       } else if (lexicon.blog.pckt.richtext.facet.code.isTypeOf(feature)) {
-        node = { type: 'element', tagName: 'code', properties: {}, children: [node] }
+        node = h('code', [node])
       } else if (lexicon.blog.pckt.richtext.facet.highlight.isTypeOf(feature)) {
-        node = { type: 'element', tagName: 'mark', properties: {}, children: [node] }
+        node = h('mark', [node])
       } else if (lexicon.blog.pckt.richtext.facet.italic.isTypeOf(feature)) {
-        node = { type: 'element', tagName: 'em', properties: {}, children: [node] }
+        node = h('em', [node])
       } else if (lexicon.blog.pckt.richtext.facet.link.isTypeOf(feature)) {
         const href = sanitizeUri(feature.uri, allowedProtocols)
         if (href && !linked) {
-          node = {
-            type: 'element',
-            tagName: 'a',
-            properties: { href },
-            children: [node],
-          }
+          node = h('a', { href }, [node])
           linked = true
         }
       } else if (lexicon.blog.pckt.richtext.facet.strikethrough.isTypeOf(feature)) {
-        node = { type: 'element', tagName: 'del', properties: {}, children: [node] }
+        node = h('del', [node])
       } else if (lexicon.blog.pckt.richtext.facet.underline.isTypeOf(feature)) {
-        node = { type: 'element', tagName: 'u', properties: {}, children: [node] }
+        node = h('u', [node])
       }
       // Else: atMention, didMention, footnote, id, unknown.
     }

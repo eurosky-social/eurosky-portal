@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { jsonToLex } from '@atproto/lex'
+import { h } from 'hastscript'
 import * as lexicon from '#lexicons/index'
 import { toHast } from '#utils/leaflet'
 
@@ -14,12 +15,7 @@ const image = {
   size: 1,
 } as const
 const text = { $type: 'pub.leaflet.blocks.text', plaintext: 'a' } as const
-const paragraph = {
-  children: [{ type: 'text', value: 'a' }],
-  properties: {},
-  tagName: 'p',
-  type: 'element',
-} as const
+const paragraph = h('p', 'a')
 
 test('toHast', function () {
   test('should support text', function () {
@@ -30,7 +26,7 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, { children: [paragraph], type: 'root' })
+    assert.deepEqual(result, h(undefined, [paragraph]))
   })
 
   test('should support headers', function () {
@@ -46,17 +42,7 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [{ type: 'text', value: 'a' }],
-          properties: {},
-          tagName: 'h2',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(result, h(undefined, [h('h2', 'a')]))
   })
 
   test('should cap header levels at 6', function () {
@@ -71,17 +57,7 @@ test('toHast', function () {
     })
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [{ type: 'text', value: 'a' }],
-          properties: {},
-          tagName: 'h6',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(result, h(undefined, [h('h6', 'a')]))
   })
 
   test('should show images at half size', function () {
@@ -106,18 +82,10 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [],
-          data: { blobCid: cid, blobDid: context.did, blobPds: context.pds, position: {} },
-          properties: { alt: 'a', height: 30, width: 45 },
-          tagName: 'img',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    const node = h('img', { alt: 'a', height: 30, width: 45 })
+    node.data = { blobCid: cid, blobDid: context.did, blobPds: context.pds, position: {} }
+
+    assert.deepEqual(result, h(undefined, [node]))
   })
 
   test('should not size images with a reduced ratio', function () {
@@ -142,18 +110,10 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [],
-          data: { blobCid: cid, blobDid: context.did, blobPds: context.pds, position: {} },
-          properties: { alt: 'a' },
-          tagName: 'img',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    const node = h('img', { alt: 'a' })
+    node.data = { blobCid: cid, blobDid: context.did, blobPds: context.pds, position: {} }
+
+    assert.deepEqual(result, h(undefined, [node]))
   })
 
   test('should support ordered lists with `startIndex`', function () {
@@ -177,17 +137,7 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [{ children: [paragraph], properties: {}, tagName: 'li', type: 'element' }],
-          properties: { start: 3 },
-          tagName: 'ol',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(result, h(undefined, [h('ol', { start: 3 }, [h('li', [paragraph])])]))
   })
 
   test('should support nested unordered lists', function () {
@@ -210,34 +160,10 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [
-            {
-              children: [
-                paragraph,
-                {
-                  children: [
-                    { children: [paragraph], properties: {}, tagName: 'li', type: 'element' },
-                  ],
-                  properties: {},
-                  tagName: 'ul',
-                  type: 'element',
-                },
-              ],
-              properties: {},
-              tagName: 'li',
-              type: 'element',
-            },
-          ],
-          properties: {},
-          tagName: 'ul',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(
+      result,
+      h(undefined, [h('ul', [h('li', [paragraph, h('ul', [h('li', [paragraph])])])])])
+    )
   })
 
   test('should support `orderedListChildren` in unordered lists', function () {
@@ -268,27 +194,7 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [
-            {
-              children: [
-                paragraph,
-                { children: [], properties: {}, tagName: 'ol', type: 'element' },
-              ],
-              properties: {},
-              tagName: 'li',
-              type: 'element',
-            },
-          ],
-          properties: {},
-          tagName: 'ul',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(result, h(undefined, [h('ul', [h('li', [paragraph, h('ol')])])]))
   })
 
   test('should support `unorderedListChildren` in ordered lists', function () {
@@ -319,27 +225,7 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [
-            {
-              children: [
-                paragraph,
-                { children: [], properties: {}, tagName: 'ul', type: 'element' },
-              ],
-              properties: {},
-              tagName: 'li',
-              type: 'element',
-            },
-          ],
-          properties: {},
-          tagName: 'ol',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(result, h(undefined, [h('ol', [h('li', [paragraph, h('ul')])])]))
   })
 
   test('should add a checkbox to checked items', function () {
@@ -362,40 +248,16 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [
-            {
-              children: [
-                {
-                  children: [
-                    {
-                      children: [],
-                      properties: { checked: true, disabled: true, type: 'checkbox' },
-                      tagName: 'input',
-                      type: 'element',
-                    },
-                    { type: 'text', value: ' ' },
-                    { type: 'text', value: 'a' },
-                  ],
-                  properties: {},
-                  tagName: 'p',
-                  type: 'element',
-                },
-              ],
-              properties: {},
-              tagName: 'li',
-              type: 'element',
-            },
-          ],
-          properties: {},
-          tagName: 'ul',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(
+      result,
+      h(undefined, [
+        h('ul', [
+          h('li', [
+            h('p', [h('input', { checked: true, disabled: true, type: 'checkbox' }), ' ', 'a']),
+          ]),
+        ]),
+      ])
+    )
   })
 
   test('should add a paragraph for checkboxes of items that are not paragraphs', function () {
@@ -423,44 +285,17 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [
-            {
-              children: [
-                {
-                  children: [
-                    {
-                      children: [],
-                      properties: { checked: false, disabled: true, type: 'checkbox' },
-                      tagName: 'input',
-                      type: 'element',
-                    },
-                  ],
-                  properties: {},
-                  tagName: 'p',
-                  type: 'element',
-                },
-                {
-                  children: [{ type: 'text', value: 'a' }],
-                  properties: {},
-                  tagName: 'h1',
-                  type: 'element',
-                },
-              ],
-              properties: {},
-              tagName: 'li',
-              type: 'element',
-            },
-          ],
-          properties: {},
-          tagName: 'ul',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(
+      result,
+      h(undefined, [
+        h('ul', [
+          h('li', [
+            h('p', [h('input', { checked: false, disabled: true, type: 'checkbox' })]),
+            h('h1', 'a'),
+          ]),
+        ]),
+      ])
+    )
   })
 
   test('should support blockquotes', function () {
@@ -476,10 +311,7 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [{ children: [paragraph], properties: {}, tagName: 'blockquote', type: 'element' }],
-      type: 'root',
-    })
+    assert.deepEqual(result, h(undefined, [h('blockquote', [paragraph])]))
   })
 
   test('should support code', function () {
@@ -495,24 +327,7 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [
-            {
-              children: [{ type: 'text', value: 'a' }],
-              properties: { className: undefined },
-              tagName: 'code',
-              type: 'element',
-            },
-          ],
-          properties: {},
-          tagName: 'pre',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(result, h(undefined, [h('pre', [h('code', 'a')])]))
   })
 
   test('should support code w/ `language`', function () {
@@ -530,24 +345,10 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [
-            {
-              children: [{ type: 'text', value: 'a' }],
-              properties: { className: ['language-js'] },
-              tagName: 'code',
-              type: 'element',
-            },
-          ],
-          properties: {},
-          tagName: 'pre',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(
+      result,
+      h(undefined, [h('pre', [h('code', { className: ['language-js'] }, 'a')])])
+    )
   })
 
   test('should map language names of Shiki', function () {
@@ -571,24 +372,10 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [
-            {
-              children: [{ type: 'text', value: 'a' }],
-              properties: { className: ['language-shell'] },
-              tagName: 'code',
-              type: 'element',
-            },
-          ],
-          properties: {},
-          tagName: 'pre',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(
+      result,
+      h(undefined, [h('pre', [h('code', { className: ['language-shell'] }, 'a')])])
+    )
   })
 
   test('should drop `plaintext` as a language', function () {
@@ -608,24 +395,7 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [
-            {
-              children: [{ type: 'text', value: 'a' }],
-              properties: { className: undefined },
-              tagName: 'code',
-              type: 'element',
-            },
-          ],
-          properties: {},
-          tagName: 'pre',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(result, h(undefined, [h('pre', [h('code', 'a')])]))
   })
 
   test('should support math, as code', function () {
@@ -641,24 +411,10 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [
-            {
-              children: [{ type: 'text', value: 'a' }],
-              properties: { className: ['language-tex'] },
-              tagName: 'code',
-              type: 'element',
-            },
-          ],
-          properties: {},
-          tagName: 'pre',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(
+      result,
+      h(undefined, [h('pre', [h('code', { className: ['language-tex'] }, 'a')])])
+    )
   })
 
   test('should support horizontal rules', function () {
@@ -674,10 +430,7 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [{ children: [], properties: {}, tagName: 'hr', type: 'element' }],
-      type: 'root',
-    })
+    assert.deepEqual(result, h(undefined, [h('hr')]))
   })
 
   test('should support image galleries', function () {
@@ -700,25 +453,10 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [
-            {
-              children: [],
-              data: { blobCid: cid, blobDid: context.did, blobPds: context.pds, position: {} },
-              properties: { alt: 'a', height: 30, width: 45 },
-              tagName: 'img',
-              type: 'element',
-            },
-          ],
-          properties: {},
-          tagName: 'div',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    const node = h('img', { alt: 'a', height: 30, width: 45 })
+    node.data = { blobCid: cid, blobDid: context.did, blobPds: context.pds, position: {} }
+
+    assert.deepEqual(result, h(undefined, [h('div', [node])]))
   })
 
   test('should support tables', function () {
@@ -741,51 +479,10 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [
-            {
-              children: [
-                {
-                  children: [
-                    {
-                      children: [{ type: 'text', value: 'a' }],
-                      properties: {},
-                      tagName: 'td',
-                      type: 'element',
-                    },
-                  ],
-                  properties: {},
-                  tagName: 'tr',
-                  type: 'element',
-                },
-                {
-                  children: [
-                    {
-                      children: [{ type: 'text', value: 'b' }],
-                      properties: {},
-                      tagName: 'td',
-                      type: 'element',
-                    },
-                  ],
-                  properties: {},
-                  tagName: 'tr',
-                  type: 'element',
-                },
-              ],
-              properties: {},
-              tagName: 'tbody',
-              type: 'element',
-            },
-          ],
-          properties: {},
-          tagName: 'table',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(
+      result,
+      h(undefined, [h('table', [h('tbody', [h('tr', [h('td', 'a')]), h('tr', [h('td', 'b')])])])])
+    )
   })
 
   test('should support tables w/ `headerRow`', function () {
@@ -809,51 +506,10 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [
-            {
-              children: [
-                {
-                  children: [
-                    {
-                      children: [{ type: 'text', value: 'a' }],
-                      properties: {},
-                      tagName: 'th',
-                      type: 'element',
-                    },
-                  ],
-                  properties: {},
-                  tagName: 'tr',
-                  type: 'element',
-                },
-                {
-                  children: [
-                    {
-                      children: [{ type: 'text', value: 'b' }],
-                      properties: {},
-                      tagName: 'td',
-                      type: 'element',
-                    },
-                  ],
-                  properties: {},
-                  tagName: 'tr',
-                  type: 'element',
-                },
-              ],
-              properties: {},
-              tagName: 'tbody',
-              type: 'element',
-            },
-          ],
-          properties: {},
-          tagName: 'table',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(
+      result,
+      h(undefined, [h('table', [h('tbody', [h('tr', [h('th', 'a')]), h('tr', [h('td', 'b')])])])])
+    )
   })
 
   test('should support websites, as links', function () {
@@ -871,24 +527,7 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [
-            {
-              children: [{ type: 'text', value: 'b' }],
-              properties: { href: 'https://a.com/' },
-              tagName: 'a',
-              type: 'element',
-            },
-          ],
-          properties: {},
-          tagName: 'p',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(result, h(undefined, [h('p', [h('a', { href: 'https://a.com/' }, 'b')])]))
   })
 
   test('should use the URL for websites w/o `title`', function () {
@@ -904,24 +543,10 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [
-            {
-              children: [{ type: 'text', value: 'https://a.com/' }],
-              properties: { href: 'https://a.com/' },
-              tagName: 'a',
-              type: 'element',
-            },
-          ],
-          properties: {},
-          tagName: 'p',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    assert.deepEqual(
+      result,
+      h(undefined, [h('p', [h('a', { href: 'https://a.com/' }, 'https://a.com/')])])
+    )
   })
 
   test('should drop websites w/ dangerous protocols', function () {
@@ -939,7 +564,7 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, { children: [], type: 'root' })
+    assert.deepEqual(result, h(undefined, []))
   })
 
   test('should drop unknown blocks', function () {
@@ -955,7 +580,7 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, { children: [paragraph], type: 'root' })
+    assert.deepEqual(result, h(undefined, [paragraph]))
   })
 
   test('should drop canvas pages', function () {
@@ -964,7 +589,7 @@ test('toHast', function () {
     )
     const result = toHast(content, context)
 
-    assert.deepEqual(result, { children: [], type: 'root' })
+    assert.deepEqual(result, h(undefined, []))
   })
 
   test('should support images w/o `aspectRatio`', function () {
@@ -979,18 +604,10 @@ test('toHast', function () {
     }) as lexicon.pub.leaflet.content.Main
     const result = toHast(content, context)
 
-    assert.deepEqual(result, {
-      children: [
-        {
-          children: [],
-          data: { blobCid: cid, blobDid: context.did, blobPds: context.pds, position: {} },
-          properties: { alt: 'a' },
-          tagName: 'img',
-          type: 'element',
-        },
-      ],
-      type: 'root',
-    })
+    const node = h('img', { alt: 'a' })
+    node.data = { blobCid: cid, blobDid: context.did, blobPds: context.pds, position: {} }
+
+    assert.deepEqual(result, h(undefined, [node]))
   })
 
   test('should drop images w/o `image`', function () {
@@ -1005,7 +622,7 @@ test('toHast', function () {
     }) as lexicon.pub.leaflet.content.Main
     const result = toHast(content, context)
 
-    assert.deepEqual(result, { children: [paragraph], type: 'root' })
+    assert.deepEqual(result, h(undefined, [paragraph]))
   })
 
   test('should drop blocks w/o `block`', function () {
@@ -1020,12 +637,12 @@ test('toHast', function () {
     }) as lexicon.pub.leaflet.content.Main
     const result = toHast(content, context)
 
-    assert.deepEqual(result, { children: [paragraph], type: 'root' })
+    assert.deepEqual(result, h(undefined, [paragraph]))
   })
 
   test('should support content w/o `pages`', function () {
     const result = toHast({ $type: 'pub.leaflet.content' }, context)
 
-    assert.deepEqual(result, { children: [], type: 'root' })
+    assert.deepEqual(result, h(undefined, []))
   })
 })

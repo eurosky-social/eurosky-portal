@@ -323,6 +323,9 @@ importers:
       hast-util-truncate:
         specifier: ^2.0.0
         version: 2.0.0
+      hastscript:
+        specifier: ^9.0.3
+        version: 9.0.3
       intl-messageformat:
         specifier: ^13.0.0
         version: 13.0.0

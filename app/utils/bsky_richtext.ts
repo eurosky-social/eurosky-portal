@@ -1,4 +1,5 @@
 import type { ElementContent } from 'hast'
+import { h } from 'hastscript'
 import { sanitizeUri } from 'micromark-util-sanitize-uri'
 import * as lexicon from '#lexicons/index'
 import { segment } from '#utils/facets'
@@ -25,27 +26,19 @@ function segmentToHast(
       if (lexicon.app.bsky.richtext.facet.link.isTypeOf(feature)) {
         const href = sanitizeUri(feature.uri, allowedProtocols)
         if (href && !linked) {
-          node = { type: 'element', tagName: 'a', properties: { href }, children: [node] }
+          node = h('a', { href }, [node])
           linked = true
         }
       } else if (lexicon.app.bsky.richtext.facet.mention.isTypeOf(feature)) {
         if (!linked) {
-          node = {
-            type: 'element',
-            tagName: 'a',
-            properties: { href: `https://bsky.app/profile/${feature.did}` },
-            children: [node],
-          }
+          node = h('a', { href: `https://bsky.app/profile/${feature.did}` }, [node])
           linked = true
         }
       } else if (lexicon.app.bsky.richtext.facet.tag.isTypeOf(feature)) {
         if (!linked) {
-          node = {
-            type: 'element',
-            tagName: 'a',
-            properties: { href: `https://bsky.app/hashtag/${encodeURIComponent(feature.tag)}` },
-            children: [node],
-          }
+          node = h('a', { href: `https://bsky.app/hashtag/${encodeURIComponent(feature.tag)}` }, [
+            node,
+          ])
           linked = true
         }
       }
