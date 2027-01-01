@@ -267,8 +267,8 @@ importers:
         specifier: ^6.0.1
         version: 6.0.1
       '@formatjs/icu-messageformat-parser':
-        specifier: 3.5.23
-        version: 3.5.23
+        specifier: 3.5.24
+        version: 3.5.24
       '@headlessui/react':
         specifier: ^2.2.10
         version: 2.2.10(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -980,6 +980,7 @@ packages:
 
   '@atcute/firehose@2.0.0':
     resolution: {integrity: sha512-W3oKZfD7vk5W0iiU13NtjvpoLcOQG8rQhhWgF2vya68Kvsdp7kyBhTYZja5dY0yJiBtDc/7EDHuzNoQugUtTcA==}
+    deprecated: superseded by @atcute/subscription-client
     peerDependencies:
       '@atcute/lexicons': ^3.0.0
 
@@ -1652,8 +1653,14 @@ packages:
   '@formatjs/icu-messageformat-parser@3.5.23':
     resolution: {integrity: sha512-iB1fYfhtSGd8uH9A8b1m01Ujcv6QtQnJasefP3jPApmz72L/zNipzf3BdoinTMd1xuviVChjUJWL60iTwjUQ+w==}
 
+  '@formatjs/icu-messageformat-parser@3.5.24':
+    resolution: {integrity: sha512-1gjHwcQ+lAWoWcUbMYT8CMq+IRLJUsrHduWgeHrLpySeY5EugD5yIEIcwgysPM3rvnC1OL2Vbxg5Al03igGidg==}
+
   '@formatjs/icu-skeleton-parser@2.1.13':
     resolution: {integrity: sha512-IdAJ9NrHn7AF0zqncD9UpxQozTYyJtbwwrZnJMEKVxTcOOXtVkUb2XYTpNOGTAv58NCsk0rjRB9G+i2SvBmGAQ==}
+
+  '@formatjs/icu-skeleton-parser@2.2.0':
+    resolution: {integrity: sha512-aFO/ICKVRpulG8b4dIh5cIGwmV1WoYcWyQPWaf4NNg5THV6dt1audtbXiN7P18sviOBy5hOj9J024gwWZ+O0gQ==}
 
   '@growthbook/growthbook@1.8.0':
     resolution: {integrity: sha512-WlS5bCwm0EJQDdTNkiPGE1X9EdvU7BIaAbHP8pg/5xP1stRyUI7sPQMpC21p6B2c/VvgxatGn/tM+r0SYnhfQw==}
@@ -8644,7 +8651,13 @@ snapshots:
     dependencies:
       '@formatjs/icu-skeleton-parser': 2.1.13
 
+  '@formatjs/icu-messageformat-parser@3.5.24':
+    dependencies:
+      '@formatjs/icu-skeleton-parser': 2.2.0
+
   '@formatjs/icu-skeleton-parser@2.1.13': {}
+
+  '@formatjs/icu-skeleton-parser@2.2.0': {}
 
   '@growthbook/growthbook@1.8.0':
     dependencies:
