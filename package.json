@@ -110,7 +110,7 @@
     "hast-util-to-string": "^3.0.1",
     "hast-util-truncate": "^2.0.0",
     "hastscript": "^9.0.3",
-    "intl-messageformat": "^13.0.0",
+    "intl-messageformat": "^13.1.0",
     "lucide-react": "^1.96.0",
     "luxon": "^3.7.2",
     "mdast-util-from-markdown": "^2.1.0",
