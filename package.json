@@ -80,7 +80,7 @@
     "@atcute/identity": "^3.0.2",
     "@atcute/identity-resolver": "^3.0.2",
     "@atcute/identity-resolver-node": "^3.0.1",
-    "@atcute/jetstream": "^3.0.1",
+    "@atcute/jetstream": "^4.0.0",
     "@atcute/tid": "^1.1.5",
     "@atproto-labs/fetch-node": "^0.7.0",
     "@atproto-labs/simple-store": "^0.5.2",
