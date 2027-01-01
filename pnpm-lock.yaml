@@ -240,8 +240,8 @@ importers:
         specifier: ^3.0.1
         version: 3.0.1(@atcute/identity-resolver@3.0.2(@atcute/identity@3.0.2(@atcute/lexicons@3.0.2)(typescript@6.0.3))(@atcute/lexicons@3.0.2)(typescript@6.0.3))(@atcute/identity@3.0.2(@atcute/lexicons@3.0.2)(typescript@6.0.3))(@atcute/lexicons@3.0.2)
       '@atcute/jetstream':
-        specifier: ^3.0.1
-        version: 3.0.1(@atcute/cid@2.5.0)(@atcute/lexicons@3.0.2)(react@19.3.1)(typescript@6.0.3)
+        specifier: ^4.0.0
+        version: 4.0.0(@atcute/cid@2.5.0)(@atcute/lexicons@3.0.2)
       '@atcute/tid':
         specifier: ^1.1.5
         version: 1.1.5
@@ -965,8 +965,8 @@ packages:
     resolution: {integrity: sha512-iB9e0z0bQXIwU5yy6yBXNvWzIpY90uOE3pCGW5/gs2ycIWBevofG+dXrIAxqmzVyQ0HJr1zBcaR5/EHmA+25dA==}
     engines: {node: '>= 20.0.0'}
 
-  '@atcute/atproto@5.0.0':
-    resolution: {integrity: sha512-uyn9jb9qRyY2RngXzedkmmlQ7nf86kljVxPffarOoCBKbt2qosoUdDZrhNIjA0BTdlTFcAhD94kiP04bL29ALw==}
+  '@atcute/atproto@5.0.1':
+    resolution: {integrity: sha512-Vmn6qofASb/x/EtrgFa6ZjhNaptKBwUZ5ZnpgvVOfNo2o/UPhYdoPtR6zQP92N4T5GPDCMGGxqqj/o+MasjZIQ==}
     peerDependencies:
       '@atcute/lexicons': ^3.0.0
 
@@ -977,11 +977,6 @@ packages:
 
   '@atcute/cid@2.5.0':
     resolution: {integrity: sha512-CAZyzUdaQhuC+S7tGjoC7vgyDI2X4JU+CPO/7WjEU7HlNsAGXjSkD++5TlfnSWGDqUeqpjMZjUfFBZYHKzPHew==}
-
-  '@atcute/firehose@2.0.0':
-    resolution: {integrity: sha512-W3oKZfD7vk5W0iiU13NtjvpoLcOQG8rQhhWgF2vya68Kvsdp7kyBhTYZja5dY0yJiBtDc/7EDHuzNoQugUtTcA==}
-    peerDependencies:
-      '@atcute/lexicons': ^3.0.0
 
   '@atcute/identity-resolver-node@3.0.1':
     resolution: {integrity: sha512-/xGRyna9oNIZWhItV/6QHgiMpjOucyGwvr2ZUOEETynAMWYwRDab4vgrmD3MfBxZkWU5amR6y3k/FLE2E2A9dg==}
@@ -1001,8 +996,8 @@ packages:
     peerDependencies:
       '@atcute/lexicons': ^3.0.0
 
-  '@atcute/jetstream@3.0.1':
-    resolution: {integrity: sha512-v2myeVD2QyhNWTafhRyzhxQZnP1R6GjFc4PVFoDcfFhNkY+UJtG7olG3bibH5ZAOXhdWprCs4EmrJTdXgZjxCg==}
+  '@atcute/jetstream@4.0.0':
+    resolution: {integrity: sha512-+yg8HObU31YVqsT5VmPOatMdkamKdJ2iWYL7/ZWxBTG+AJI0GS6OvEh62sILaeZ3gGHla5KrAsDebl1EG9bawg==}
     peerDependencies:
       '@atcute/lexicons': ^3.0.0
 
@@ -1011,6 +1006,11 @@ packages:
 
   '@atcute/multibase@1.2.6':
     resolution: {integrity: sha512-Lm56To8GpvLAQE1gJfrLUulRPvfVMvcjso2dJeMDPD8MQ+L5tvJLS7/NgjUhyBRo1OnXx8dzE9RGyA91e9iyAg==}
+
+  '@atcute/subscription-client@1.0.0':
+    resolution: {integrity: sha512-Q+8fzxKDoNOpeZkS4fsrK6j+MrbKpTMfKeIKL5a5T47slEq5s6bVujQdonvfAp6q35eC6YSm//bcm4xsxhxP5A==}
+    peerDependencies:
+      '@atcute/lexicons': ^3.0.0
 
   '@atcute/tid@1.1.5':
     resolution: {integrity: sha512-2bdeUl9xDMsyTEk46V8yRN8T12f6DHiO1G6VezVGntje9rKjwYyX+iHRwl6KvKyM3MrTFxPn4jo5KdtZ6OEsbA==}
@@ -1026,6 +1026,9 @@ packages:
 
   '@atcute/util-text@1.3.5':
     resolution: {integrity: sha512-FomXB8I4MqWCOiQTzn3ITuuhwl+ZhZZOm14VJAevSAvnkswwlo0w1jHCrDCQpMRlEvuJ4y/LBikLxj8mdalABg==}
+
+  '@atcute/util-ws@0.1.0':
+    resolution: {integrity: sha512-5AdEHq14SHBjkHVOcB91fIMfbBoMnZSwinBhSGQh2iHSlDEPVzWyO/KMe0fFSDlsaFhFM2h3K+gXPsqjuzL5FQ==}
 
   '@atproto-labs/did-resolver@0.5.0':
     resolution: {integrity: sha512-3s1yqm/LtoZYAvO0uWCy9lDC0kG1G6M+3wzJuRM5lUkr+YXl6rJ27twTrhrchY/SgIHSlVipqIkq0j3jUpos6g==}
@@ -2170,15 +2173,6 @@ packages:
   '@manypkg/tools@2.1.2':
     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
     engines: {node: '>=20.0.0'}
-
-  '@mary-ext/ds-queue@0.1.0':
-    resolution: {integrity: sha512-7CIK/NZrACIzPq2x8SyRFMe7glujx4v1foQfJV6/WOvfosMcn/XOX+ZzrGo3+vjIGE5aEmQpFjWO3lktnOu+xQ==}
-
-  '@mary-ext/event-iterator@1.1.1':
-    resolution: {integrity: sha512-G+moITMlbSWPoB/ZGY52g2+8EjVIVcXnsnB9TMj6cF9kS9ZND+pcxzMkcIC0jM9ULYenNecf1ctZ7F6IxDcI9A==}
-
-  '@mary-ext/simple-event-emitter@1.1.0':
-    resolution: {integrity: sha512-Tx5raGtZ0n3f42+04rDt0G6n008g5FwxPQIkZcsMSkKB2dNTQnRkvk/iaa59khud71Ckiz1pH9HPetGO7w/Xaw==}
 
   '@noble/curves@1.9.8':
     resolution: {integrity: sha512-TguATpochbk7GqXasVogpMFl19U9bflgy5P8XWCo1LXwAieDrKaA4vh5/vkolYqfrdSkqcCfWFxyD4MVGDE+Sg==}
@@ -4379,9 +4373,6 @@ packages:
     resolution: {integrity: sha512-YIampCz1/OmrVo/tR3QltAVUtYCQQOSFoqmHKKeoHbalm+WdXe3l4rhLIylklu8EzR/I3PBiOF4dC847dDskKg==}
     engines: {node: '>=16'}
 
-  event-target-polyfill@0.0.4:
-    resolution: {integrity: sha512-Gs6RLjzlLRdT8X9ZipJdIZI/Y6/HhRLyq9RdDlCsnpxr/+Nn6bU2EFGuC94GjxqhM+Nmij2Vcq98yoHrU8uNFQ==}
-
   event-target-shim@5.0.1:
     resolution: {integrity: sha512-i/2XbnSz/uxRCU6+NdVJgKWDTM427+MqYbkQzD321DuCQJUqOuJKIA0IM2+W2xtYHdKOmZ4dR6fExsd4SXL+WQ==}
     engines: {node: '>=6'}
@@ -5611,14 +5602,6 @@ packages:
   parseurl@1.3.3:
     resolution: {integrity: sha512-CiyeOxFT/JZyN5m0z9PfXw4SCBJ6Sygz1Dpl0wqjlhDEGGBP1GnsUVEL0p63hoG1fcj3fHynXi9NYO4nWOL+qQ==}
     engines: {node: '>= 0.8'}
-
-  partysocket@1.3.0:
-    resolution: {integrity: sha512-1zToNyolZFK/7nuAw/K2bZrNzFqaZyRoCEkS+9vG6WSC5ikrN6qWRe96q6ImU51uptz2r+dAwSkwhJVdQi4LiA==}
-    peerDependencies:
-      react: '>=17'
-    peerDependenciesMeta:
-      react:
-        optional: true
 
   path-browserify@1.0.1:
     resolution: {integrity: sha512-b7uo2UCUOYZcnF/3ID0lulOJi/bafxa1xPe7ZPsammBSpjSWQkjNxlt635YGS2MiR9GjvuXCtz2emr3jbsz98g==}
@@ -7216,7 +7199,7 @@ snapshots:
       '@ast-grep/napi-win32-ia32-msvc': 0.51.4
       '@ast-grep/napi-win32-x64-msvc': 0.51.4
 
-  '@atcute/atproto@5.0.0(@atcute/lexicons@3.0.2)':
+  '@atcute/atproto@5.0.1(@atcute/lexicons@3.0.2)':
     dependencies:
       '@atcute/lexicons': 3.0.2
 
@@ -7230,18 +7213,6 @@ snapshots:
     dependencies:
       '@atcute/multibase': 1.2.6
       '@atcute/uint8array': 1.2.2
-
-  '@atcute/firehose@2.0.0(@atcute/cid@2.5.0)(@atcute/lexicons@3.0.2)(react@19.3.1)':
-    dependencies:
-      '@atcute/cbor': 2.3.9(@atcute/cid@2.5.0)
-      '@atcute/lexicons': 3.0.2
-      '@atcute/uint8array': 1.2.2
-      '@mary-ext/event-iterator': 1.1.1
-      '@mary-ext/simple-event-emitter': 1.1.0
-      partysocket: 1.3.0(react@19.3.1)
-    transitivePeerDependencies:
-      - '@atcute/cid'
-      - react
 
   '@atcute/identity-resolver-node@3.0.1(@atcute/identity-resolver@3.0.2(@atcute/identity@3.0.2(@atcute/lexicons@3.0.2)(typescript@6.0.3))(@atcute/lexicons@3.0.2)(typescript@6.0.3))(@atcute/identity@3.0.2(@atcute/lexicons@3.0.2)(typescript@6.0.3))(@atcute/lexicons@3.0.2)':
     dependencies:
@@ -7265,19 +7236,13 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@atcute/jetstream@3.0.1(@atcute/cid@2.5.0)(@atcute/lexicons@3.0.2)(react@19.3.1)(typescript@6.0.3)':
+  '@atcute/jetstream@4.0.0(@atcute/cid@2.5.0)(@atcute/lexicons@3.0.2)':
     dependencies:
-      '@atcute/atproto': 5.0.0(@atcute/lexicons@3.0.2)
-      '@atcute/firehose': 2.0.0(@atcute/cid@2.5.0)(@atcute/lexicons@3.0.2)(react@19.3.1)
+      '@atcute/atproto': 5.0.1(@atcute/lexicons@3.0.2)
       '@atcute/lexicons': 3.0.2
-      '@mary-ext/event-iterator': 1.1.1
-      '@mary-ext/simple-event-emitter': 1.1.0
-      partysocket: 1.3.0(react@19.3.1)
-      valibot: 1.6.0(typescript@6.0.3)
+      '@atcute/subscription-client': 1.0.0(@atcute/cid@2.5.0)(@atcute/lexicons@3.0.2)
     transitivePeerDependencies:
       - '@atcute/cid'
-      - react
-      - typescript
 
   '@atcute/lexicons@3.0.2':
     dependencies:
@@ -7290,6 +7255,14 @@ snapshots:
   '@atcute/multibase@1.2.6':
     dependencies:
       '@atcute/uint8array': 1.2.2
+
+  '@atcute/subscription-client@1.0.0(@atcute/cid@2.5.0)(@atcute/lexicons@3.0.2)':
+    dependencies:
+      '@atcute/cbor': 2.3.9(@atcute/cid@2.5.0)
+      '@atcute/lexicons': 3.0.2
+      '@atcute/util-ws': 0.1.0
+    transitivePeerDependencies:
+      - '@atcute/cid'
 
   '@atcute/tid@1.1.5':
     dependencies:
@@ -7308,6 +7281,8 @@ snapshots:
   '@atcute/util-text@1.3.5':
     dependencies:
       unicode-segmenter: 0.17.3
+
+  '@atcute/util-ws@0.1.0': {}
 
   '@atproto-labs/did-resolver@0.5.0':
     dependencies:
@@ -9089,14 +9064,6 @@ snapshots:
       jju: 1.4.0
       tinyglobby: 0.2.17
       yaml: 2.9.1
-
-  '@mary-ext/ds-queue@0.1.0': {}
-
-  '@mary-ext/event-iterator@1.1.1':
-    dependencies:
-      '@mary-ext/ds-queue': 0.1.0
-
-  '@mary-ext/simple-event-emitter@1.1.0': {}
 
   '@noble/curves@1.9.8':
     dependencies:
@@ -11342,8 +11309,6 @@ snapshots:
       bignumber.js: 9.3.1
       cockatiel: 3.2.1
 
-  event-target-polyfill@0.0.4: {}
-
   event-target-shim@5.0.1: {}
 
   eventemitter3@5.0.4: {}
@@ -12658,12 +12623,6 @@ snapshots:
       entities: 9.0.0
 
   parseurl@1.3.3: {}
-
-  partysocket@1.3.0(react@19.3.1):
-    dependencies:
-      event-target-polyfill: 0.0.4
-    optionalDependencies:
-      react: 19.3.1
 
   path-browserify@1.0.1: {}
 
