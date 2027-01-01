@@ -89,7 +89,7 @@
     "@atproto/oauth-client-node": "^0.7.0",
     "@atproto/syntax": "^0.8.0",
     "@fontsource-variable/inter": "^6.0.1",
-    "@formatjs/icu-messageformat-parser": "3.5.23",
+    "@formatjs/icu-messageformat-parser": "3.5.24",
     "@headlessui/react": "^2.2.10",
     "@heroicons/react": "^2.2.0",
     "@inertiajs/core": "^3.12.0",
